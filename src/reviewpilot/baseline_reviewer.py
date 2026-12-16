@@ -17,6 +17,7 @@ from mcp.types import CallToolResult
 
 from reviewpilot.llm import MissingGeminiKeyError, agenerate_structured
 from reviewpilot.models import LinterIssue, LLMReviewOutput, ReviewResult
+from reviewpilot.tracing import record_review_trace
 
 _PLACEHOLDER_REPO = "your-username/reviewpilot-sandbox"
 _MAX_CONTEXT_FILES = 5
@@ -190,6 +191,8 @@ async def review_pr_baseline(
     mcp_target: Any = None,
     llm_client: Any = None,
     cache_path: Path | None = None,
+    primary_model: str | None = None,
+    fallback_model: str | None = None,
 ) -> ReviewResult:
     """Run the single-prompt baseline reviewer on a GitHub pull request."""
     started = time.perf_counter()
@@ -211,6 +214,8 @@ async def review_pr_baseline(
         LLMReviewOutput,
         system_prompt=_BASELINE_SYSTEM_PROMPT,
         use_cache=use_cache,
+        primary_model=primary_model,
+        fallback_model=fallback_model,
         client=llm_client,
         cache_path=cache_path,
     )
@@ -336,6 +341,11 @@ def cli_main(argv: list[str] | None = None) -> int:
     except (MissingGeminiKeyError, ValueError, RuntimeError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 1
+
+    try:
+        record_review_trace(result, source="cli")
+    except Exception:
+        pass
 
     if args.json:
         print(result.model_dump_json(indent=2))

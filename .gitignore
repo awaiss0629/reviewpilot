@@ -22,3 +22,6 @@ src/*.egg-info/
 .pytest_cache/
 *.db
 *.sqlite3
+
+# Editor settings
+.vscode/

@@ -1,5 +1,5 @@
 # PROGRESS
-## Current phase: Phase 4 — GitHub Action (Awaiting your sandbox repo PR checkpoint)
+## Current phase: All Phases Complete (Phases 1–7 Done)
 
 ### Done
 #### Phase 1 (Completed)
@@ -15,23 +15,45 @@
 
 #### Phase 3 (Completed)
 - Installed `langgraph==1.2.25`, added multi-agent schemas in `src/reviewpilot/models.py`, and built the 6-node parallel LangGraph team in `src/reviewpilot/agent_team.py` + `scripts/run_agent_team.py`.
-- Verified Phase 3 checkpoint live on `awaiss0629/reviewpilot-sandbox#1`: `62.77s` uncached structured JSON -> `12.26s` cached `--pretty` (verifier filtered 3 candidates down to 2 high-severity zero-division bugs).
+- Verified Phase 3 checkpoint live on `awaiss0629/reviewpilot-sandbox#1`: `62.77s` uncached structured JSON -> `12.26s` cached `--pretty`.
 
-#### Phase 4 (Code & local dry-run complete; awaiting live sandbox PR checkpoint)
-- Polished `src/reviewpilot/llm.py` (`PerDay` daily-quota immediate fallback + `DEFAULT_TERTIARY_MODEL = "gemini-3.6-flash"`) and `src/reviewpilot/agent_team.py` (`unwrap_exception_group` for clean AnyIO errors).
-- Added `submit_github_pr_review` to `src/reviewpilot/github_client.py` with automatic HTTP `422` self-review (`COMMENT`) and inline diff-hunk fallbacks.
-- Created `src/reviewpilot/github_poster.py` (unified diff-hunk parser `parse_diff_right_lines`, Markdown formatter, GitHub Actions `$GITHUB_EVENT_PATH` auto-detection, and `--dry-run` / CLI runner) plus `scripts/post_pr_review.py` and `reviewpilot-action` CLI entrypoint in `pyproject.toml`.
-- Created reusable Composite GitHub Action `action.yml`, self-review workflow `.github/workflows/reviewpilot.yml`, and sandbox repo workflow template `examples/sandbox-reviewpilot-workflow.yml`.
-- Verified `ruff` self-check, YAML validation, Phase 4 unit tests (`ALL_PHASE4_UNIT_TESTS_PASSED`), and live `scripts\post_pr_review.py --dry-run` on `awaiss0629/reviewpilot-sandbox#1` (`event="REQUEST_CHANGES"`, 2 inline `RIGHT` comments).
+#### Phase 4 (Completed)
+- Built `submit_github_pr_review` (`github_client.py`), diff-hunk inline comment mapper (`github_poster.py`), reusable Composite Action (`action.yml`), and workflow templates (`.github/workflows/reviewpilot.yml`, `examples/sandbox-reviewpilot-workflow.yml`).
+- Published `awaiss0629/reviewpilot` (`main` at `7a33a5f`), configured `GEMINI_API_KEY` and workflow in `awaiss0629/reviewpilot-sandbox`, and verified live on `awaiss0629/reviewpilot-sandbox#2` (`github-actions[bot]` posted `CHANGES_REQUESTED` with 3 inline comments on `auth_helper.py:1, 5, 9`).
+
+#### Phase 5 (Completed)
+- Created the 35-PR benchmark dataset (`src/reviewpilot/benchmark_data.py`, `benchmarks/dataset.json`: 25 buggy PRs / 28 planted bugs + 10 clean PRs with 0 ruff/bandit warnings) and evaluation engine (`src/reviewpilot/evaluator.py`, `scripts/run_eval.py`).
+- Verified Phase 5 live on all 35 PRs (`gemini-3.5-flash-lite` primary, `gemini-3.1-flash-lite` fallback; `results/eval_results.json` and `results/eval_summary.md`):
+  - **Baseline (Single-Prompt):** 28/28 recall (100.0%), 86.5% precision (32/37), 92.8% F1, 3 clean-PR false comments (70.0% clean approval), 5.24s avg latency.
+  - **Multi-Agent (LangGraph):** 28/28 recall (100.0%), 73.9% precision (34/46), 85.0% F1, 3 clean-PR false comments (70.0% clean approval), 20.09s avg latency; `verifier` dropped 20/66 draft comments (`30.3%` noise reduction) with zero recall loss.
+
+#### Phase 6 (Completed)
+- Added `streamlit>=1.40.0` (`streamlit==1.68.0`, `altair==6.4.0`, `pandas==3.1.2`) to `pyproject.toml` and installed in `.venv`.
+- Created SQLite trace store `src/reviewpilot/tracing.py` (`review_runs` + `node_spans` tables in `results/traces.db`) wired into `baseline_reviewer.py`, `agent_team.py`, and `evaluator.py`, backfilling all 70 Phase 5 benchmark runs.
+- Built the 3-tab Streamlit observability dashboard (`src/reviewpilot/dashboard.py`, `scripts/run_dashboard.py`) and verified both headless `AppTest` (`3.47s`, `0` exceptions) and live browser inspection.
+
+#### Phase 7 (Completed)
+- Created portfolio `README.md` with Mermaid architecture diagram, live GitHub Actions PR #2 proof, real 35-PR benchmark tables, honest error analysis, PowerShell quickstart, and project structure.
+- Updated `pyproject.toml` (`readme = "README.md"`) and `.gitignore` (added `.vscode/`).
+- Created 90-second recording script `docs/DEMO_VIDEO_SCRIPT.md` and two ready-to-publish LinkedIn drafts in `docs/LINKEDIN_POST.md`.
+- Verified all `README.md` numbers match `results/eval_results.json` and `results/traces.db`, verified `ruff check`, and created a clean local Git commit for Phases 5–7.
 
 ### How to run
-1. Preview the exact GitHub PR review payload locally without posting:
-   ```powershell
-   .\.venv\Scripts\python.exe scripts\post_pr_review.py --dry-run
-   ```
-2. After pushing `reviewpilot` to GitHub (`awaiss0629/reviewpilot`), adding `GEMINI_API_KEY` to `awaiss0629/reviewpilot-sandbox` Actions Secrets, and adding `examples/sandbox-reviewpilot-workflow.yml` to `.github/workflows/reviewpilot.yml` in `awaiss0629/reviewpilot-sandbox`, open a new PR in `awaiss0629/reviewpilot-sandbox` to trigger automated review comments.
+```powershell
+# MCP tools check
+.\.venv\Scripts\python.exe scripts\test_mcp_client.py --list-only
+
+# Baseline vs Multi-Agent review on sandbox PR
+.\.venv\Scripts\python.exe scripts\run_baseline.py
+.\.venv\Scripts\python.exe scripts\run_agent_team.py --pretty
+
+# 35-PR Benchmark evaluation
+.\.venv\Scripts\python.exe scripts\run_eval.py
+
+# Streamlit dashboard (eval metrics + SQLite traces)
+.\.venv\Scripts\python.exe scripts\run_dashboard.py
+```
 
 ### Problems / notes
 - System default `python` is 3.14.7; always run commands with `.\.venv\Scripts\python.exe` (Python 3.12.9).
-- GitHub REST API blocks `APPROVE` / `REQUEST_CHANGES` on your own PR when using a personal token (`422`) and rejects inline comments outside diff hunks; `submit_github_pr_review` and `parse_diff_right_lines` handle both automatically.
-- Awaiting Awais's GitHub Actions live PR checkpoint in `awaiss0629/reviewpilot-sandbox` before moving to Phase 5 (Benchmark + Eval).
+- All 7 phases are complete and committed locally; run `git push` whenever you're ready to publish Phases 5–7 to `https://github.com/awaiss0629/reviewpilot`.

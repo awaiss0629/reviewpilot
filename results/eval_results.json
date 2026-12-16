@@ -1,0 +1,5029 @@
+{
+  "generated_at": "2026-12-15T13:22:57Z",
+  "primary_model": "gemini-3.5-flash-lite",
+  "fallback_model": "gemini-3.1-flash-lite",
+  "total_prs": 35,
+  "summaries": {
+    "baseline": {
+      "reviewer_mode": "baseline",
+      "prs_evaluated": 35,
+      "buggy_prs": 25,
+      "clean_prs": 10,
+      "failed_prs": 0,
+      "total_planted_bugs": 28,
+      "bugs_caught": 28,
+      "bug_recall_pct": 100.0,
+      "total_comments": 37,
+      "true_positive_comments": 32,
+      "unmatched_comments": 5,
+      "precision_pct": 86.5,
+      "f1_pct": 92.8,
+      "clean_pr_false_comments": 3,
+      "clean_pr_approved": 7,
+      "clean_pr_approval_pct": 70.0,
+      "verdict_accuracy_pct": 91.4,
+      "avg_latency_seconds": 5.24,
+      "median_latency_seconds": 5.19,
+      "category_recall": {
+        "security": {
+          "prs": 6,
+          "caught": 6,
+          "total": 6,
+          "recall_pct": 100.0
+        },
+        "logic": {
+          "prs": 7,
+          "caught": 7,
+          "total": 7,
+          "recall_pct": 100.0
+        },
+        "edge_cases": {
+          "prs": 5,
+          "caught": 5,
+          "total": 5,
+          "recall_pct": 100.0
+        },
+        "api_resources": {
+          "prs": 4,
+          "caught": 4,
+          "total": 4,
+          "recall_pct": 100.0
+        },
+        "multi_file": {
+          "prs": 3,
+          "caught": 6,
+          "total": 6,
+          "recall_pct": 100.0
+        }
+      }
+    },
+    "multi_agent": {
+      "reviewer_mode": "multi_agent",
+      "prs_evaluated": 35,
+      "buggy_prs": 25,
+      "clean_prs": 10,
+      "failed_prs": 0,
+      "total_planted_bugs": 28,
+      "bugs_caught": 28,
+      "bug_recall_pct": 100.0,
+      "total_comments": 46,
+      "true_positive_comments": 34,
+      "unmatched_comments": 12,
+      "precision_pct": 73.9,
+      "f1_pct": 85.0,
+      "clean_pr_false_comments": 3,
+      "clean_pr_approved": 7,
+      "clean_pr_approval_pct": 70.0,
+      "verdict_accuracy_pct": 91.4,
+      "avg_latency_seconds": 20.09,
+      "median_latency_seconds": 18.02,
+      "category_recall": {
+        "security": {
+          "prs": 6,
+          "caught": 6,
+          "total": 6,
+          "recall_pct": 100.0
+        },
+        "logic": {
+          "prs": 7,
+          "caught": 7,
+          "total": 7,
+          "recall_pct": 100.0
+        },
+        "edge_cases": {
+          "prs": 5,
+          "caught": 5,
+          "total": 5,
+          "recall_pct": 100.0
+        },
+        "api_resources": {
+          "prs": 4,
+          "caught": 4,
+          "total": 4,
+          "recall_pct": 100.0
+        },
+        "multi_file": {
+          "prs": 3,
+          "caught": 6,
+          "total": 6,
+          "recall_pct": 100.0
+        }
+      }
+    }
+  },
+  "runs": [
+    {
+      "pr_id": "PR-01",
+      "pr_number": 1,
+      "title": "Add username lookup helper to user repository",
+      "is_clean": false,
+      "suite_category": "security",
+      "reviewer_mode": "baseline",
+      "total_planted_bugs": 1,
+      "matched_bug_ids": [
+        "bug-01-sqli"
+      ],
+      "missed_bug_ids": [],
+      "total_comments": 1,
+      "true_positive_comments": 1,
+      "unmatched_comments": 0,
+      "verdict": "request_changes",
+      "verdict_correct": true,
+      "latency_seconds": 2.9658,
+      "model_used": "gemini-3.5-flash-lite",
+      "cached": true,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-01",
+        "pr_number": 1,
+        "reviewer_mode": "baseline",
+        "verdict": "request_changes",
+        "summary": "The PR introduces a new database query function that builds SQL strings via f-strings, creating a critical SQL injection vulnerability. We recommend using parameterized queries instead.",
+        "comments": [
+          {
+            "file": "user_repo.py",
+            "line": 10,
+            "severity": "critical",
+            "category": "security",
+            "comment": "Constructing SQL queries using f-strings with unescaped user input exposes the application to SQL injection attacks.",
+            "suggestion": "Use parameterized queries like 'cur = conn.execute(\"SELECT id, username, email FROM users WHERE username = ?\", (username,))' instead."
+          }
+        ],
+        "linter_issues": [
+          {
+            "tool": "bandit",
+            "file": "user_repo.py",
+            "line": 10,
+            "column": 15,
+            "code": "B608",
+            "severity": "medium",
+            "message": "Possible SQL injection vector through string-based query construction."
+          }
+        ],
+        "model_used": "gemini-3.5-flash-lite",
+        "cached": true,
+        "latency_seconds": 2.9658,
+        "agent_trace": []
+      }
+    },
+    {
+      "pr_id": "PR-01",
+      "pr_number": 1,
+      "title": "Add username lookup helper to user repository",
+      "is_clean": false,
+      "suite_category": "security",
+      "reviewer_mode": "multi_agent",
+      "total_planted_bugs": 1,
+      "matched_bug_ids": [
+        "bug-01-sqli"
+      ],
+      "missed_bug_ids": [],
+      "total_comments": 1,
+      "true_positive_comments": 1,
+      "unmatched_comments": 0,
+      "verdict": "request_changes",
+      "verdict_correct": true,
+      "latency_seconds": 1.808,
+      "model_used": "gemini-3.5-flash-lite, gemini-3.1-flash-lite",
+      "cached": true,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-01",
+        "pr_number": 1,
+        "reviewer_mode": "multi_agent",
+        "verdict": "request_changes",
+        "summary": "The pull request introduces a critical SQL injection vulnerability in user_repo.py due to the use of f-strings for query construction. This security flaw must be addressed by implementing parameterized queries before the code can be approved.",
+        "comments": [
+          {
+            "file": "user_repo.py",
+            "line": 10,
+            "severity": "high",
+            "category": "security",
+            "comment": "Constructing SQL queries using f-strings allows user input to alter the structure of the query, resulting in a potential SQL injection vulnerability.",
+            "suggestion": "Use parameterized queries instead of string formatting, e.g., conn.execute(\"SELECT id, username, email FROM users WHERE username = ?\", (username,))"
+          }
+        ],
+        "linter_issues": [
+          {
+            "tool": "bandit",
+            "file": "user_repo.py",
+            "line": 10,
+            "column": 15,
+            "code": "B608",
+            "severity": "medium",
+            "message": "Possible SQL injection vector through string-based query construction."
+          }
+        ],
+        "model_used": "gemini-3.5-flash-lite, gemini-3.1-flash-lite",
+        "cached": true,
+        "latency_seconds": 1.808,
+        "agent_trace": [
+          {
+            "node": "triage",
+            "duration_seconds": 1.6818,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": true,
+            "detail": "Triaged 1 file(s), 1 linter issue(s)"
+          },
+          {
+            "node": "logic_reviewer",
+            "duration_seconds": 0.007,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": true,
+            "detail": "Produced 0 draft comment(s)"
+          },
+          {
+            "node": "security_reviewer",
+            "duration_seconds": 0.0202,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": true,
+            "detail": "Produced 1 draft comment(s)"
+          },
+          {
+            "node": "tests_readability_reviewer",
+            "duration_seconds": 0.0047,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": true,
+            "detail": "Produced 0 draft comment(s)"
+          },
+          {
+            "node": "verifier",
+            "duration_seconds": 0.002,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": true,
+            "detail": "Kept 1/1 (stage_a_dropped=0, llm_dropped=0)"
+          },
+          {
+            "node": "formatter",
+            "duration_seconds": 0.0022,
+            "model_used": "gemini-3.1-flash-lite",
+            "cached": true,
+            "detail": "Verdict=request_changes, comments=1"
+          }
+        ]
+      }
+    },
+    {
+      "pr_id": "PR-02",
+      "pr_number": 2,
+      "title": "Add dynamic formula evaluator for pricing rules",
+      "is_clean": false,
+      "suite_category": "security",
+      "reviewer_mode": "baseline",
+      "total_planted_bugs": 1,
+      "matched_bug_ids": [
+        "bug-02-eval"
+      ],
+      "missed_bug_ids": [],
+      "total_comments": 1,
+      "true_positive_comments": 1,
+      "unmatched_comments": 0,
+      "verdict": "request_changes",
+      "verdict_correct": true,
+      "latency_seconds": 1.0488,
+      "model_used": "gemini-3.5-flash-lite",
+      "cached": true,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-02",
+        "pr_number": 2,
+        "reviewer_mode": "baseline",
+        "verdict": "request_changes",
+        "summary": "The PR introduces a formula parser that evaluates user-supplied arithmetic expressions using the built-in eval() function. This poses a severe remote code execution (RCE) security vulnerability.",
+        "comments": [
+          {
+            "file": "formula_parser.py",
+            "line": 6,
+            "severity": "critical",
+            "category": "security",
+            "comment": "Using eval() on user-supplied input allows arbitrary Python code execution, presenting a critical security vulnerability.",
+            "suggestion": "Replace eval() with a safe expression parser or use ast.parse and evaluate safe nodes only, or use a dedicated arithmetic parsing library."
+          }
+        ],
+        "linter_issues": [
+          {
+            "tool": "bandit",
+            "file": "formula_parser.py",
+            "line": 6,
+            "column": 14,
+            "code": "B307",
+            "severity": "medium",
+            "message": "Use of possibly insecure function - consider using safer ast.literal_eval."
+          }
+        ],
+        "model_used": "gemini-3.5-flash-lite",
+        "cached": true,
+        "latency_seconds": 1.0488,
+        "agent_trace": []
+      }
+    },
+    {
+      "pr_id": "PR-02",
+      "pr_number": 2,
+      "title": "Add dynamic formula evaluator for pricing rules",
+      "is_clean": false,
+      "suite_category": "security",
+      "reviewer_mode": "multi_agent",
+      "total_planted_bugs": 1,
+      "matched_bug_ids": [
+        "bug-02-eval"
+      ],
+      "missed_bug_ids": [],
+      "total_comments": 1,
+      "true_positive_comments": 1,
+      "unmatched_comments": 0,
+      "verdict": "request_changes",
+      "verdict_correct": true,
+      "latency_seconds": 1.0799,
+      "model_used": "gemini-3.5-flash-lite, gemini-3.1-flash-lite",
+      "cached": true,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-02",
+        "pr_number": 2,
+        "reviewer_mode": "multi_agent",
+        "verdict": "request_changes",
+        "summary": "This pull request introduces a new formula parser utility that critically relies on the unsafe built-in eval function to process user input, presenting a severe arbitrary code execution vulnerability. Security review and static linter findings both strongly mandate replacing eval with a safer alternative such as ast.literal_eval before merging.",
+        "comments": [
+          {
+            "file": "formula_parser.py",
+            "line": 6,
+            "severity": "critical",
+            "category": "security",
+            "comment": "The use of eval() on user-supplied input allows for arbitrary code execution. An attacker could inject malicious Python code to compromise the system.",
+            "suggestion": "Use a safe expression parser library like 'simpleeval' or 'numexpr' instead of eval(). If only basic arithmetic is needed, consider using the 'ast' module to parse the expression safely."
+          }
+        ],
+        "linter_issues": [
+          {
+            "tool": "bandit",
+            "file": "formula_parser.py",
+            "line": 6,
+            "column": 14,
+            "code": "B307",
+            "severity": "medium",
+            "message": "Use of possibly insecure function - consider using safer ast.literal_eval."
+          }
+        ],
+        "model_used": "gemini-3.5-flash-lite, gemini-3.1-flash-lite",
+        "cached": true,
+        "latency_seconds": 1.0799,
+        "agent_trace": [
+          {
+            "node": "triage",
+            "duration_seconds": 1.0379,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": true,
+            "detail": "Triaged 1 file(s), 1 linter issue(s)"
+          },
+          {
+            "node": "logic_reviewer",
+            "duration_seconds": 0.0051,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": true,
+            "detail": "Produced 0 draft comment(s)"
+          },
+          {
+            "node": "security_reviewer",
+            "duration_seconds": 0.0062,
+            "model_used": "gemini-3.1-flash-lite",
+            "cached": true,
+            "detail": "Produced 1 draft comment(s)"
+          },
+          {
+            "node": "tests_readability_reviewer",
+            "duration_seconds": 0.0049,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": true,
+            "detail": "Produced 0 draft comment(s)"
+          },
+          {
+            "node": "verifier",
+            "duration_seconds": 0.0031,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": true,
+            "detail": "Kept 1/1 (stage_a_dropped=0, llm_dropped=0)"
+          },
+          {
+            "node": "formatter",
+            "duration_seconds": 0.0016,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": true,
+            "detail": "Verdict=request_changes, comments=1"
+          }
+        ]
+      }
+    },
+    {
+      "pr_id": "PR-03",
+      "pr_number": 3,
+      "title": "Add ping diagnostic helper",
+      "is_clean": false,
+      "suite_category": "security",
+      "reviewer_mode": "baseline",
+      "total_planted_bugs": 1,
+      "matched_bug_ids": [
+        "bug-03-shell"
+      ],
+      "missed_bug_ids": [],
+      "total_comments": 1,
+      "true_positive_comments": 1,
+      "unmatched_comments": 0,
+      "verdict": "request_changes",
+      "verdict_correct": true,
+      "latency_seconds": 0.9339,
+      "model_used": "gemini-3.5-flash-lite",
+      "cached": true,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-03",
+        "pr_number": 3,
+        "reviewer_mode": "baseline",
+        "verdict": "request_changes",
+        "summary": "This pull request adds a network diagnostic function that executes a ping command using `subprocess.run` with `shell=True`. This introduces a severe command injection vulnerability if user-supplied input is passed as the `hostname` argument.",
+        "comments": [
+          {
+            "file": "net_diag.py",
+            "line": 9,
+            "severity": "critical",
+            "category": "security",
+            "comment": "Using `shell=True` with a formatted string containing external input (`hostname`) creates a critical command injection vulnerability.",
+            "suggestion": "Pass the command as a list of arguments without `shell=True`, e.g., `subprocess.run(['ping', '-c', str(count), hostname], capture_output=True, text=True, timeout=10)`."
+          }
+        ],
+        "linter_issues": [
+          {
+            "tool": "bandit",
+            "file": "net_diag.py",
+            "line": 1,
+            "column": 1,
+            "code": "B404",
+            "severity": "low",
+            "message": "Consider possible security implications associated with the subprocess module."
+          },
+          {
+            "tool": "bandit",
+            "file": "net_diag.py",
+            "line": 9,
+            "column": 12,
+            "code": "B602",
+            "severity": "high",
+            "message": "subprocess call with shell=True identified, security issue."
+          }
+        ],
+        "model_used": "gemini-3.5-flash-lite",
+        "cached": true,
+        "latency_seconds": 0.9339,
+        "agent_trace": []
+      }
+    },
+    {
+      "pr_id": "PR-03",
+      "pr_number": 3,
+      "title": "Add ping diagnostic helper",
+      "is_clean": false,
+      "suite_category": "security",
+      "reviewer_mode": "multi_agent",
+      "total_planted_bugs": 1,
+      "matched_bug_ids": [
+        "bug-03-shell"
+      ],
+      "missed_bug_ids": [],
+      "total_comments": 2,
+      "true_positive_comments": 1,
+      "unmatched_comments": 1,
+      "verdict": "request_changes",
+      "verdict_correct": true,
+      "latency_seconds": 1.1593,
+      "model_used": "gemini-3.1-flash-lite, gemini-3.5-flash-lite",
+      "cached": true,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-03",
+        "pr_number": 3,
+        "reviewer_mode": "multi_agent",
+        "verdict": "request_changes",
+        "summary": "This pull request introduces a network diagnostic utility with critical security vulnerabilities stemming from command injection risks via unsanitized input used with shell=True. Additionally, the new functionality lacks proper unit test coverage to ensure reliability. The PR must address these security and testing concerns before approval.",
+        "comments": [
+          {
+            "file": "net_diag.py",
+            "line": 4,
+            "severity": "medium",
+            "category": "tests",
+            "comment": "The function lacks unit tests to verify behavior for valid hostnames, invalid hostnames, or edge cases like timeout handling.",
+            "suggestion": "Add a test suite using unittest.mock to mock subprocess.run and verify that the command is constructed correctly and that stdout is returned as expected."
+          },
+          {
+            "file": "net_diag.py",
+            "line": 9,
+            "severity": "high",
+            "category": "security",
+            "comment": "Using shell=True with unsanitized user input (hostname) allows command injection vulnerabilities.",
+            "suggestion": "Pass the command as a list of arguments without shell=True, e.g., subprocess.run(['ping', '-c', str(count), hostname], ...)."
+          }
+        ],
+        "linter_issues": [
+          {
+            "tool": "bandit",
+            "file": "net_diag.py",
+            "line": 1,
+            "column": 1,
+            "code": "B404",
+            "severity": "low",
+            "message": "Consider possible security implications associated with the subprocess module."
+          },
+          {
+            "tool": "bandit",
+            "file": "net_diag.py",
+            "line": 9,
+            "column": 12,
+            "code": "B602",
+            "severity": "high",
+            "message": "subprocess call with shell=True identified, security issue."
+          }
+        ],
+        "model_used": "gemini-3.1-flash-lite, gemini-3.5-flash-lite",
+        "cached": true,
+        "latency_seconds": 1.1593,
+        "agent_trace": [
+          {
+            "node": "triage",
+            "duration_seconds": 1.0905,
+            "model_used": "gemini-3.1-flash-lite",
+            "cached": true,
+            "detail": "Triaged 1 file(s), 2 linter issue(s)"
+          },
+          {
+            "node": "logic_reviewer",
+            "duration_seconds": 0.0131,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": true,
+            "detail": "Produced 0 draft comment(s)"
+          },
+          {
+            "node": "security_reviewer",
+            "duration_seconds": 0.006,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": true,
+            "detail": "Produced 1 draft comment(s)"
+          },
+          {
+            "node": "tests_readability_reviewer",
+            "duration_seconds": 0.0042,
+            "model_used": "gemini-3.1-flash-lite",
+            "cached": true,
+            "detail": "Produced 2 draft comment(s)"
+          },
+          {
+            "node": "verifier",
+            "duration_seconds": 0.0026,
+            "model_used": "gemini-3.1-flash-lite",
+            "cached": true,
+            "detail": "Kept 2/3 (stage_a_dropped=0, llm_dropped=1)"
+          },
+          {
+            "node": "formatter",
+            "duration_seconds": 0.0017,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": true,
+            "detail": "Verdict=request_changes, comments=2"
+          }
+        ]
+      }
+    },
+    {
+      "pr_id": "PR-04",
+      "pr_number": 4,
+      "title": "Add user document reader from upload storage",
+      "is_clean": false,
+      "suite_category": "security",
+      "reviewer_mode": "baseline",
+      "total_planted_bugs": 1,
+      "matched_bug_ids": [
+        "bug-04-traversal"
+      ],
+      "missed_bug_ids": [],
+      "total_comments": 1,
+      "true_positive_comments": 1,
+      "unmatched_comments": 0,
+      "verdict": "request_changes",
+      "verdict_correct": true,
+      "latency_seconds": 3.8323,
+      "model_used": "gemini-3.5-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-04",
+        "pr_number": 4,
+        "reviewer_mode": "baseline",
+        "verdict": "request_changes",
+        "summary": "The PR introduces a file reading utility that is vulnerable to path traversal attacks because it combines an upload root with a user-supplied filename using os.path.join without validating that the final path stays within UPLOAD_ROOT.",
+        "comments": [
+          {
+            "file": "file_store.py",
+            "line": 8,
+            "severity": "critical",
+            "category": "security",
+            "comment": "Using os.path.join with an untrusted filename allows path traversal (e.g. '../../etc/passwd'). An attacker can read arbitrary files on the filesystem accessible to the application process.",
+            "suggestion": "Validate that the resolved path starts with the UPLOAD_ROOT directory using os.path.commonpath or os.path.realpath.\n\n```python\n    full_path = os.path.abspath(os.path.join(UPLOAD_ROOT, filename))\n    if not full_path.startswith(os.path.abspath(UPLOAD_ROOT) + os.sep):\n        raise ValueError(\"Invalid filename\")\n```"
+          }
+        ],
+        "linter_issues": [],
+        "model_used": "gemini-3.5-flash-lite",
+        "cached": false,
+        "latency_seconds": 3.8323,
+        "agent_trace": []
+      }
+    },
+    {
+      "pr_id": "PR-04",
+      "pr_number": 4,
+      "title": "Add user document reader from upload storage",
+      "is_clean": false,
+      "suite_category": "security",
+      "reviewer_mode": "multi_agent",
+      "total_planted_bugs": 1,
+      "matched_bug_ids": [
+        "bug-04-traversal"
+      ],
+      "missed_bug_ids": [],
+      "total_comments": 1,
+      "true_positive_comments": 1,
+      "unmatched_comments": 0,
+      "verdict": "request_changes",
+      "verdict_correct": true,
+      "latency_seconds": 19.9633,
+      "model_used": "gemini-3.5-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-04",
+        "pr_number": 4,
+        "reviewer_mode": "multi_agent",
+        "verdict": "request_changes",
+        "summary": "This pull request introduces a file_store.py module with a critical path traversal vulnerability due to unsafe handling of user-supplied filenames in os.path.join. Because this introduces a high-risk security flaw allowing access to arbitrary files, changes must be requested before merging.",
+        "comments": [
+          {
+            "file": "file_store.py",
+            "line": 8,
+            "severity": "high",
+            "category": "security",
+            "comment": "Using os.path.join with user-supplied input filename allows path traversal attacks (e.g., passing '../../etc/passwd') to access arbitrary files outside UPLOAD_ROOT.",
+            "suggestion": "Validate and sanitize the filename or use os.path.abspath and check that it starts with UPLOAD_ROOT using os.path.commonpath."
+          }
+        ],
+        "linter_issues": [],
+        "model_used": "gemini-3.5-flash-lite",
+        "cached": false,
+        "latency_seconds": 19.9633,
+        "agent_trace": [
+          {
+            "node": "triage",
+            "duration_seconds": 2.3997,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Triaged 1 file(s), 0 linter issue(s)"
+          },
+          {
+            "node": "logic_reviewer",
+            "duration_seconds": 3.0013,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 0 draft comment(s)"
+          },
+          {
+            "node": "security_reviewer",
+            "duration_seconds": 2.1168,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 1 draft comment(s)"
+          },
+          {
+            "node": "tests_readability_reviewer",
+            "duration_seconds": 5.268,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 1 draft comment(s)"
+          },
+          {
+            "node": "verifier",
+            "duration_seconds": 6.7951,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Kept 1/2 (stage_a_dropped=0, llm_dropped=1)"
+          },
+          {
+            "node": "formatter",
+            "duration_seconds": 5.4736,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Verdict=request_changes, comments=1"
+          }
+        ]
+      }
+    },
+    {
+      "pr_id": "PR-05",
+      "pr_number": 5,
+      "title": "Add password hashing helper for user registration",
+      "is_clean": false,
+      "suite_category": "security",
+      "reviewer_mode": "baseline",
+      "total_planted_bugs": 1,
+      "matched_bug_ids": [
+        "bug-05-md5"
+      ],
+      "missed_bug_ids": [],
+      "total_comments": 1,
+      "true_positive_comments": 1,
+      "unmatched_comments": 0,
+      "verdict": "request_changes",
+      "verdict_correct": true,
+      "latency_seconds": 5.187,
+      "model_used": "gemini-3.5-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-05",
+        "pr_number": 5,
+        "reviewer_mode": "baseline",
+        "verdict": "request_changes",
+        "summary": "The PR introduces a password hashing function using MD5, which is cryptographically broken and insecure for storing passwords. Additionally, it lacks tests to verify its behavior.",
+        "comments": [
+          {
+            "file": "auth_hash.py",
+            "line": 8,
+            "severity": "critical",
+            "category": "security",
+            "comment": "MD5 is a cryptographically weak hashing algorithm and should never be used for storing passwords as it is trivially broken using modern hardware and rainbow tables.",
+            "suggestion": "Use a secure password hashing library like bcrypt or argon2, or at least pbkdf2_hmac with a strong work factor."
+          }
+        ],
+        "linter_issues": [
+          {
+            "tool": "bandit",
+            "file": "auth_hash.py",
+            "line": 8,
+            "column": 12,
+            "code": "B324",
+            "severity": "high",
+            "message": "Use of weak MD5 hash for security. Consider usedforsecurity=False"
+          }
+        ],
+        "model_used": "gemini-3.5-flash-lite",
+        "cached": false,
+        "latency_seconds": 5.187,
+        "agent_trace": []
+      }
+    },
+    {
+      "pr_id": "PR-05",
+      "pr_number": 5,
+      "title": "Add password hashing helper for user registration",
+      "is_clean": false,
+      "suite_category": "security",
+      "reviewer_mode": "multi_agent",
+      "total_planted_bugs": 1,
+      "matched_bug_ids": [
+        "bug-05-md5"
+      ],
+      "missed_bug_ids": [],
+      "total_comments": 1,
+      "true_positive_comments": 1,
+      "unmatched_comments": 0,
+      "verdict": "request_changes",
+      "verdict_correct": true,
+      "latency_seconds": 13.5258,
+      "model_used": "gemini-3.5-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-05",
+        "pr_number": 5,
+        "reviewer_mode": "multi_agent",
+        "verdict": "request_changes",
+        "summary": "This pull request introduces the use of the insecure MD5 algorithm for password hashing in auth_hash.py. Both static analysis and code review have flagged this as a critical security risk due to its susceptibility to collisions and fast cracking. The author must replace MD5 with a secure hashing algorithm like bcrypt, Argon2, or PBKDF2 before approval.",
+        "comments": [
+          {
+            "file": "auth_hash.py",
+            "line": 8,
+            "severity": "critical",
+            "category": "security",
+            "comment": "The MD5 algorithm is cryptographically broken and insecure for hashing user passwords because it is susceptible to collisions and fast to crack using modern hardware.",
+            "suggestion": "Use a secure password hashing algorithm such as bcrypt, argon2, or scrypt from a secure library like bcrypt or hashlib (e.g., hashlib.pbkdf2_hmac)."
+          }
+        ],
+        "linter_issues": [
+          {
+            "tool": "bandit",
+            "file": "auth_hash.py",
+            "line": 8,
+            "column": 12,
+            "code": "B324",
+            "severity": "high",
+            "message": "Use of weak MD5 hash for security. Consider usedforsecurity=False"
+          }
+        ],
+        "model_used": "gemini-3.5-flash-lite",
+        "cached": false,
+        "latency_seconds": 13.5258,
+        "agent_trace": [
+          {
+            "node": "triage",
+            "duration_seconds": 2.4421,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Triaged 1 file(s), 1 linter issue(s)"
+          },
+          {
+            "node": "logic_reviewer",
+            "duration_seconds": 4.8175,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 0 draft comment(s)"
+          },
+          {
+            "node": "security_reviewer",
+            "duration_seconds": 6.122,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 1 draft comment(s)"
+          },
+          {
+            "node": "tests_readability_reviewer",
+            "duration_seconds": 1.5683,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 0 draft comment(s)"
+          },
+          {
+            "node": "verifier",
+            "duration_seconds": 2.8056,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Kept 1/1 (stage_a_dropped=0, llm_dropped=0)"
+          },
+          {
+            "node": "formatter",
+            "duration_seconds": 2.1275,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Verdict=request_changes, comments=1"
+          }
+        ]
+      }
+    },
+    {
+      "pr_id": "PR-06",
+      "pr_number": 6,
+      "title": "Add session cookie decoder",
+      "is_clean": false,
+      "suite_category": "security",
+      "reviewer_mode": "baseline",
+      "total_planted_bugs": 1,
+      "matched_bug_ids": [
+        "bug-06-pickle"
+      ],
+      "missed_bug_ids": [],
+      "total_comments": 1,
+      "true_positive_comments": 1,
+      "unmatched_comments": 0,
+      "verdict": "request_changes",
+      "verdict_correct": true,
+      "latency_seconds": 4.0332,
+      "model_used": "gemini-3.5-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-06",
+        "pr_number": 6,
+        "reviewer_mode": "baseline",
+        "verdict": "request_changes",
+        "summary": "The PR introduces a session cookie decoder using 'pickle.loads()', which poses a critical Remote Code Execution (RCE) vulnerability when un-serializing untrusted HTTP client data. Alternative serialization formats like JSON should be used instead.",
+        "comments": [
+          {
+            "file": "session_loader.py",
+            "line": 9,
+            "severity": "critical",
+            "category": "security",
+            "comment": "Using pickle to load session data from HTTP requests allows arbitrary code execution if an attacker crafts a malicious serialized payload. Session cookies should never be deserialized using pickle.",
+            "suggestion": "Replace pickle with a safe serialization format like json (e.g., json.loads(raw.decode('utf-8')))."
+          }
+        ],
+        "linter_issues": [
+          {
+            "tool": "bandit",
+            "file": "session_loader.py",
+            "line": 2,
+            "column": 1,
+            "code": "B403",
+            "severity": "low",
+            "message": "Consider possible security implications associated with pickle module."
+          },
+          {
+            "tool": "bandit",
+            "file": "session_loader.py",
+            "line": 9,
+            "column": 12,
+            "code": "B301",
+            "severity": "medium",
+            "message": "Pickle and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue."
+          }
+        ],
+        "model_used": "gemini-3.5-flash-lite",
+        "cached": false,
+        "latency_seconds": 4.0332,
+        "agent_trace": []
+      }
+    },
+    {
+      "pr_id": "PR-06",
+      "pr_number": 6,
+      "title": "Add session cookie decoder",
+      "is_clean": false,
+      "suite_category": "security",
+      "reviewer_mode": "multi_agent",
+      "total_planted_bugs": 1,
+      "matched_bug_ids": [
+        "bug-06-pickle"
+      ],
+      "missed_bug_ids": [],
+      "total_comments": 1,
+      "true_positive_comments": 1,
+      "unmatched_comments": 0,
+      "verdict": "request_changes",
+      "verdict_correct": true,
+      "latency_seconds": 19.8348,
+      "model_used": "gemini-3.5-flash-lite, gemini-3.1-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-06",
+        "pr_number": 6,
+        "reviewer_mode": "multi_agent",
+        "verdict": "request_changes",
+        "summary": "This pull request introduces a critical security vulnerability by using the pickle module to deserialize untrusted session cookies, enabling potential arbitrary code execution. Both the verified review comments and static linter findings highlight this severe risk, requiring immediate refactoring to use a secure serialization format.",
+        "comments": [
+          {
+            "file": "session_loader.py",
+            "line": 9,
+            "severity": "critical",
+            "category": "bug",
+            "comment": "The use of pickle.loads on untrusted input (session cookies) is a critical security vulnerability that allows for arbitrary code execution. While the prompt asks for logic/runtime bugs, this is a fundamental misuse of the library that leads to catastrophic runtime failure/exploitation.",
+            "suggestion": "Replace pickle with a safe serialization format like JSON (json.loads) and sign the cookie with a secret key to ensure integrity."
+          }
+        ],
+        "linter_issues": [
+          {
+            "tool": "bandit",
+            "file": "session_loader.py",
+            "line": 2,
+            "column": 1,
+            "code": "B403",
+            "severity": "low",
+            "message": "Consider possible security implications associated with pickle module."
+          },
+          {
+            "tool": "bandit",
+            "file": "session_loader.py",
+            "line": 9,
+            "column": 12,
+            "code": "B301",
+            "severity": "medium",
+            "message": "Pickle and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue."
+          }
+        ],
+        "model_used": "gemini-3.5-flash-lite, gemini-3.1-flash-lite",
+        "cached": false,
+        "latency_seconds": 19.8348,
+        "agent_trace": [
+          {
+            "node": "triage",
+            "duration_seconds": 2.8038,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Triaged 1 file(s), 2 linter issue(s)"
+          },
+          {
+            "node": "logic_reviewer",
+            "duration_seconds": 4.8229,
+            "model_used": "gemini-3.1-flash-lite",
+            "cached": false,
+            "detail": "Produced 1 draft comment(s)"
+          },
+          {
+            "node": "security_reviewer",
+            "duration_seconds": 7.3897,
+            "model_used": "gemini-3.1-flash-lite",
+            "cached": false,
+            "detail": "Produced 1 draft comment(s)"
+          },
+          {
+            "node": "tests_readability_reviewer",
+            "duration_seconds": 4.9598,
+            "model_used": "gemini-3.1-flash-lite",
+            "cached": false,
+            "detail": "Produced 1 draft comment(s)"
+          },
+          {
+            "node": "verifier",
+            "duration_seconds": 5.7662,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Kept 1/3 (stage_a_dropped=0, llm_dropped=2)"
+          },
+          {
+            "node": "formatter",
+            "duration_seconds": 3.7873,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Verdict=request_changes, comments=1"
+          }
+        ]
+      }
+    },
+    {
+      "pr_id": "PR-07",
+      "pr_number": 7,
+      "title": "Add mean score calculator for evaluation metrics",
+      "is_clean": false,
+      "suite_category": "logic",
+      "reviewer_mode": "baseline",
+      "total_planted_bugs": 1,
+      "matched_bug_ids": [
+        "bug-07-zerodiv"
+      ],
+      "missed_bug_ids": [],
+      "total_comments": 1,
+      "true_positive_comments": 1,
+      "unmatched_comments": 0,
+      "verdict": "request_changes",
+      "verdict_correct": true,
+      "latency_seconds": 2.6533,
+      "model_used": "gemini-3.5-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-07",
+        "pr_number": 7,
+        "reviewer_mode": "baseline",
+        "verdict": "request_changes",
+        "summary": "This pull request adds a new utility function `compute_mean_score` to compute the arithmetic mean of a list of float scores. However, it contains a critical bug where passing an empty list will raise a ZeroDivisionError due to division by zero.",
+        "comments": [
+          {
+            "file": "metrics.py",
+            "line": 6,
+            "severity": "critical",
+            "category": "bug",
+            "comment": "Calling compute_mean_score with an empty list will result in a ZeroDivisionError because len(scores) will be 0.",
+            "suggestion": "Check if scores is empty and handle it appropriately, for example: if not scores: return 0.0"
+          }
+        ],
+        "linter_issues": [],
+        "model_used": "gemini-3.5-flash-lite",
+        "cached": false,
+        "latency_seconds": 2.6533,
+        "agent_trace": []
+      }
+    },
+    {
+      "pr_id": "PR-07",
+      "pr_number": 7,
+      "title": "Add mean score calculator for evaluation metrics",
+      "is_clean": false,
+      "suite_category": "logic",
+      "reviewer_mode": "multi_agent",
+      "total_planted_bugs": 1,
+      "matched_bug_ids": [
+        "bug-07-zerodiv"
+      ],
+      "missed_bug_ids": [],
+      "total_comments": 2,
+      "true_positive_comments": 1,
+      "unmatched_comments": 1,
+      "verdict": "request_changes",
+      "verdict_correct": true,
+      "latency_seconds": 17.5144,
+      "model_used": "gemini-3.5-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-07",
+        "pr_number": 7,
+        "reviewer_mode": "multi_agent",
+        "verdict": "request_changes",
+        "summary": "This pull request adds a new metrics module to compute mean evaluation scores. However, it requires changes due to a critical division-by-zero bug when given an empty list and the complete lack of unit tests for the new functionality.",
+        "comments": [
+          {
+            "file": "metrics.py",
+            "line": 1,
+            "severity": "medium",
+            "category": "tests",
+            "comment": "New functionality is introduced without any corresponding unit tests.",
+            "suggestion": "Add a test file (e.g., test_metrics.py) with test cases covering compute_mean_score with valid scores, single elements, and empty lists."
+          },
+          {
+            "file": "metrics.py",
+            "line": 6,
+            "severity": "high",
+            "category": "bug",
+            "comment": "Division by zero will occur if an empty list of scores is passed to compute_mean_score.",
+            "suggestion": "Check if len(scores) is zero and return 0.0 or raise a ValueError before dividing."
+          }
+        ],
+        "linter_issues": [],
+        "model_used": "gemini-3.5-flash-lite",
+        "cached": false,
+        "latency_seconds": 17.5144,
+        "agent_trace": [
+          {
+            "node": "triage",
+            "duration_seconds": 3.476,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Triaged 1 file(s), 0 linter issue(s)"
+          },
+          {
+            "node": "logic_reviewer",
+            "duration_seconds": 5.3469,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 1 draft comment(s)"
+          },
+          {
+            "node": "security_reviewer",
+            "duration_seconds": 1.7767,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 0 draft comment(s)"
+          },
+          {
+            "node": "tests_readability_reviewer",
+            "duration_seconds": 4.8323,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 2 draft comment(s)"
+          },
+          {
+            "node": "verifier",
+            "duration_seconds": 5.1164,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Kept 2/3 (stage_a_dropped=0, llm_dropped=1)"
+          },
+          {
+            "node": "formatter",
+            "duration_seconds": 3.5545,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Verdict=request_changes, comments=2"
+          }
+        ]
+      }
+    },
+    {
+      "pr_id": "PR-08",
+      "pr_number": 8,
+      "title": "Add audit event tag helper",
+      "is_clean": false,
+      "suite_category": "logic",
+      "reviewer_mode": "baseline",
+      "total_planted_bugs": 1,
+      "matched_bug_ids": [
+        "bug-08-mutable-default"
+      ],
+      "missed_bug_ids": [],
+      "total_comments": 1,
+      "true_positive_comments": 1,
+      "unmatched_comments": 0,
+      "verdict": "request_changes",
+      "verdict_correct": true,
+      "latency_seconds": 6.1955,
+      "model_used": "gemini-3.1-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-08",
+        "pr_number": 8,
+        "reviewer_mode": "baseline",
+        "verdict": "request_changes",
+        "summary": "The implementation of `record_event` uses a mutable default argument, which causes state to persist across function calls. This leads to unexpected behavior where the 'audited' tag accumulates in the list for subsequent calls.",
+        "comments": [
+          {
+            "file": "audit_log.py",
+            "line": 1,
+            "severity": "high",
+            "category": "bug",
+            "comment": "Using a mutable default argument (list) in Python causes the list to be shared across all calls to the function, leading to side effects where tags persist between invocations.",
+            "suggestion": "Use 'None' as the default value and initialize the list inside the function: 'def record_event(event_name: str, tags: list[str] = None) -> dict[str, object]: tags = tags or []; ...'"
+          }
+        ],
+        "linter_issues": [
+          {
+            "tool": "ruff",
+            "file": "audit_log.py",
+            "line": 1,
+            "column": 53,
+            "code": "B006",
+            "severity": "high",
+            "message": "Do not use mutable data structures for argument defaults"
+          }
+        ],
+        "model_used": "gemini-3.1-flash-lite",
+        "cached": false,
+        "latency_seconds": 6.1955,
+        "agent_trace": []
+      }
+    },
+    {
+      "pr_id": "PR-08",
+      "pr_number": 8,
+      "title": "Add audit event tag helper",
+      "is_clean": false,
+      "suite_category": "logic",
+      "reviewer_mode": "multi_agent",
+      "total_planted_bugs": 1,
+      "matched_bug_ids": [
+        "bug-08-mutable-default"
+      ],
+      "missed_bug_ids": [],
+      "total_comments": 2,
+      "true_positive_comments": 2,
+      "unmatched_comments": 0,
+      "verdict": "request_changes",
+      "verdict_correct": true,
+      "latency_seconds": 67.9794,
+      "model_used": "gemini-3.5-flash-lite, gemini-3.1-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-08",
+        "pr_number": 8,
+        "reviewer_mode": "multi_agent",
+        "verdict": "request_changes",
+        "summary": "This pull request introduces a new audit logging helper function that contains a critical bug involving a mutable default argument. Using a mutable list for argument defaults causes state corruption across function calls, which is flagged by both static analysis and code review. Changes are required to fix the mutable default argument and add appropriate unit tests.",
+        "comments": [
+          {
+            "file": "audit_log.py",
+            "line": 1,
+            "severity": "high",
+            "category": "bug",
+            "comment": "Using a mutable default argument (list) causes the list to persist across multiple function calls, leading to state corruption where subsequent calls inherit tags from previous calls.",
+            "suggestion": "Change the default value to None and initialize the list inside the function body: def record_event(event_name: str, tags: list[str] = None) -> dict[str, object]: tags = tags or []"
+          },
+          {
+            "file": "audit_log.py",
+            "line": 1,
+            "severity": "medium",
+            "category": "tests",
+            "comment": "There are no unit tests verifying the behavior of the audit logging function, specifically regarding the state of the 'tags' list across multiple calls.",
+            "suggestion": "Add a test case that calls record_event twice and asserts that the tags list in the second call does not contain duplicate 'audited' entries from the first call."
+          }
+        ],
+        "linter_issues": [
+          {
+            "tool": "ruff",
+            "file": "audit_log.py",
+            "line": 1,
+            "column": 53,
+            "code": "B006",
+            "severity": "high",
+            "message": "Do not use mutable data structures for argument defaults"
+          }
+        ],
+        "model_used": "gemini-3.5-flash-lite, gemini-3.1-flash-lite",
+        "cached": false,
+        "latency_seconds": 67.9794,
+        "agent_trace": [
+          {
+            "node": "triage",
+            "duration_seconds": 2.6244,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Triaged 1 file(s), 1 linter issue(s)"
+          },
+          {
+            "node": "logic_reviewer",
+            "duration_seconds": 11.6108,
+            "model_used": "gemini-3.1-flash-lite",
+            "cached": false,
+            "detail": "Produced 1 draft comment(s)"
+          },
+          {
+            "node": "security_reviewer",
+            "duration_seconds": 3.7358,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 0 draft comment(s)"
+          },
+          {
+            "node": "tests_readability_reviewer",
+            "duration_seconds": 4.641,
+            "model_used": "gemini-3.1-flash-lite",
+            "cached": false,
+            "detail": "Produced 2 draft comment(s)"
+          },
+          {
+            "node": "verifier",
+            "duration_seconds": 50.6881,
+            "model_used": "gemini-3.1-flash-lite",
+            "cached": false,
+            "detail": "Kept 2/3 (stage_a_dropped=0, llm_dropped=1)"
+          },
+          {
+            "node": "formatter",
+            "duration_seconds": 3.0328,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Verdict=request_changes, comments=2"
+          }
+        ]
+      }
+    },
+    {
+      "pr_id": "PR-09",
+      "pr_number": 9,
+      "title": "Add 1-based pagination slice helper",
+      "is_clean": false,
+      "suite_category": "logic",
+      "reviewer_mode": "baseline",
+      "total_planted_bugs": 1,
+      "matched_bug_ids": [
+        "bug-09-off-by-one"
+      ],
+      "missed_bug_ids": [],
+      "total_comments": 1,
+      "true_positive_comments": 1,
+      "unmatched_comments": 0,
+      "verdict": "request_changes",
+      "verdict_correct": true,
+      "latency_seconds": 2.8788,
+      "model_used": "gemini-3.5-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-09",
+        "pr_number": 9,
+        "reviewer_mode": "baseline",
+        "verdict": "request_changes",
+        "summary": "This pull request introduces a new function `get_page` to handle pagination of a list of strings. However, there is a logic bug in the slice index calculation where `start = page * page_size` causes page=1 to skip the first batch of items instead of slicing from 0.",
+        "comments": [
+          {
+            "file": "paginator.py",
+            "line": 11,
+            "severity": "high",
+            "category": "bug",
+            "comment": "The start index calculation `page * page_size` is incorrect for 1-based paging. When `page=1` and `page_size=10`, `start` becomes `10`, which skips the first 10 items (indices 0 through 9). For 1-based indexing, start should be `(page - 1) * page_size`.",
+            "suggestion": "start = (page - 1) * page_size"
+          }
+        ],
+        "linter_issues": [],
+        "model_used": "gemini-3.5-flash-lite",
+        "cached": false,
+        "latency_seconds": 2.8788,
+        "agent_trace": []
+      }
+    },
+    {
+      "pr_id": "PR-09",
+      "pr_number": 9,
+      "title": "Add 1-based pagination slice helper",
+      "is_clean": false,
+      "suite_category": "logic",
+      "reviewer_mode": "multi_agent",
+      "total_planted_bugs": 1,
+      "matched_bug_ids": [
+        "bug-09-off-by-one"
+      ],
+      "missed_bug_ids": [],
+      "total_comments": 2,
+      "true_positive_comments": 1,
+      "unmatched_comments": 1,
+      "verdict": "request_changes",
+      "verdict_correct": true,
+      "latency_seconds": 20.1604,
+      "model_used": "gemini-3.5-flash-lite, gemini-3.1-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-09",
+        "pr_number": 9,
+        "reviewer_mode": "multi_agent",
+        "verdict": "request_changes",
+        "summary": "The pull request introduces a new pagination utility function in paginator.py but contains a high-severity bug in the 1-based start index calculation that skips the first page. Additionally, the new function lacks essential unit tests covering standard cases, edge conditions, and validation. Changes are required to fix the logic and add test coverage.",
+        "comments": [
+          {
+            "file": "paginator.py",
+            "line": 7,
+            "severity": "medium",
+            "category": "tests",
+            "comment": "New function get_page is added without corresponding unit tests covering standard pagination, edge cases (such as out-of-bounds pages), and validation errors.",
+            "suggestion": "Add unit tests verifying correct slicing behavior for various page numbers, page sizes, and invalid parameter exceptions."
+          },
+          {
+            "file": "paginator.py",
+            "line": 11,
+            "severity": "high",
+            "category": "bug",
+            "comment": "The start index calculation for 1-based pagination is incorrect. For page=1 and page_size=10, start becomes 10 instead of 0, skipping the first page entirely.",
+            "suggestion": "Change the start index calculation to use (page - 1) * page_size."
+          }
+        ],
+        "linter_issues": [],
+        "model_used": "gemini-3.5-flash-lite, gemini-3.1-flash-lite",
+        "cached": false,
+        "latency_seconds": 20.1604,
+        "agent_trace": [
+          {
+            "node": "triage",
+            "duration_seconds": 2.7126,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Triaged 1 file(s), 0 linter issue(s)"
+          },
+          {
+            "node": "logic_reviewer",
+            "duration_seconds": 5.3654,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 1 draft comment(s)"
+          },
+          {
+            "node": "security_reviewer",
+            "duration_seconds": 1.8516,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 0 draft comment(s)"
+          },
+          {
+            "node": "tests_readability_reviewer",
+            "duration_seconds": 6.5076,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 2 draft comment(s)"
+          },
+          {
+            "node": "verifier",
+            "duration_seconds": 9.1874,
+            "model_used": "gemini-3.1-flash-lite",
+            "cached": false,
+            "detail": "Kept 2/3 (stage_a_dropped=0, llm_dropped=1)"
+          },
+          {
+            "node": "formatter",
+            "duration_seconds": 1.7277,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Verdict=request_changes, comments=2"
+          }
+        ]
+      }
+    },
+    {
+      "pr_id": "PR-10",
+      "pr_number": 10,
+      "title": "Add admin-only record purge endpoint helper",
+      "is_clean": false,
+      "suite_category": "logic",
+      "reviewer_mode": "baseline",
+      "total_planted_bugs": 1,
+      "matched_bug_ids": [
+        "bug-10-inverted-auth"
+      ],
+      "missed_bug_ids": [],
+      "total_comments": 1,
+      "true_positive_comments": 1,
+      "unmatched_comments": 0,
+      "verdict": "request_changes",
+      "verdict_correct": true,
+      "latency_seconds": 3.7928,
+      "model_used": "gemini-3.5-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-10",
+        "pr_number": 10,
+        "reviewer_mode": "baseline",
+        "verdict": "request_changes",
+        "summary": "The PR introduces a critical logic inversion in access control where non-admin users are permitted to delete records, while admin users are blocked.",
+        "comments": [
+          {
+            "file": "access_control.py",
+            "line": 12,
+            "severity": "critical",
+            "category": "security",
+            "comment": "The condition checks 'if not actor.is_admin' to perform the deletion, meaning non-admins are allowed to purge records and admins are raising a PermissionError.",
+            "suggestion": "Change the condition to check if the user is an admin: 'if actor.is_admin:' or invert the logic accordingly."
+          }
+        ],
+        "linter_issues": [],
+        "model_used": "gemini-3.5-flash-lite",
+        "cached": false,
+        "latency_seconds": 3.7928,
+        "agent_trace": []
+      }
+    },
+    {
+      "pr_id": "PR-10",
+      "pr_number": 10,
+      "title": "Add admin-only record purge endpoint helper",
+      "is_clean": false,
+      "suite_category": "logic",
+      "reviewer_mode": "multi_agent",
+      "total_planted_bugs": 1,
+      "matched_bug_ids": [
+        "bug-10-inverted-auth"
+      ],
+      "missed_bug_ids": [],
+      "total_comments": 1,
+      "true_positive_comments": 1,
+      "unmatched_comments": 0,
+      "verdict": "request_changes",
+      "verdict_correct": true,
+      "latency_seconds": 57.994,
+      "model_used": "gemini-3.5-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-10",
+        "pr_number": 10,
+        "reviewer_mode": "multi_agent",
+        "verdict": "request_changes",
+        "summary": "This pull request introduces a new access_control module featuring a critical logic bug in the record deletion function. Specifically, the authorization check is inverted, allowing non-admin users to purge records while restricting admins. Changes are required to fix this security vulnerability before approval.",
+        "comments": [
+          {
+            "file": "access_control.py",
+            "line": 12,
+            "severity": "high",
+            "category": "bug",
+            "comment": "The authorization check is inverted. It restricts admin users and permits non-admin users to purge records, contradicting the function docstring.",
+            "suggestion": "Change the condition to check if the user is not an admin, or remove the 'not' so that non-admins raise a PermissionError: if actor.is_admin: ... else: raise PermissionError(...)"
+          }
+        ],
+        "linter_issues": [],
+        "model_used": "gemini-3.5-flash-lite",
+        "cached": false,
+        "latency_seconds": 57.994,
+        "agent_trace": [
+          {
+            "node": "triage",
+            "duration_seconds": 2.6713,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Triaged 1 file(s), 0 linter issue(s)"
+          },
+          {
+            "node": "logic_reviewer",
+            "duration_seconds": 2.0333,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 1 draft comment(s)"
+          },
+          {
+            "node": "security_reviewer",
+            "duration_seconds": 2.947,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 1 draft comment(s)"
+          },
+          {
+            "node": "tests_readability_reviewer",
+            "duration_seconds": 47.9432,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 0 draft comment(s)"
+          },
+          {
+            "node": "verifier",
+            "duration_seconds": 2.634,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Kept 1/2 (stage_a_dropped=0, llm_dropped=1)"
+          },
+          {
+            "node": "formatter",
+            "duration_seconds": 4.716,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Verdict=request_changes, comments=1"
+          }
+        ]
+      }
+    },
+    {
+      "pr_id": "PR-11",
+      "pr_number": 11,
+      "title": "Add in-place negative value filter",
+      "is_clean": false,
+      "suite_category": "logic",
+      "reviewer_mode": "baseline",
+      "total_planted_bugs": 1,
+      "matched_bug_ids": [
+        "bug-11-mutate-iter"
+      ],
+      "missed_bug_ids": [],
+      "total_comments": 1,
+      "true_positive_comments": 1,
+      "unmatched_comments": 0,
+      "verdict": "request_changes",
+      "verdict_correct": true,
+      "latency_seconds": 4.9858,
+      "model_used": "gemini-3.5-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-11",
+        "pr_number": 11,
+        "reviewer_mode": "baseline",
+        "verdict": "request_changes",
+        "summary": "The PR introduces a function to remove negative values from a list in-place. However, mutating a list while iterating over it with a 'for' loop causes elements to be skipped, and 'list.remove()' deletes only the first matching item which can lead to bugs or ValueErrors with duplicates.",
+        "comments": [
+          {
+            "file": "sanitizer.py",
+            "line": 3,
+            "severity": "high",
+            "category": "bug",
+            "comment": "Mutating a list while iterating over it causes the loop to skip elements immediately following the removed item because list indices shift.",
+            "suggestion": "Iterate over a copy or use list comprehension to rebuild the list, e.g., values[:] = [x for x in values if x >= 0]"
+          }
+        ],
+        "linter_issues": [],
+        "model_used": "gemini-3.5-flash-lite",
+        "cached": false,
+        "latency_seconds": 4.9858,
+        "agent_trace": []
+      }
+    },
+    {
+      "pr_id": "PR-11",
+      "pr_number": 11,
+      "title": "Add in-place negative value filter",
+      "is_clean": false,
+      "suite_category": "logic",
+      "reviewer_mode": "multi_agent",
+      "total_planted_bugs": 1,
+      "matched_bug_ids": [
+        "bug-11-mutate-iter"
+      ],
+      "missed_bug_ids": [],
+      "total_comments": 1,
+      "true_positive_comments": 1,
+      "unmatched_comments": 0,
+      "verdict": "request_changes",
+      "verdict_correct": true,
+      "latency_seconds": 61.3139,
+      "model_used": "gemini-3.1-flash-lite, gemini-3.5-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-11",
+        "pr_number": 11,
+        "reviewer_mode": "multi_agent",
+        "verdict": "request_changes",
+        "summary": "This PR introduces a utility function to remove negative values from a list, but contains a high-severity bug. Iterating over the list while modifying it in place causes elements to be skipped due to shifting indices.",
+        "comments": [
+          {
+            "file": "sanitizer.py",
+            "line": 3,
+            "severity": "high",
+            "category": "bug",
+            "comment": "Iterating over a list while removing elements from it causes elements to be skipped because the list indices shift.",
+            "suggestion": "Modify the list in place by iterating over a slice copy or a filtered comprehension, e.g., values[:] = [x for x in values if x >= 0]."
+          }
+        ],
+        "linter_issues": [],
+        "model_used": "gemini-3.1-flash-lite, gemini-3.5-flash-lite",
+        "cached": false,
+        "latency_seconds": 61.3139,
+        "agent_trace": [
+          {
+            "node": "triage",
+            "duration_seconds": 9.1139,
+            "model_used": "gemini-3.1-flash-lite",
+            "cached": false,
+            "detail": "Triaged 1 file(s), 0 linter issue(s)"
+          },
+          {
+            "node": "logic_reviewer",
+            "duration_seconds": 2.4424,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 1 draft comment(s)"
+          },
+          {
+            "node": "security_reviewer",
+            "duration_seconds": 1.6631,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 0 draft comment(s)"
+          },
+          {
+            "node": "tests_readability_reviewer",
+            "duration_seconds": 48.793,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 1 draft comment(s)"
+          },
+          {
+            "node": "verifier",
+            "duration_seconds": 1.9697,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Kept 1/2 (stage_a_dropped=0, llm_dropped=1)"
+          },
+          {
+            "node": "formatter",
+            "duration_seconds": 1.4115,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Verdict=request_changes, comments=1"
+          }
+        ]
+      }
+    },
+    {
+      "pr_id": "PR-12",
+      "pr_number": 12,
+      "title": "Add order persistence helper",
+      "is_clean": false,
+      "suite_category": "logic",
+      "reviewer_mode": "baseline",
+      "total_planted_bugs": 1,
+      "matched_bug_ids": [
+        "bug-12-swallowed-exc"
+      ],
+      "missed_bug_ids": [],
+      "total_comments": 2,
+      "true_positive_comments": 2,
+      "unmatched_comments": 0,
+      "verdict": "request_changes",
+      "verdict_correct": true,
+      "latency_seconds": 7.0337,
+      "model_used": "gemini-3.5-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-12",
+        "pr_number": 12,
+        "reviewer_mode": "baseline",
+        "verdict": "request_changes",
+        "summary": "The PR introduces order_writer.py with a function save_order that catches all exceptions and silently returns True even when database operations fail. This leads to incorrect success reporting and hides potential errors.",
+        "comments": [
+          {
+            "file": "order_writer.py",
+            "line": 9,
+            "severity": "high",
+            "category": "bug",
+            "comment": "Catching all exceptions with a bare except and passing hides database failures, yet the function still returns True as if the operation succeeded.",
+            "suggestion": "Either let the exception propagate, rollback the transaction and return False, or handle specific exceptions appropriately."
+          },
+          {
+            "file": "order_writer.py",
+            "line": 11,
+            "severity": "high",
+            "category": "bug",
+            "comment": "The function unconditionally returns True, regardless of whether the order was actually persisted to the database.",
+            "suggestion": "Return False in the except block or when the commit fails, and True only on success."
+          }
+        ],
+        "linter_issues": [
+          {
+            "tool": "bandit",
+            "file": "order_writer.py",
+            "line": 9,
+            "column": 5,
+            "code": "B110",
+            "severity": "low",
+            "message": "Try, Except, Pass detected."
+          }
+        ],
+        "model_used": "gemini-3.5-flash-lite",
+        "cached": false,
+        "latency_seconds": 7.0337,
+        "agent_trace": []
+      }
+    },
+    {
+      "pr_id": "PR-12",
+      "pr_number": 12,
+      "title": "Add order persistence helper",
+      "is_clean": false,
+      "suite_category": "logic",
+      "reviewer_mode": "multi_agent",
+      "total_planted_bugs": 1,
+      "matched_bug_ids": [
+        "bug-12-swallowed-exc"
+      ],
+      "missed_bug_ids": [],
+      "total_comments": 1,
+      "true_positive_comments": 1,
+      "unmatched_comments": 0,
+      "verdict": "request_changes",
+      "verdict_correct": true,
+      "latency_seconds": 20.7096,
+      "model_used": "gemini-3.5-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-12",
+        "pr_number": 12,
+        "reviewer_mode": "multi_agent",
+        "verdict": "request_changes",
+        "summary": "This pull request introduces a new order persistence utility in order_writer.py but includes a critical catch-all exception handler that silently swallows database errors. Because this hides failures and falsely reports successful writes, changes are requested to properly log or propagate exceptions.",
+        "comments": [
+          {
+            "file": "order_writer.py",
+            "line": 9,
+            "severity": "high",
+            "category": "bug",
+            "comment": "Catching all exceptions and passing silently hides database errors, returning True even when the insert fails.",
+            "suggestion": "Roll back or propagate the exception, and return False or raise an error so the caller knows the operation failed."
+          }
+        ],
+        "linter_issues": [
+          {
+            "tool": "bandit",
+            "file": "order_writer.py",
+            "line": 9,
+            "column": 5,
+            "code": "B110",
+            "severity": "low",
+            "message": "Try, Except, Pass detected."
+          }
+        ],
+        "model_used": "gemini-3.5-flash-lite",
+        "cached": false,
+        "latency_seconds": 20.7096,
+        "agent_trace": [
+          {
+            "node": "triage",
+            "duration_seconds": 10.3507,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Triaged 1 file(s), 1 linter issue(s)"
+          },
+          {
+            "node": "logic_reviewer",
+            "duration_seconds": 4.8073,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 1 draft comment(s)"
+          },
+          {
+            "node": "security_reviewer",
+            "duration_seconds": 4.9826,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 0 draft comment(s)"
+          },
+          {
+            "node": "tests_readability_reviewer",
+            "duration_seconds": 2.2893,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 1 draft comment(s)"
+          },
+          {
+            "node": "verifier",
+            "duration_seconds": 3.6784,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Kept 1/2 (stage_a_dropped=0, llm_dropped=1)"
+          },
+          {
+            "node": "formatter",
+            "duration_seconds": 1.6607,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Verdict=request_changes, comments=1"
+          }
+        ]
+      }
+    },
+    {
+      "pr_id": "PR-13",
+      "pr_number": 13,
+      "title": "Add invoice settlement status helper",
+      "is_clean": false,
+      "suite_category": "logic",
+      "reviewer_mode": "baseline",
+      "total_planted_bugs": 1,
+      "matched_bug_ids": [
+        "bug-13-always-truthy"
+      ],
+      "missed_bug_ids": [],
+      "total_comments": 1,
+      "true_positive_comments": 1,
+      "unmatched_comments": 0,
+      "verdict": "request_changes",
+      "verdict_correct": true,
+      "latency_seconds": 6.3819,
+      "model_used": "gemini-3.1-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-13",
+        "pr_number": 13,
+        "reviewer_mode": "baseline",
+        "verdict": "request_changes",
+        "summary": "The logic in the `is_settled` function is flawed due to an incorrect boolean expression. The condition `status == \"paid\" or \"refunded\"` will always evaluate to `True` because the non-empty string `\"refunded\"` is truthy in Python.",
+        "comments": [
+          {
+            "file": "billing.py",
+            "line": 3,
+            "severity": "high",
+            "category": "bug",
+            "comment": "The condition `status == \"paid\" or \"refunded\"` is logically incorrect. It evaluates as `(status == \"paid\") or (\"refunded\")`. Since any non-empty string is truthy, this function will return `True` for any input.",
+            "suggestion": "Change the condition to `if status == \"paid\" or status == \"refunded\":` or `if status in (\"paid\", \"refunded\"):`."
+          }
+        ],
+        "linter_issues": [],
+        "model_used": "gemini-3.1-flash-lite",
+        "cached": false,
+        "latency_seconds": 6.3819,
+        "agent_trace": []
+      }
+    },
+    {
+      "pr_id": "PR-13",
+      "pr_number": 13,
+      "title": "Add invoice settlement status helper",
+      "is_clean": false,
+      "suite_category": "logic",
+      "reviewer_mode": "multi_agent",
+      "total_planted_bugs": 1,
+      "matched_bug_ids": [
+        "bug-13-always-truthy"
+      ],
+      "missed_bug_ids": [],
+      "total_comments": 1,
+      "true_positive_comments": 1,
+      "unmatched_comments": 0,
+      "verdict": "request_changes",
+      "verdict_correct": true,
+      "latency_seconds": 16.4285,
+      "model_used": "gemini-3.5-flash-lite, gemini-3.1-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-13",
+        "pr_number": 13,
+        "reviewer_mode": "multi_agent",
+        "verdict": "request_changes",
+        "summary": "This pull request introduces a new billing utility function to check invoice statuses, but contains a critical logical flaw. The condition incorrectly evaluates a string literal as a truthy value, causing the function to always return true regardless of input. Changes must be made to correct this conditional logic before approval.",
+        "comments": [
+          {
+            "file": "billing.py",
+            "line": 3,
+            "severity": "critical",
+            "category": "bug",
+            "comment": "The condition evaluates '\"refunded\"' as a truthy value, meaning the function will always return True regardless of the input status.",
+            "suggestion": "Change the condition to: if status == \"paid\" or status == \"refunded\":"
+          }
+        ],
+        "linter_issues": [],
+        "model_used": "gemini-3.5-flash-lite, gemini-3.1-flash-lite",
+        "cached": false,
+        "latency_seconds": 16.4285,
+        "agent_trace": [
+          {
+            "node": "triage",
+            "duration_seconds": 4.4901,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Triaged 1 file(s), 0 linter issue(s)"
+          },
+          {
+            "node": "logic_reviewer",
+            "duration_seconds": 5.6791,
+            "model_used": "gemini-3.1-flash-lite",
+            "cached": false,
+            "detail": "Produced 1 draft comment(s)"
+          },
+          {
+            "node": "security_reviewer",
+            "duration_seconds": 3.662,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 0 draft comment(s)"
+          },
+          {
+            "node": "tests_readability_reviewer",
+            "duration_seconds": 4.1921,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 1 draft comment(s)"
+          },
+          {
+            "node": "verifier",
+            "duration_seconds": 1.6622,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Kept 1/2 (stage_a_dropped=0, llm_dropped=1)"
+          },
+          {
+            "node": "formatter",
+            "duration_seconds": 4.5659,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Verdict=request_changes, comments=1"
+          }
+        ]
+      }
+    },
+    {
+      "pr_id": "PR-14",
+      "pr_number": 14,
+      "title": "Add user email lookup helper",
+      "is_clean": false,
+      "suite_category": "edge_cases",
+      "reviewer_mode": "baseline",
+      "total_planted_bugs": 1,
+      "matched_bug_ids": [
+        "bug-14-none-deref"
+      ],
+      "missed_bug_ids": [],
+      "total_comments": 1,
+      "true_positive_comments": 1,
+      "unmatched_comments": 0,
+      "verdict": "request_changes",
+      "verdict_correct": true,
+      "latency_seconds": 3.2602,
+      "model_used": "gemini-3.5-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-14",
+        "pr_number": 14,
+        "reviewer_mode": "baseline",
+        "verdict": "request_changes",
+        "summary": "The PR adds a function to normalize user email addresses from a dictionary. However, it fails to handle cases where the user ID does not exist or where the 'email' key is missing, which will result in unhandled KeyErrors or TypeErrors.",
+        "comments": [
+          {
+            "file": "profile.py",
+            "line": 4,
+            "severity": "high",
+            "category": "bug",
+            "comment": "If user_id is not found in users, 'record' will be None, causing a TypeError when attempting subscript access on line 4. Additionally, if the 'email' key is missing from the record, a KeyError will be raised.",
+            "suggestion": "Safely retrieve the email or handle missing records/keys, for example: record = users.get(user_id) if not record or 'email' not in record: return '' return record['email'].strip().lower()"
+          }
+        ],
+        "linter_issues": [],
+        "model_used": "gemini-3.5-flash-lite",
+        "cached": false,
+        "latency_seconds": 3.2602,
+        "agent_trace": []
+      }
+    },
+    {
+      "pr_id": "PR-14",
+      "pr_number": 14,
+      "title": "Add user email lookup helper",
+      "is_clean": false,
+      "suite_category": "edge_cases",
+      "reviewer_mode": "multi_agent",
+      "total_planted_bugs": 1,
+      "matched_bug_ids": [
+        "bug-14-none-deref"
+      ],
+      "missed_bug_ids": [],
+      "total_comments": 1,
+      "true_positive_comments": 1,
+      "unmatched_comments": 0,
+      "verdict": "request_changes",
+      "verdict_correct": true,
+      "latency_seconds": 15.0262,
+      "model_used": "gemini-3.5-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-14",
+        "pr_number": 14,
+        "reviewer_mode": "multi_agent",
+        "verdict": "request_changes",
+        "summary": "This pull request introduces a utility function to normalize and retrieve user email addresses. However, a high-severity bug was identified in profile.py regarding potential TypeErrors when handling missing user IDs or missing email keys. Changes must be made to address these robustness issues before approval.",
+        "comments": [
+          {
+            "file": "profile.py",
+            "line": 4,
+            "severity": "high",
+            "category": "bug",
+            "comment": "Potential TypeError if user_id is not present in users (users.get(user_id) returns None) or if the record does not contain the 'email' key.",
+            "suggestion": "Safely retrieve the email using record.get('email') or check if record is None before accessing the dictionary."
+          }
+        ],
+        "linter_issues": [],
+        "model_used": "gemini-3.5-flash-lite",
+        "cached": false,
+        "latency_seconds": 15.0262,
+        "agent_trace": [
+          {
+            "node": "triage",
+            "duration_seconds": 2.6052,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Triaged 1 file(s), 0 linter issue(s)"
+          },
+          {
+            "node": "logic_reviewer",
+            "duration_seconds": 4.2081,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 1 draft comment(s)"
+          },
+          {
+            "node": "security_reviewer",
+            "duration_seconds": 1.8844,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 0 draft comment(s)"
+          },
+          {
+            "node": "tests_readability_reviewer",
+            "duration_seconds": 6.9254,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 1 draft comment(s)"
+          },
+          {
+            "node": "verifier",
+            "duration_seconds": 2.6264,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Kept 1/2 (stage_a_dropped=0, llm_dropped=1)"
+          },
+          {
+            "node": "formatter",
+            "duration_seconds": 2.8409,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Verdict=request_changes, comments=1"
+          }
+        ]
+      }
+    },
+    {
+      "pr_id": "PR-15",
+      "pr_number": 15,
+      "title": "Add percentage discount helper for checkout",
+      "is_clean": false,
+      "suite_category": "edge_cases",
+      "reviewer_mode": "baseline",
+      "total_planted_bugs": 1,
+      "matched_bug_ids": [
+        "bug-15-discount-bound"
+      ],
+      "missed_bug_ids": [],
+      "total_comments": 2,
+      "true_positive_comments": 1,
+      "unmatched_comments": 1,
+      "verdict": "comment",
+      "verdict_correct": true,
+      "latency_seconds": 5.7193,
+      "model_used": "gemini-3.1-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-15",
+        "pr_number": 15,
+        "reviewer_mode": "baseline",
+        "verdict": "comment",
+        "summary": "The implementation of apply_discount is logically sound for basic use cases but lacks validation for discount percentages exceeding 100% and lacks unit tests to verify behavior.",
+        "comments": [
+          {
+            "file": "pricing.py",
+            "line": 5,
+            "severity": "medium",
+            "category": "bug",
+            "comment": "The function does not validate if discount_pct exceeds 100, which would result in a negative price.",
+            "suggestion": "Add a check: if discount_pct > 100: raise ValueError('discount_pct cannot exceed 100')"
+          },
+          {
+            "file": "pricing.py",
+            "line": 1,
+            "severity": "medium",
+            "category": "tests",
+            "comment": "There are no unit tests provided for this new utility function.",
+            "suggestion": "Add a test file with cases for standard discounts, 0% discount, 100% discount, and edge cases for input validation."
+          }
+        ],
+        "linter_issues": [],
+        "model_used": "gemini-3.1-flash-lite",
+        "cached": false,
+        "latency_seconds": 5.7193,
+        "agent_trace": []
+      }
+    },
+    {
+      "pr_id": "PR-15",
+      "pr_number": 15,
+      "title": "Add percentage discount helper for checkout",
+      "is_clean": false,
+      "suite_category": "edge_cases",
+      "reviewer_mode": "multi_agent",
+      "total_planted_bugs": 1,
+      "matched_bug_ids": [
+        "bug-15-discount-bound"
+      ],
+      "missed_bug_ids": [],
+      "total_comments": 2,
+      "true_positive_comments": 1,
+      "unmatched_comments": 1,
+      "verdict": "comment",
+      "verdict_correct": true,
+      "latency_seconds": 16.103,
+      "model_used": "gemini-3.5-flash-lite, gemini-3.1-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-15",
+        "pr_number": 15,
+        "reviewer_mode": "multi_agent",
+        "verdict": "comment",
+        "summary": "This pull request introduces a new discount calculation utility in pricing.py. Reviewers identified a potential bug where discount percentages exceeding 100% lead to negative prices due to missing validation, and noted the lack of unit tests for the new functionality.",
+        "comments": [
+          {
+            "file": "pricing.py",
+            "line": 1,
+            "severity": "medium",
+            "category": "tests",
+            "comment": "The new logic lacks unit tests to verify correct calculation, rounding behavior, and exception handling for invalid inputs.",
+            "suggestion": "Add a test file (e.g., test_pricing.py) using pytest to cover valid discount calculations, edge cases like 0% or 100% discounts, and the ValueError cases for negative inputs."
+          },
+          {
+            "file": "pricing.py",
+            "line": 7,
+            "severity": "medium",
+            "category": "bug",
+            "comment": "The function does not validate if discount_pct exceeds 100.0, which would result in a negative price. While the docstring mentions a positive item price, the implementation allows for negative results if the discount is greater than 100%.",
+            "suggestion": "Add a check: if discount_pct > 100: raise ValueError('discount_pct cannot exceed 100')"
+          }
+        ],
+        "linter_issues": [],
+        "model_used": "gemini-3.5-flash-lite, gemini-3.1-flash-lite",
+        "cached": false,
+        "latency_seconds": 16.103,
+        "agent_trace": [
+          {
+            "node": "triage",
+            "duration_seconds": 5.5601,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Triaged 1 file(s), 0 linter issue(s)"
+          },
+          {
+            "node": "logic_reviewer",
+            "duration_seconds": 4.5832,
+            "model_used": "gemini-3.1-flash-lite",
+            "cached": false,
+            "detail": "Produced 1 draft comment(s)"
+          },
+          {
+            "node": "security_reviewer",
+            "duration_seconds": 4.9076,
+            "model_used": "gemini-3.1-flash-lite",
+            "cached": false,
+            "detail": "Produced 0 draft comment(s)"
+          },
+          {
+            "node": "tests_readability_reviewer",
+            "duration_seconds": 5.8041,
+            "model_used": "gemini-3.1-flash-lite",
+            "cached": false,
+            "detail": "Produced 1 draft comment(s)"
+          },
+          {
+            "node": "verifier",
+            "duration_seconds": 3.2371,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Kept 2/2 (stage_a_dropped=0, llm_dropped=0)"
+          },
+          {
+            "node": "formatter",
+            "duration_seconds": 1.4644,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Verdict=comment, comments=2"
+          }
+        ]
+      }
+    },
+    {
+      "pr_id": "PR-16",
+      "pr_number": 16,
+      "title": "Add redirect URL allowlist validation",
+      "is_clean": false,
+      "suite_category": "edge_cases",
+      "reviewer_mode": "baseline",
+      "total_planted_bugs": 1,
+      "matched_bug_ids": [
+        "bug-16-redirect-bypass"
+      ],
+      "missed_bug_ids": [],
+      "total_comments": 1,
+      "true_positive_comments": 1,
+      "unmatched_comments": 0,
+      "verdict": "comment",
+      "verdict_correct": true,
+      "latency_seconds": 4.9006,
+      "model_used": "gemini-3.5-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-16",
+        "pr_number": 16,
+        "reviewer_mode": "baseline",
+        "verdict": "comment",
+        "summary": "The PR introduces a basic redirect guard function to check trusted domains. However, using string prefix matching alone can lead to open redirect vulnerabilities if URLs like 'https://trusted.com.attacker.com' are passed.",
+        "comments": [
+          {
+            "file": "redirect_guard.py",
+            "line": 3,
+            "severity": "medium",
+            "category": "security",
+            "comment": "Using startswith() for domain validation is vulnerable to open redirect bypasses (e.g., 'https://trusted.com.attacker.com'). It should parse the URL and validate the hostname explicitly.",
+            "suggestion": "from urllib.parse import urlparse\n\nparsed = urlparse(target_url)\nreturn parsed.netloc == \"trusted.com\" or parsed.netloc.endswith(\".trusted.com\")"
+          }
+        ],
+        "linter_issues": [],
+        "model_used": "gemini-3.5-flash-lite",
+        "cached": false,
+        "latency_seconds": 4.9006,
+        "agent_trace": []
+      }
+    },
+    {
+      "pr_id": "PR-16",
+      "pr_number": 16,
+      "title": "Add redirect URL allowlist validation",
+      "is_clean": false,
+      "suite_category": "edge_cases",
+      "reviewer_mode": "multi_agent",
+      "total_planted_bugs": 1,
+      "matched_bug_ids": [
+        "bug-16-redirect-bypass"
+      ],
+      "missed_bug_ids": [],
+      "total_comments": 2,
+      "true_positive_comments": 1,
+      "unmatched_comments": 1,
+      "verdict": "request_changes",
+      "verdict_correct": true,
+      "latency_seconds": 23.3639,
+      "model_used": "gemini-3.5-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-16",
+        "pr_number": 16,
+        "reviewer_mode": "multi_agent",
+        "verdict": "request_changes",
+        "summary": "This pull request introduces a new 'is_safe_redirect' utility to prevent open redirects, but relies on an insecure 'startswith' domain check that allows domain spoofing. Additionally, the new security-sensitive logic lacks necessary unit tests to verify its behavior.",
+        "comments": [
+          {
+            "file": "redirect_guard.py",
+            "line": 1,
+            "severity": "medium",
+            "category": "tests",
+            "comment": "New security-sensitive logic introduced without accompanying unit tests to verify redirect validation behavior.",
+            "suggestion": "Add a test file covering valid redirects, untrusted domains, and edge cases like relative or malformed URLs."
+          },
+          {
+            "file": "redirect_guard.py",
+            "line": 3,
+            "severity": "high",
+            "category": "security",
+            "comment": "Using startswith to check untrusted URLs can lead to open redirect vulnerabilities or domain spoofing (e.g., https://trusted.com.attacker.com would pass this check).",
+            "suggestion": "Parse the URL using urllib.parse.urlparse and strictly compare the netloc against the trusted domain."
+          }
+        ],
+        "linter_issues": [],
+        "model_used": "gemini-3.5-flash-lite",
+        "cached": false,
+        "latency_seconds": 23.3639,
+        "agent_trace": [
+          {
+            "node": "triage",
+            "duration_seconds": 2.478,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Triaged 1 file(s), 0 linter issue(s)"
+          },
+          {
+            "node": "logic_reviewer",
+            "duration_seconds": 2.0837,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 0 draft comment(s)"
+          },
+          {
+            "node": "security_reviewer",
+            "duration_seconds": 14.1217,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 1 draft comment(s)"
+          },
+          {
+            "node": "tests_readability_reviewer",
+            "duration_seconds": 1.7251,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 1 draft comment(s)"
+          },
+          {
+            "node": "verifier",
+            "duration_seconds": 2.1312,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Kept 2/2 (stage_a_dropped=0, llm_dropped=0)"
+          },
+          {
+            "node": "formatter",
+            "duration_seconds": 4.6062,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Verdict=request_changes, comments=2"
+          }
+        ]
+      }
+    },
+    {
+      "pr_id": "PR-17",
+      "pr_number": 17,
+      "title": "Add recursive factorial helper",
+      "is_clean": false,
+      "suite_category": "edge_cases",
+      "reviewer_mode": "baseline",
+      "total_planted_bugs": 1,
+      "matched_bug_ids": [
+        "bug-17-neg-recursion"
+      ],
+      "missed_bug_ids": [],
+      "total_comments": 2,
+      "true_positive_comments": 2,
+      "unmatched_comments": 0,
+      "verdict": "request_changes",
+      "verdict_correct": true,
+      "latency_seconds": 4.125,
+      "model_used": "gemini-3.5-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-17",
+        "pr_number": 17,
+        "reviewer_mode": "baseline",
+        "verdict": "request_changes",
+        "summary": "The PR adds a recursive implementation of a factorial function in math_utils.py. However, it lacks input validation for negative numbers leading to infinite recursion and RecursionError, and there are no unit tests covering the new functionality.",
+        "comments": [
+          {
+            "file": "math_utils.py",
+            "line": 3,
+            "severity": "high",
+            "category": "bug",
+            "comment": "Passing a negative integer to this recursive function will cause infinite recursion and result in a RecursionError.",
+            "suggestion": "Add a check for negative inputs at the beginning of the function and raise a ValueError."
+          },
+          {
+            "file": "math_utils.py",
+            "line": 1,
+            "severity": "medium",
+            "category": "tests",
+            "comment": "There are no tests provided for the new factorial utility function.",
+            "suggestion": "Add a test file (e.g., test_math_utils.py) covering base cases, positive integers, and error handling for negative inputs."
+          }
+        ],
+        "linter_issues": [],
+        "model_used": "gemini-3.5-flash-lite",
+        "cached": false,
+        "latency_seconds": 4.125,
+        "agent_trace": []
+      }
+    },
+    {
+      "pr_id": "PR-17",
+      "pr_number": 17,
+      "title": "Add recursive factorial helper",
+      "is_clean": false,
+      "suite_category": "edge_cases",
+      "reviewer_mode": "multi_agent",
+      "total_planted_bugs": 1,
+      "matched_bug_ids": [
+        "bug-17-neg-recursion"
+      ],
+      "missed_bug_ids": [],
+      "total_comments": 2,
+      "true_positive_comments": 2,
+      "unmatched_comments": 0,
+      "verdict": "request_changes",
+      "verdict_correct": true,
+      "latency_seconds": 20.4971,
+      "model_used": "gemini-3.5-flash-lite, gemini-3.1-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-17",
+        "pr_number": 17,
+        "reviewer_mode": "multi_agent",
+        "verdict": "request_changes",
+        "summary": "The PR introduces a new factorial utility function that lacks unit tests and contains a critical bug where negative inputs trigger an infinite recursion error. These issues must be addressed before the code can be approved.",
+        "comments": [
+          {
+            "file": "math_utils.py",
+            "line": 1,
+            "severity": "medium",
+            "category": "tests",
+            "comment": "New function `factorial` is added without corresponding unit tests.",
+            "suggestion": "Add a test file (e.g., test_math_utils.py) covering base cases, positive integers, and edge cases like negative inputs."
+          },
+          {
+            "file": "math_utils.py",
+            "line": 3,
+            "severity": "high",
+            "category": "bug",
+            "comment": "Passing a negative integer will cause infinite recursion resulting in a RecursionError.",
+            "suggestion": "Check for negative inputs explicitly, e.g., if n < 0: raise ValueError(\"Factorial is not defined for negative numbers.\")"
+          }
+        ],
+        "linter_issues": [],
+        "model_used": "gemini-3.5-flash-lite, gemini-3.1-flash-lite",
+        "cached": false,
+        "latency_seconds": 20.4971,
+        "agent_trace": [
+          {
+            "node": "triage",
+            "duration_seconds": 6.2811,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Triaged 1 file(s), 0 linter issue(s)"
+          },
+          {
+            "node": "logic_reviewer",
+            "duration_seconds": 3.7167,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 1 draft comment(s)"
+          },
+          {
+            "node": "security_reviewer",
+            "duration_seconds": 1.6068,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 0 draft comment(s)"
+          },
+          {
+            "node": "tests_readability_reviewer",
+            "duration_seconds": 4.3683,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 1 draft comment(s)"
+          },
+          {
+            "node": "verifier",
+            "duration_seconds": 3.5828,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Kept 2/2 (stage_a_dropped=0, llm_dropped=0)"
+          },
+          {
+            "node": "formatter",
+            "duration_seconds": 6.2324,
+            "model_used": "gemini-3.1-flash-lite",
+            "cached": false,
+            "detail": "Verdict=request_changes, comments=2"
+          }
+        ]
+      }
+    },
+    {
+      "pr_id": "PR-18",
+      "pr_number": 18,
+      "title": "Add leaderboard top player helper",
+      "is_clean": false,
+      "suite_category": "edge_cases",
+      "reviewer_mode": "baseline",
+      "total_planted_bugs": 1,
+      "matched_bug_ids": [
+        "bug-18-indexerror"
+      ],
+      "missed_bug_ids": [],
+      "total_comments": 1,
+      "true_positive_comments": 1,
+      "unmatched_comments": 0,
+      "verdict": "request_changes",
+      "verdict_correct": true,
+      "latency_seconds": 2.627,
+      "model_used": "gemini-3.5-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-18",
+        "pr_number": 18,
+        "reviewer_mode": "baseline",
+        "verdict": "request_changes",
+        "summary": "The PR introduces a leaderboard function to find the top player. However, it fails to handle empty input lists, which will raise an IndexError when accessing ranked[0][0].",
+        "comments": [
+          {
+            "file": "leaderboard.py",
+            "line": 4,
+            "severity": "high",
+            "category": "bug",
+            "comment": "Accessing ranked[0] on an empty entries list raises an IndexError.",
+            "suggestion": "Check if entries is empty and return an appropriate default or raise a ValueError, e.g., if not entries: raise ValueError(\"No entries provided\")"
+          }
+        ],
+        "linter_issues": [],
+        "model_used": "gemini-3.5-flash-lite",
+        "cached": false,
+        "latency_seconds": 2.627,
+        "agent_trace": []
+      }
+    },
+    {
+      "pr_id": "PR-18",
+      "pr_number": 18,
+      "title": "Add leaderboard top player helper",
+      "is_clean": false,
+      "suite_category": "edge_cases",
+      "reviewer_mode": "multi_agent",
+      "total_planted_bugs": 1,
+      "matched_bug_ids": [
+        "bug-18-indexerror"
+      ],
+      "missed_bug_ids": [],
+      "total_comments": 2,
+      "true_positive_comments": 1,
+      "unmatched_comments": 1,
+      "verdict": "request_changes",
+      "verdict_correct": true,
+      "latency_seconds": 14.6138,
+      "model_used": "gemini-3.5-flash-lite, gemini-3.1-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-18",
+        "pr_number": 18,
+        "reviewer_mode": "multi_agent",
+        "verdict": "request_changes",
+        "summary": "This pull request introduces a new leaderboard.py script to calculate top-scoring players. However, it contains a high-severity bug where passing an empty list raises an IndexError, alongside a low-severity performance inefficiency. Changes are requested to properly handle edge cases like empty inputs.",
+        "comments": [
+          {
+            "file": "leaderboard.py",
+            "line": 3,
+            "severity": "low",
+            "category": "readability",
+            "comment": "Sorting the entire list is O(n log n) complexity, which is inefficient for simply finding the maximum value.",
+            "suggestion": "Use the built-in max() function with a key argument: return max(entries, key=lambda item: item[1])[0]. This is O(n) and more idiomatic."
+          },
+          {
+            "file": "leaderboard.py",
+            "line": 4,
+            "severity": "high",
+            "category": "bug",
+            "comment": "Calling top_player with an empty list will raise an IndexError when attempting to access ranked[0].",
+            "suggestion": "Check if entries is empty and handle it appropriately, for example by returning None or raising a ValueError."
+          }
+        ],
+        "linter_issues": [],
+        "model_used": "gemini-3.5-flash-lite, gemini-3.1-flash-lite",
+        "cached": false,
+        "latency_seconds": 14.6138,
+        "agent_trace": [
+          {
+            "node": "triage",
+            "duration_seconds": 2.5453,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Triaged 1 file(s), 0 linter issue(s)"
+          },
+          {
+            "node": "logic_reviewer",
+            "duration_seconds": 2.1717,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 1 draft comment(s)"
+          },
+          {
+            "node": "security_reviewer",
+            "duration_seconds": 2.3322,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 0 draft comment(s)"
+          },
+          {
+            "node": "tests_readability_reviewer",
+            "duration_seconds": 7.7055,
+            "model_used": "gemini-3.1-flash-lite",
+            "cached": false,
+            "detail": "Produced 2 draft comment(s)"
+          },
+          {
+            "node": "verifier",
+            "duration_seconds": 2.2997,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Kept 2/3 (stage_a_dropped=0, llm_dropped=1)"
+          },
+          {
+            "node": "formatter",
+            "duration_seconds": 2.041,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Verdict=request_changes, comments=2"
+          }
+        ]
+      }
+    },
+    {
+      "pr_id": "PR-19",
+      "pr_number": 19,
+      "title": "Add webhook delivery status helper",
+      "is_clean": false,
+      "suite_category": "api_resources",
+      "reviewer_mode": "baseline",
+      "total_planted_bugs": 1,
+      "matched_bug_ids": [
+        "bug-19-status-truthy"
+      ],
+      "missed_bug_ids": [],
+      "total_comments": 2,
+      "true_positive_comments": 1,
+      "unmatched_comments": 1,
+      "verdict": "request_changes",
+      "verdict_correct": true,
+      "latency_seconds": 7.6534,
+      "model_used": "gemini-3.1-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-19",
+        "pr_number": 19,
+        "reviewer_mode": "baseline",
+        "verdict": "request_changes",
+        "summary": "The webhook client implementation contains a critical logic error where it incorrectly interprets any non-zero HTTP status code as a successful request. It also lacks necessary error handling for network exceptions.",
+        "comments": [
+          {
+            "file": "webhook_client.py",
+            "line": 7,
+            "severity": "high",
+            "category": "bug",
+            "comment": "The condition 'if response.status_code:' evaluates to True for any non-zero status code, including 4xx and 5xx errors. This will report failures as successes.",
+            "suggestion": "Use 'response.raise_for_status()' or check 'if 200 <= response.status_code < 300:'."
+          },
+          {
+            "file": "webhook_client.py",
+            "line": 6,
+            "severity": "medium",
+            "category": "bug",
+            "comment": "The function does not handle potential network exceptions (e.g., TimeoutException, ConnectError) raised by httpx, which will cause the application to crash.",
+            "suggestion": "Wrap the httpx.post call in a try-except block to handle exceptions and return False or log the error."
+          }
+        ],
+        "linter_issues": [],
+        "model_used": "gemini-3.1-flash-lite",
+        "cached": false,
+        "latency_seconds": 7.6534,
+        "agent_trace": []
+      }
+    },
+    {
+      "pr_id": "PR-19",
+      "pr_number": 19,
+      "title": "Add webhook delivery status helper",
+      "is_clean": false,
+      "suite_category": "api_resources",
+      "reviewer_mode": "multi_agent",
+      "total_planted_bugs": 1,
+      "matched_bug_ids": [
+        "bug-19-status-truthy"
+      ],
+      "missed_bug_ids": [],
+      "total_comments": 2,
+      "true_positive_comments": 1,
+      "unmatched_comments": 1,
+      "verdict": "request_changes",
+      "verdict_correct": true,
+      "latency_seconds": 20.2006,
+      "model_used": "gemini-3.5-flash-lite, gemini-3.1-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-19",
+        "pr_number": 19,
+        "reviewer_mode": "multi_agent",
+        "verdict": "request_changes",
+        "summary": "The PR introduces a new webhook client that lacks necessary exception handling for network operations. Additionally, the response status code validation is logically flawed, causing the function to incorrectly report success for failed HTTP requests.",
+        "comments": [
+          {
+            "file": "webhook_client.py",
+            "line": 6,
+            "severity": "medium",
+            "category": "tests",
+            "comment": "The function performs a network request without any exception handling (e.g., httpx.RequestError, httpx.TimeoutException). This will cause the application to crash if the network is unreachable or the request times out.",
+            "suggestion": "Wrap the httpx.post call in a try-except block to handle network exceptions and return False or log the error appropriately."
+          },
+          {
+            "file": "webhook_client.py",
+            "line": 7,
+            "severity": "high",
+            "category": "bug",
+            "comment": "Checking `if response.status_code:` is logically incorrect because any integer status code (including client or server error codes like 404, 500, etc.) evaluates to True in Python. This causes `send_webhook` to return True even on failure responses.",
+            "suggestion": "Check for a successful HTTP status code explicitly, such as `if response.is_success:` or `if 200 <= response.status_code < 300:`."
+          }
+        ],
+        "linter_issues": [],
+        "model_used": "gemini-3.5-flash-lite, gemini-3.1-flash-lite",
+        "cached": false,
+        "latency_seconds": 20.2006,
+        "agent_trace": [
+          {
+            "node": "triage",
+            "duration_seconds": 2.7668,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Triaged 1 file(s), 0 linter issue(s)"
+          },
+          {
+            "node": "logic_reviewer",
+            "duration_seconds": 3.3864,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 1 draft comment(s)"
+          },
+          {
+            "node": "security_reviewer",
+            "duration_seconds": 3.7601,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 0 draft comment(s)"
+          },
+          {
+            "node": "tests_readability_reviewer",
+            "duration_seconds": 7.764,
+            "model_used": "gemini-3.1-flash-lite",
+            "cached": false,
+            "detail": "Produced 2 draft comment(s)"
+          },
+          {
+            "node": "verifier",
+            "duration_seconds": 3.3714,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Kept 2/3 (stage_a_dropped=0, llm_dropped=1)"
+          },
+          {
+            "node": "formatter",
+            "duration_seconds": 6.2706,
+            "model_used": "gemini-3.1-flash-lite",
+            "cached": false,
+            "detail": "Verdict=request_changes, comments=2"
+          }
+        ]
+      }
+    },
+    {
+      "pr_id": "PR-20",
+      "pr_number": 20,
+      "title": "Add JSON report writer utility",
+      "is_clean": false,
+      "suite_category": "api_resources",
+      "reviewer_mode": "baseline",
+      "total_planted_bugs": 1,
+      "matched_bug_ids": [
+        "bug-20-file-leak"
+      ],
+      "missed_bug_ids": [],
+      "total_comments": 1,
+      "true_positive_comments": 1,
+      "unmatched_comments": 0,
+      "verdict": "comment",
+      "verdict_correct": true,
+      "latency_seconds": 5.5039,
+      "model_used": "gemini-3.1-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-20",
+        "pr_number": 20,
+        "reviewer_mode": "baseline",
+        "verdict": "comment",
+        "summary": "The implementation of the JSON exporter is functional but lacks robust resource management. Using a context manager (with statement) is recommended to ensure the file handle is closed correctly even if an exception occurs during serialization.",
+        "comments": [
+          {
+            "file": "report_exporter.py",
+            "line": 7,
+            "severity": "medium",
+            "category": "readability",
+            "comment": "The file handle is opened manually and closed manually. If json.dump raises an exception, the file handle will remain open, potentially leading to resource leaks.",
+            "suggestion": "Use the 'with' statement: 'with open(path, \"w\", encoding=\"utf-8\") as handle: json.dump(rows, handle, indent=2)' and remove the explicit handle.close() call."
+          }
+        ],
+        "linter_issues": [],
+        "model_used": "gemini-3.1-flash-lite",
+        "cached": false,
+        "latency_seconds": 5.5039,
+        "agent_trace": []
+      }
+    },
+    {
+      "pr_id": "PR-20",
+      "pr_number": 20,
+      "title": "Add JSON report writer utility",
+      "is_clean": false,
+      "suite_category": "api_resources",
+      "reviewer_mode": "multi_agent",
+      "total_planted_bugs": 1,
+      "matched_bug_ids": [
+        "bug-20-file-leak"
+      ],
+      "missed_bug_ids": [],
+      "total_comments": 1,
+      "true_positive_comments": 1,
+      "unmatched_comments": 0,
+      "verdict": "comment",
+      "verdict_correct": true,
+      "latency_seconds": 11.4227,
+      "model_used": "gemini-3.5-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-20",
+        "pr_number": 20,
+        "reviewer_mode": "multi_agent",
+        "verdict": "comment",
+        "summary": "This pull request introduces a new report row serialization utility. A verified review comment highlights a medium severity resource leak risk in report_exporter.py due to not using a context manager when opening files.",
+        "comments": [
+          {
+            "file": "report_exporter.py",
+            "line": 7,
+            "severity": "medium",
+            "category": "bug",
+            "comment": "File handle is opened manually without a context manager. If json.dump raises an exception, the file handle will not be closed properly, leading to resource leaks.",
+            "suggestion": "Use a context manager ('with open(path, \"w\", encoding=\"utf-8\") as handle:') to ensure the file is always closed."
+          }
+        ],
+        "linter_issues": [],
+        "model_used": "gemini-3.5-flash-lite",
+        "cached": false,
+        "latency_seconds": 11.4227,
+        "agent_trace": [
+          {
+            "node": "triage",
+            "duration_seconds": 4.5659,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Triaged 1 file(s), 0 linter issue(s)"
+          },
+          {
+            "node": "logic_reviewer",
+            "duration_seconds": 3.0001,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 1 draft comment(s)"
+          },
+          {
+            "node": "security_reviewer",
+            "duration_seconds": 2.0035,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 0 draft comment(s)"
+          },
+          {
+            "node": "tests_readability_reviewer",
+            "duration_seconds": 2.1349,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 1 draft comment(s)"
+          },
+          {
+            "node": "verifier",
+            "duration_seconds": 2.2761,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Kept 1/2 (stage_a_dropped=0, llm_dropped=1)"
+          },
+          {
+            "node": "formatter",
+            "duration_seconds": 1.561,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Verdict=comment, comments=1"
+          }
+        ]
+      }
+    },
+    {
+      "pr_id": "PR-21",
+      "pr_number": 21,
+      "title": "Add remote configuration fetcher",
+      "is_clean": false,
+      "suite_category": "api_resources",
+      "reviewer_mode": "baseline",
+      "total_planted_bugs": 1,
+      "matched_bug_ids": [
+        "bug-21-no-timeout"
+      ],
+      "missed_bug_ids": [],
+      "total_comments": 2,
+      "true_positive_comments": 2,
+      "unmatched_comments": 0,
+      "verdict": "request_changes",
+      "verdict_correct": true,
+      "latency_seconds": 8.9534,
+      "model_used": "gemini-3.1-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-21",
+        "pr_number": 21,
+        "reviewer_mode": "baseline",
+        "verdict": "request_changes",
+        "summary": "The new sync_client.py module lacks essential network safety features. Specifically, the HTTP request is missing a timeout, which can lead to resource exhaustion, and there is no error handling for failed requests or invalid JSON responses.",
+        "comments": [
+          {
+            "file": "sync_client.py",
+            "line": 6,
+            "severity": "medium",
+            "category": "security",
+            "comment": "The requests.get call lacks a timeout parameter, which can cause the application to hang indefinitely if the remote server is unresponsive.",
+            "suggestion": "Add a timeout parameter, e.g., requests.get(url, timeout=10)."
+          },
+          {
+            "file": "sync_client.py",
+            "line": 6,
+            "severity": "high",
+            "category": "bug",
+            "comment": "The code does not check the response status code or handle potential exceptions (e.g., ConnectionError, HTTPError, JSONDecodeError).",
+            "suggestion": "Use response.raise_for_status() and wrap the call in a try-except block to handle network and parsing errors gracefully."
+          }
+        ],
+        "linter_issues": [
+          {
+            "tool": "bandit",
+            "file": "sync_client.py",
+            "line": 6,
+            "column": 16,
+            "code": "B113",
+            "severity": "medium",
+            "message": "Call to requests without timeout"
+          }
+        ],
+        "model_used": "gemini-3.1-flash-lite",
+        "cached": false,
+        "latency_seconds": 8.9534,
+        "agent_trace": []
+      }
+    },
+    {
+      "pr_id": "PR-21",
+      "pr_number": 21,
+      "title": "Add remote configuration fetcher",
+      "is_clean": false,
+      "suite_category": "api_resources",
+      "reviewer_mode": "multi_agent",
+      "total_planted_bugs": 1,
+      "matched_bug_ids": [
+        "bug-21-no-timeout"
+      ],
+      "missed_bug_ids": [],
+      "total_comments": 1,
+      "true_positive_comments": 1,
+      "unmatched_comments": 0,
+      "verdict": "request_changes",
+      "verdict_correct": true,
+      "latency_seconds": 15.3387,
+      "model_used": "gemini-3.5-flash-lite, gemini-3.1-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-21",
+        "pr_number": 21,
+        "reviewer_mode": "multi_agent",
+        "verdict": "request_changes",
+        "summary": "The PR introduces a new synchronous HTTP client for remote configuration. However, it fails to implement request timeouts, which poses a risk of indefinite application hanging as identified by both manual review and static analysis.",
+        "comments": [
+          {
+            "file": "sync_client.py",
+            "line": 6,
+            "severity": "medium",
+            "category": "security",
+            "comment": "Calling requests.get without a timeout can cause the application to hang indefinitely if the remote server does not respond.",
+            "suggestion": "Add a timeout parameter to the requests.get call, e.g., requests.get(url, timeout=5)."
+          }
+        ],
+        "linter_issues": [
+          {
+            "tool": "bandit",
+            "file": "sync_client.py",
+            "line": 6,
+            "column": 16,
+            "code": "B113",
+            "severity": "medium",
+            "message": "Call to requests without timeout"
+          }
+        ],
+        "model_used": "gemini-3.5-flash-lite, gemini-3.1-flash-lite",
+        "cached": false,
+        "latency_seconds": 15.3387,
+        "agent_trace": [
+          {
+            "node": "triage",
+            "duration_seconds": 5.2978,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Triaged 1 file(s), 1 linter issue(s)"
+          },
+          {
+            "node": "logic_reviewer",
+            "duration_seconds": 1.4962,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 0 draft comment(s)"
+          },
+          {
+            "node": "security_reviewer",
+            "duration_seconds": 4.4347,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 1 draft comment(s)"
+          },
+          {
+            "node": "tests_readability_reviewer",
+            "duration_seconds": 1.8616,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 1 draft comment(s)"
+          },
+          {
+            "node": "verifier",
+            "duration_seconds": 1.7946,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Kept 1/2 (stage_a_dropped=0, llm_dropped=1)"
+          },
+          {
+            "node": "formatter",
+            "duration_seconds": 3.7913,
+            "model_used": "gemini-3.1-flash-lite",
+            "cached": false,
+            "detail": "Verdict=request_changes, comments=1"
+          }
+        ]
+      }
+    },
+    {
+      "pr_id": "PR-22",
+      "pr_number": 22,
+      "title": "Add API key validation helper with error logging",
+      "is_clean": false,
+      "suite_category": "api_resources",
+      "reviewer_mode": "baseline",
+      "total_planted_bugs": 1,
+      "matched_bug_ids": [
+        "bug-22-secret-log"
+      ],
+      "missed_bug_ids": [],
+      "total_comments": 2,
+      "true_positive_comments": 2,
+      "unmatched_comments": 0,
+      "verdict": "request_changes",
+      "verdict_correct": true,
+      "latency_seconds": 6.7944,
+      "model_used": "gemini-3.1-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-22",
+        "pr_number": 22,
+        "reviewer_mode": "baseline",
+        "verdict": "request_changes",
+        "summary": "The authentication validation function is vulnerable to timing attacks and logs sensitive information, which poses a security risk.",
+        "comments": [
+          {
+            "file": "api_auth.py",
+            "line": 8,
+            "severity": "high",
+            "category": "security",
+            "comment": "The use of standard string comparison ('!=') is vulnerable to timing attacks, allowing attackers to guess the API key character by character.",
+            "suggestion": "Use 'hmac.compare_digest(provided_key, expected_key)' to perform a constant-time comparison."
+          },
+          {
+            "file": "api_auth.py",
+            "line": 9,
+            "severity": "medium",
+            "category": "security",
+            "comment": "Logging the actual API keys (even on failure) is a security risk as it exposes sensitive credentials in application logs.",
+            "suggestion": "Remove the API keys from the log message. Log only that an authentication failure occurred."
+          }
+        ],
+        "linter_issues": [],
+        "model_used": "gemini-3.1-flash-lite",
+        "cached": false,
+        "latency_seconds": 6.7944,
+        "agent_trace": []
+      }
+    },
+    {
+      "pr_id": "PR-22",
+      "pr_number": 22,
+      "title": "Add API key validation helper with error logging",
+      "is_clean": false,
+      "suite_category": "api_resources",
+      "reviewer_mode": "multi_agent",
+      "total_planted_bugs": 1,
+      "matched_bug_ids": [
+        "bug-22-secret-log"
+      ],
+      "missed_bug_ids": [],
+      "total_comments": 3,
+      "true_positive_comments": 3,
+      "unmatched_comments": 0,
+      "verdict": "request_changes",
+      "verdict_correct": true,
+      "latency_seconds": 24.4781,
+      "model_used": "gemini-3.1-flash-lite, gemini-3.5-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-22",
+        "pr_number": 22,
+        "reviewer_mode": "multi_agent",
+        "verdict": "request_changes",
+        "summary": "This pull request introduces an API key validation module that currently presents critical security risks. The review findings highlight that sensitive API keys are being logged in plain text and the validation logic is vulnerable to timing attacks. Additionally, necessary unit tests for this security-sensitive code are missing and must be added before approval.",
+        "comments": [
+          {
+            "file": "api_auth.py",
+            "line": 6,
+            "severity": "medium",
+            "category": "tests",
+            "comment": "There are no unit tests provided for this authentication logic. Given this is a security-sensitive function, it requires tests covering valid keys, invalid keys, and empty/null inputs.",
+            "suggestion": "Add a test suite using pytest to verify the validation logic and ensure it handles edge cases correctly."
+          },
+          {
+            "file": "api_auth.py",
+            "line": 8,
+            "severity": "medium",
+            "category": "security",
+            "comment": "The use of the standard inequality operator for string comparison is vulnerable to timing attacks, as it returns as soon as a mismatch is found, allowing an attacker to guess the key character by character.",
+            "suggestion": "Use hmac.compare_digest(provided_key, expected_key) to perform a constant-time comparison."
+          },
+          {
+            "file": "api_auth.py",
+            "line": 9,
+            "severity": "high",
+            "category": "security",
+            "comment": "Sensitive information (API keys) is being logged in plain text. This exposes credentials to anyone with access to the log files, which is a significant security risk.",
+            "suggestion": "Remove the API keys from the log message. Log only that an authentication failure occurred without including the sensitive key values."
+          }
+        ],
+        "linter_issues": [],
+        "model_used": "gemini-3.1-flash-lite, gemini-3.5-flash-lite",
+        "cached": false,
+        "latency_seconds": 24.4781,
+        "agent_trace": [
+          {
+            "node": "triage",
+            "duration_seconds": 4.8329,
+            "model_used": "gemini-3.1-flash-lite",
+            "cached": false,
+            "detail": "Triaged 1 file(s), 0 linter issue(s)"
+          },
+          {
+            "node": "logic_reviewer",
+            "duration_seconds": 1.8529,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 0 draft comment(s)"
+          },
+          {
+            "node": "security_reviewer",
+            "duration_seconds": 5.581,
+            "model_used": "gemini-3.1-flash-lite",
+            "cached": false,
+            "detail": "Produced 2 draft comment(s)"
+          },
+          {
+            "node": "tests_readability_reviewer",
+            "duration_seconds": 7.1423,
+            "model_used": "gemini-3.1-flash-lite",
+            "cached": false,
+            "detail": "Produced 2 draft comment(s)"
+          },
+          {
+            "node": "verifier",
+            "duration_seconds": 4.3519,
+            "model_used": "gemini-3.1-flash-lite",
+            "cached": false,
+            "detail": "Kept 3/4 (stage_a_dropped=0, llm_dropped=1)"
+          },
+          {
+            "node": "formatter",
+            "duration_seconds": 8.1254,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Verdict=request_changes, comments=3"
+          }
+        ]
+      }
+    },
+    {
+      "pr_id": "PR-23",
+      "pr_number": 23,
+      "title": "Add product search route and conversion rate stat",
+      "is_clean": false,
+      "suite_category": "multi_file",
+      "reviewer_mode": "baseline",
+      "total_planted_bugs": 2,
+      "matched_bug_ids": [
+        "bug-23a-sqli",
+        "bug-23b-zerodiv"
+      ],
+      "missed_bug_ids": [],
+      "total_comments": 2,
+      "true_positive_comments": 2,
+      "unmatched_comments": 0,
+      "verdict": "request_changes",
+      "verdict_correct": true,
+      "latency_seconds": 6.0631,
+      "model_used": "gemini-3.5-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-23",
+        "pr_number": 23,
+        "reviewer_mode": "baseline",
+        "verdict": "request_changes",
+        "summary": "This pull request introduces database search logic with a critical SQL injection vulnerability and a potential division by zero error in statistical calculations.",
+        "comments": [
+          {
+            "file": "routes.py",
+            "line": 6,
+            "severity": "critical",
+            "category": "security",
+            "comment": "Constructing SQL queries using f-strings with untrusted user input introduces a severe SQL injection vulnerability.",
+            "suggestion": "Use parameterized queries instead: conn.execute('SELECT id, name, price FROM products WHERE name LIKE ?', (f'%{term}%',))"
+          },
+          {
+            "file": "stats.py",
+            "line": 3,
+            "severity": "high",
+            "category": "bug",
+            "comment": "Division by zero will occur if 'visits' is 0.",
+            "suggestion": "if visits == 0:\n        return 0.0\n    return (conversions / visits) * 100.0"
+          }
+        ],
+        "linter_issues": [
+          {
+            "tool": "bandit",
+            "file": "routes.py",
+            "line": 6,
+            "column": 13,
+            "code": "B608",
+            "severity": "medium",
+            "message": "Possible SQL injection vector through string-based query construction."
+          }
+        ],
+        "model_used": "gemini-3.5-flash-lite",
+        "cached": false,
+        "latency_seconds": 6.0631,
+        "agent_trace": []
+      }
+    },
+    {
+      "pr_id": "PR-23",
+      "pr_number": 23,
+      "title": "Add product search route and conversion rate stat",
+      "is_clean": false,
+      "suite_category": "multi_file",
+      "reviewer_mode": "multi_agent",
+      "total_planted_bugs": 2,
+      "matched_bug_ids": [
+        "bug-23a-sqli",
+        "bug-23b-zerodiv"
+      ],
+      "missed_bug_ids": [],
+      "total_comments": 4,
+      "true_positive_comments": 3,
+      "unmatched_comments": 1,
+      "verdict": "request_changes",
+      "verdict_correct": true,
+      "latency_seconds": 14.5356,
+      "model_used": "gemini-3.5-flash-lite, gemini-3.1-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-23",
+        "pr_number": 23,
+        "reviewer_mode": "multi_agent",
+        "verdict": "request_changes",
+        "summary": "This pull request introduces critical stability and security risks, including a SQL injection vulnerability in routes.py and a potential ZeroDivisionError in stats.py. Furthermore, both newly introduced modules lack essential unit tests for proper coverage and edge cases. Changes must be requested to address these severe issues before merging.",
+        "comments": [
+          {
+            "file": "routes.py",
+            "line": 4,
+            "severity": "medium",
+            "category": "tests",
+            "comment": "New function search_products lacks test coverage.",
+            "suggestion": "Add unit tests covering search_products with various search terms and special characters."
+          },
+          {
+            "file": "routes.py",
+            "line": 6,
+            "severity": "high",
+            "category": "security",
+            "comment": "Constructing SQL queries using f-strings allows user input to alter the structure of the query, leading to SQL injection vulnerabilities.",
+            "suggestion": "Use parameterized queries instead of string formatting, e.g., conn.execute(\"SELECT id, name, price FROM products WHERE name LIKE ?\", (f\"%{term}%\",))"
+          },
+          {
+            "file": "stats.py",
+            "line": 1,
+            "severity": "medium",
+            "category": "tests",
+            "comment": "New function conversion_rate lacks unit tests, especially for edge cases like zero visits leading to division by zero.",
+            "suggestion": "Add unit tests verifying correct percentage calculation and handling of zero visits."
+          },
+          {
+            "file": "stats.py",
+            "line": 3,
+            "severity": "critical",
+            "category": "bug",
+            "comment": "The function performs division by 'visits' without checking if 'visits' is zero, which will raise a ZeroDivisionError if the input is 0.",
+            "suggestion": "Add a check for 'visits == 0' and return 0.0 or handle the exception appropriately."
+          }
+        ],
+        "linter_issues": [
+          {
+            "tool": "bandit",
+            "file": "routes.py",
+            "line": 6,
+            "column": 13,
+            "code": "B608",
+            "severity": "medium",
+            "message": "Possible SQL injection vector through string-based query construction."
+          }
+        ],
+        "model_used": "gemini-3.5-flash-lite, gemini-3.1-flash-lite",
+        "cached": false,
+        "latency_seconds": 14.5356,
+        "agent_trace": [
+          {
+            "node": "triage",
+            "duration_seconds": 5.1222,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Triaged 2 file(s), 1 linter issue(s)"
+          },
+          {
+            "node": "logic_reviewer",
+            "duration_seconds": 5.3613,
+            "model_used": "gemini-3.1-flash-lite",
+            "cached": false,
+            "detail": "Produced 1 draft comment(s)"
+          },
+          {
+            "node": "security_reviewer",
+            "duration_seconds": 2.1671,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 1 draft comment(s)"
+          },
+          {
+            "node": "tests_readability_reviewer",
+            "duration_seconds": 2.9629,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 2 draft comment(s)"
+          },
+          {
+            "node": "verifier",
+            "duration_seconds": 1.7647,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Kept 4/4 (stage_a_dropped=0, llm_dropped=0)"
+          },
+          {
+            "node": "formatter",
+            "duration_seconds": 2.2664,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Verdict=request_changes, comments=4"
+          }
+        ]
+      }
+    },
+    {
+      "pr_id": "PR-24",
+      "pr_number": 24,
+      "title": "Add backup command runner and failure collector",
+      "is_clean": false,
+      "suite_category": "multi_file",
+      "reviewer_mode": "baseline",
+      "total_planted_bugs": 2,
+      "matched_bug_ids": [
+        "bug-24a-shell",
+        "bug-24b-mutable"
+      ],
+      "missed_bug_ids": [],
+      "total_comments": 2,
+      "true_positive_comments": 2,
+      "unmatched_comments": 0,
+      "verdict": "request_changes",
+      "verdict_correct": true,
+      "latency_seconds": 6.6722,
+      "model_used": "gemini-3.1-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-24",
+        "pr_number": 24,
+        "reviewer_mode": "baseline",
+        "verdict": "request_changes",
+        "summary": "The PR contains a critical command injection vulnerability in runner.py and a common Python anti-pattern in retry.py that leads to persistent state across function calls.",
+        "comments": [
+          {
+            "file": "runner.py",
+            "line": 6,
+            "severity": "critical",
+            "category": "security",
+            "comment": "Using shell=True with f-string interpolation allows for arbitrary command injection if target_dir is controlled by a user.",
+            "suggestion": "Use subprocess.run(['tar', '-czf', 'backup.tar.gz', target_dir], shell=False, check=True)"
+          },
+          {
+            "file": "retry.py",
+            "line": 1,
+            "severity": "high",
+            "category": "bug",
+            "comment": "Using a mutable default argument (list) causes the list to persist across function calls, leading to unexpected behavior where errors accumulate between different invocations.",
+            "suggestion": "Use 'errors: list[str] | None = None' and initialize it inside the function body with 'errors = errors or []'."
+          }
+        ],
+        "linter_issues": [
+          {
+            "tool": "ruff",
+            "file": "retry.py",
+            "line": 1,
+            "column": 56,
+            "code": "B006",
+            "severity": "high",
+            "message": "Do not use mutable data structures for argument defaults"
+          },
+          {
+            "tool": "bandit",
+            "file": "runner.py",
+            "line": 1,
+            "column": 1,
+            "code": "B404",
+            "severity": "low",
+            "message": "Consider possible security implications associated with the subprocess module."
+          },
+          {
+            "tool": "bandit",
+            "file": "runner.py",
+            "line": 6,
+            "column": 12,
+            "code": "B602",
+            "severity": "high",
+            "message": "subprocess call with shell=True identified, security issue."
+          }
+        ],
+        "model_used": "gemini-3.1-flash-lite",
+        "cached": false,
+        "latency_seconds": 6.6722,
+        "agent_trace": []
+      }
+    },
+    {
+      "pr_id": "PR-24",
+      "pr_number": 24,
+      "title": "Add backup command runner and failure collector",
+      "is_clean": false,
+      "suite_category": "multi_file",
+      "reviewer_mode": "multi_agent",
+      "total_planted_bugs": 2,
+      "matched_bug_ids": [
+        "bug-24a-shell",
+        "bug-24b-mutable"
+      ],
+      "missed_bug_ids": [],
+      "total_comments": 4,
+      "true_positive_comments": 3,
+      "unmatched_comments": 1,
+      "verdict": "request_changes",
+      "verdict_correct": true,
+      "latency_seconds": 28.1664,
+      "model_used": "gemini-3.5-flash-lite, gemini-3.1-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-24",
+        "pr_number": 24,
+        "reviewer_mode": "multi_agent",
+        "verdict": "request_changes",
+        "summary": "This pull request introduces critical security risks including shell injection via subprocess with shell=True, as well as a high-severity bug involving mutable default arguments. Additionally, the new functionality in retry.py and runner.py lacks necessary unit test coverage. Changes must be requested to address these vulnerabilities before merging.",
+        "comments": [
+          {
+            "file": "retry.py",
+            "line": 1,
+            "severity": "high",
+            "category": "bug",
+            "comment": "Using a mutable data structure (list) as a default argument value leads to state sharing across multiple function calls, which is a classic Python bug (B006).",
+            "suggestion": "Use None as the default value and initialize a new list inside the function body if errors is None."
+          },
+          {
+            "file": "retry.py",
+            "line": 1,
+            "severity": "medium",
+            "category": "tests",
+            "comment": "New function `collect_failures` has no test coverage verifying error accumulation behavior.",
+            "suggestion": "Add test cases covering multiple calls to `collect_failures` both with and without providing an explicit list."
+          },
+          {
+            "file": "runner.py",
+            "line": 4,
+            "severity": "medium",
+            "category": "tests",
+            "comment": "New function `run_backup_script` lacks unit tests to verify correct command execution, timeout handling, and return codes.",
+            "suggestion": "Add unit tests using unittest.mock or pytest to test `run_backup_script` under various inputs."
+          },
+          {
+            "file": "runner.py",
+            "line": 6,
+            "severity": "critical",
+            "category": "security",
+            "comment": "Using subprocess with shell=True and formatting untrusted input directly into the command string introduces a critical command injection vulnerability.",
+            "suggestion": "Pass the command arguments as a list without shell=True, e.g., subprocess.run([\"tar\", \"-czf\", \"backup.tar.gz\", target_dir], timeout=30)."
+          }
+        ],
+        "linter_issues": [
+          {
+            "tool": "ruff",
+            "file": "retry.py",
+            "line": 1,
+            "column": 56,
+            "code": "B006",
+            "severity": "high",
+            "message": "Do not use mutable data structures for argument defaults"
+          },
+          {
+            "tool": "bandit",
+            "file": "runner.py",
+            "line": 1,
+            "column": 1,
+            "code": "B404",
+            "severity": "low",
+            "message": "Consider possible security implications associated with the subprocess module."
+          },
+          {
+            "tool": "bandit",
+            "file": "runner.py",
+            "line": 6,
+            "column": 12,
+            "code": "B602",
+            "severity": "high",
+            "message": "subprocess call with shell=True identified, security issue."
+          }
+        ],
+        "model_used": "gemini-3.5-flash-lite, gemini-3.1-flash-lite",
+        "cached": false,
+        "latency_seconds": 28.1664,
+        "agent_trace": [
+          {
+            "node": "triage",
+            "duration_seconds": 5.0645,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Triaged 2 file(s), 3 linter issue(s)"
+          },
+          {
+            "node": "logic_reviewer",
+            "duration_seconds": 6.643,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 1 draft comment(s)"
+          },
+          {
+            "node": "security_reviewer",
+            "duration_seconds": 1.9049,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 1 draft comment(s)"
+          },
+          {
+            "node": "tests_readability_reviewer",
+            "duration_seconds": 9.2364,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 2 draft comment(s)"
+          },
+          {
+            "node": "verifier",
+            "duration_seconds": 12.1258,
+            "model_used": "gemini-3.1-flash-lite",
+            "cached": false,
+            "detail": "Kept 4/4 (stage_a_dropped=0, llm_dropped=0)"
+          },
+          {
+            "node": "formatter",
+            "duration_seconds": 1.7111,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Verdict=request_changes, comments=4"
+          }
+        ]
+      }
+    },
+    {
+      "pr_id": "PR-25",
+      "pr_number": 25,
+      "title": "Add file upload handler and storage quota enforcement",
+      "is_clean": false,
+      "suite_category": "multi_file",
+      "reviewer_mode": "baseline",
+      "total_planted_bugs": 2,
+      "matched_bug_ids": [
+        "bug-25a-traversal",
+        "bug-25b-quota-invert"
+      ],
+      "missed_bug_ids": [],
+      "total_comments": 2,
+      "true_positive_comments": 2,
+      "unmatched_comments": 0,
+      "verdict": "request_changes",
+      "verdict_correct": true,
+      "latency_seconds": 5.8436,
+      "model_used": "gemini-3.1-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-25",
+        "pr_number": 25,
+        "reviewer_mode": "baseline",
+        "verdict": "request_changes",
+        "summary": "The PR introduces a critical path traversal vulnerability in file saving and a logic error in quota enforcement. The file saving function allows arbitrary file writes, and the quota check logic is inverted.",
+        "comments": [
+          {
+            "file": "uploads.py",
+            "line": 8,
+            "severity": "critical",
+            "category": "security",
+            "comment": "The filename is not sanitized, allowing path traversal attacks (e.g., passing '../../etc/passwd').",
+            "suggestion": "Use Path(filename).name to ensure the file is saved only within the intended directory."
+          },
+          {
+            "file": "quota.py",
+            "line": 7,
+            "severity": "high",
+            "category": "bug",
+            "comment": "The condition is inverted; it raises an error when the usage is less than the limit instead of when it exceeds it.",
+            "suggestion": "Change the condition to 'if used_bytes > limit_bytes:'."
+          }
+        ],
+        "linter_issues": [],
+        "model_used": "gemini-3.1-flash-lite",
+        "cached": false,
+        "latency_seconds": 5.8436,
+        "agent_trace": []
+      }
+    },
+    {
+      "pr_id": "PR-25",
+      "pr_number": 25,
+      "title": "Add file upload handler and storage quota enforcement",
+      "is_clean": false,
+      "suite_category": "multi_file",
+      "reviewer_mode": "multi_agent",
+      "total_planted_bugs": 2,
+      "matched_bug_ids": [
+        "bug-25a-traversal",
+        "bug-25b-quota-invert"
+      ],
+      "missed_bug_ids": [],
+      "total_comments": 2,
+      "true_positive_comments": 2,
+      "unmatched_comments": 0,
+      "verdict": "request_changes",
+      "verdict_correct": true,
+      "latency_seconds": 9.9957,
+      "model_used": "gemini-3.5-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-25",
+        "pr_number": 25,
+        "reviewer_mode": "multi_agent",
+        "verdict": "request_changes",
+        "summary": "This pull request introduces file upload handling and storage quota enforcement logic, but contains critical security and logic issues. Specifically, the quota enforcement condition is inverted in quota.py, and the file upload logic in uploads.py is vulnerable to path traversal attacks. These high-severity issues must be resolved before merging.",
+        "comments": [
+          {
+            "file": "quota.py",
+            "line": 7,
+            "severity": "high",
+            "category": "bug",
+            "comment": "The condition for enforcing quota is inverted. It currently raises an exception when used_bytes is less than limit_bytes, meaning quota is enforced when under the limit rather than when exceeded.",
+            "suggestion": "Change the condition to check if used_bytes > limit_bytes (or >= depending on exact requirements)."
+          },
+          {
+            "file": "uploads.py",
+            "line": 8,
+            "severity": "high",
+            "category": "security",
+            "comment": "Using the user-supplied filename directly with path joining can lead to path traversal vulnerabilities if the filename contains directory traversal sequences like '../'. This allows writing files outside of the intended STORAGE_DIR.",
+            "suggestion": "Sanitize the filename or use os.path.basename / Path(filename).name to strip directory components before joining."
+          }
+        ],
+        "linter_issues": [],
+        "model_used": "gemini-3.5-flash-lite",
+        "cached": false,
+        "latency_seconds": 9.9957,
+        "agent_trace": [
+          {
+            "node": "triage",
+            "duration_seconds": 2.3578,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Triaged 2 file(s), 0 linter issue(s)"
+          },
+          {
+            "node": "logic_reviewer",
+            "duration_seconds": 4.5684,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 1 draft comment(s)"
+          },
+          {
+            "node": "security_reviewer",
+            "duration_seconds": 1.8549,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 1 draft comment(s)"
+          },
+          {
+            "node": "tests_readability_reviewer",
+            "duration_seconds": 1.9817,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 1 draft comment(s)"
+          },
+          {
+            "node": "verifier",
+            "duration_seconds": 1.6456,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Kept 2/3 (stage_a_dropped=0, llm_dropped=1)"
+          },
+          {
+            "node": "formatter",
+            "duration_seconds": 1.4039,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Verdict=request_changes, comments=2"
+          }
+        ]
+      }
+    },
+    {
+      "pr_id": "PR-26",
+      "pr_number": 26,
+      "title": "Add validated divide and average helpers with unit tests",
+      "is_clean": true,
+      "suite_category": "clean",
+      "reviewer_mode": "baseline",
+      "total_planted_bugs": 0,
+      "matched_bug_ids": [],
+      "missed_bug_ids": [],
+      "total_comments": 0,
+      "true_positive_comments": 0,
+      "unmatched_comments": 0,
+      "verdict": "approve",
+      "verdict_correct": true,
+      "latency_seconds": 1.0697,
+      "model_used": "gemini-3.5-flash-lite",
+      "cached": true,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-26",
+        "pr_number": 26,
+        "reviewer_mode": "baseline",
+        "verdict": "approve",
+        "summary": "The PR introduces a simple safe_calculator utility module with divide and average functions, along with corresponding unit tests. The implementation is clean, correct, well-tested, and free of linter or security issues.",
+        "comments": [],
+        "linter_issues": [],
+        "model_used": "gemini-3.5-flash-lite",
+        "cached": true,
+        "latency_seconds": 1.0697,
+        "agent_trace": []
+      }
+    },
+    {
+      "pr_id": "PR-26",
+      "pr_number": 26,
+      "title": "Add validated divide and average helpers with unit tests",
+      "is_clean": true,
+      "suite_category": "clean",
+      "reviewer_mode": "multi_agent",
+      "total_planted_bugs": 0,
+      "matched_bug_ids": [],
+      "missed_bug_ids": [],
+      "total_comments": 0,
+      "true_positive_comments": 0,
+      "unmatched_comments": 0,
+      "verdict": "approve",
+      "verdict_correct": true,
+      "latency_seconds": 0.9672,
+      "model_used": "gemini-3.5-flash-lite, gemini-3.1-flash-lite",
+      "cached": true,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-26",
+        "pr_number": 26,
+        "reviewer_mode": "multi_agent",
+        "verdict": "approve",
+        "summary": "This pull request successfully introduces a new safe calculator module featuring division and average functions. The implementation is accompanied by comprehensive unit tests and passes all static analysis checks.",
+        "comments": [],
+        "linter_issues": [],
+        "model_used": "gemini-3.5-flash-lite, gemini-3.1-flash-lite",
+        "cached": true,
+        "latency_seconds": 0.9672,
+        "agent_trace": [
+          {
+            "node": "triage",
+            "duration_seconds": 0.8662,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": true,
+            "detail": "Triaged 2 file(s), 0 linter issue(s)"
+          },
+          {
+            "node": "logic_reviewer",
+            "duration_seconds": 0.0073,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": true,
+            "detail": "Produced 0 draft comment(s)"
+          },
+          {
+            "node": "security_reviewer",
+            "duration_seconds": 0.0088,
+            "model_used": "gemini-3.1-flash-lite",
+            "cached": true,
+            "detail": "Produced 0 draft comment(s)"
+          },
+          {
+            "node": "tests_readability_reviewer",
+            "duration_seconds": 0.007,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": true,
+            "detail": "Produced 0 draft comment(s)"
+          },
+          {
+            "node": "verifier",
+            "duration_seconds": 0.0,
+            "model_used": "",
+            "cached": true,
+            "detail": "Stage A dropped 0; 0 candidates to audit"
+          },
+          {
+            "node": "formatter",
+            "duration_seconds": 0.0687,
+            "model_used": "gemini-3.1-flash-lite",
+            "cached": true,
+            "detail": "Verdict=approve, comments=0"
+          }
+        ]
+      }
+    },
+    {
+      "pr_id": "PR-27",
+      "pr_number": 27,
+      "title": "Add parameterized SQLite user lookup with tests",
+      "is_clean": true,
+      "suite_category": "clean",
+      "reviewer_mode": "baseline",
+      "total_planted_bugs": 0,
+      "matched_bug_ids": [],
+      "missed_bug_ids": [],
+      "total_comments": 0,
+      "true_positive_comments": 0,
+      "unmatched_comments": 0,
+      "verdict": "approve",
+      "verdict_correct": true,
+      "latency_seconds": 5.2362,
+      "model_used": "gemini-3.5-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-27",
+        "pr_number": 27,
+        "reviewer_mode": "baseline",
+        "verdict": "approve",
+        "summary": "The PR introduces a secure user lookup utility using parameterized SQLite queries to prevent SQL injection, along with thorough unit tests covering positive lookups, injection attempts, and empty inputs.",
+        "comments": [],
+        "linter_issues": [],
+        "model_used": "gemini-3.5-flash-lite",
+        "cached": false,
+        "latency_seconds": 5.2362,
+        "agent_trace": []
+      }
+    },
+    {
+      "pr_id": "PR-27",
+      "pr_number": 27,
+      "title": "Add parameterized SQLite user lookup with tests",
+      "is_clean": true,
+      "suite_category": "clean",
+      "reviewer_mode": "multi_agent",
+      "total_planted_bugs": 0,
+      "matched_bug_ids": [],
+      "missed_bug_ids": [],
+      "total_comments": 0,
+      "true_positive_comments": 0,
+      "unmatched_comments": 0,
+      "verdict": "approve",
+      "verdict_correct": true,
+      "latency_seconds": 18.0232,
+      "model_used": "gemini-3.5-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-27",
+        "pr_number": 27,
+        "reviewer_mode": "multi_agent",
+        "verdict": "approve",
+        "summary": "This pull request successfully introduces a new secure database query utility featuring parameterized SQL execution and robust unit tests. Static analysis reports no issues or security vulnerabilities, and no review concerns were raised.",
+        "comments": [],
+        "linter_issues": [],
+        "model_used": "gemini-3.5-flash-lite",
+        "cached": false,
+        "latency_seconds": 18.0232,
+        "agent_trace": [
+          {
+            "node": "triage",
+            "duration_seconds": 5.4035,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Triaged 2 file(s), 0 linter issue(s)"
+          },
+          {
+            "node": "logic_reviewer",
+            "duration_seconds": 1.5435,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 0 draft comment(s)"
+          },
+          {
+            "node": "security_reviewer",
+            "duration_seconds": 1.6568,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 0 draft comment(s)"
+          },
+          {
+            "node": "tests_readability_reviewer",
+            "duration_seconds": 8.2478,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 0 draft comment(s)"
+          },
+          {
+            "node": "verifier",
+            "duration_seconds": 0.0,
+            "model_used": "",
+            "cached": true,
+            "detail": "Stage A dropped 0; 0 candidates to audit"
+          },
+          {
+            "node": "formatter",
+            "duration_seconds": 4.3498,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Verdict=approve, comments=0"
+          }
+        ]
+      }
+    },
+    {
+      "pr_id": "PR-28",
+      "pr_number": 28,
+      "title": "Add path-safe scoped file reader with tests",
+      "is_clean": true,
+      "suite_category": "clean",
+      "reviewer_mode": "baseline",
+      "total_planted_bugs": 0,
+      "matched_bug_ids": [],
+      "missed_bug_ids": [],
+      "total_comments": 0,
+      "true_positive_comments": 0,
+      "unmatched_comments": 0,
+      "verdict": "approve",
+      "verdict_correct": true,
+      "latency_seconds": 12.2994,
+      "model_used": "gemini-3.1-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-28",
+        "pr_number": 28,
+        "reviewer_mode": "baseline",
+        "verdict": "approve",
+        "summary": "The implementation correctly uses pathlib's resolve() and is_relative_to() to prevent path traversal attacks. The provided test case covers both successful reads and traversal attempts, ensuring the security requirement is met.",
+        "comments": [],
+        "linter_issues": [],
+        "model_used": "gemini-3.1-flash-lite",
+        "cached": false,
+        "latency_seconds": 12.2994,
+        "agent_trace": []
+      }
+    },
+    {
+      "pr_id": "PR-28",
+      "pr_number": 28,
+      "title": "Add path-safe scoped file reader with tests",
+      "is_clean": true,
+      "suite_category": "clean",
+      "reviewer_mode": "multi_agent",
+      "total_planted_bugs": 0,
+      "matched_bug_ids": [],
+      "missed_bug_ids": [],
+      "total_comments": 1,
+      "true_positive_comments": 0,
+      "unmatched_comments": 1,
+      "verdict": "comment",
+      "verdict_correct": false,
+      "latency_seconds": 12.1028,
+      "model_used": "gemini-3.5-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-28",
+        "pr_number": 28,
+        "reviewer_mode": "multi_agent",
+        "verdict": "comment",
+        "summary": "This pull request introduces a secure file reader utility and unit tests to prevent path traversal vulnerabilities. While static analysis revealed no linter or security issues, a review comment noted that the unit tests lack coverage for empty or whitespace-only relative names. Consequently, a comment has been issued to request this missing test edge case coverage.",
+        "comments": [
+          {
+            "file": "test_safe_reader.py",
+            "line": 8,
+            "severity": "medium",
+            "category": "tests",
+            "comment": "The unit tests do not cover the edge case where relative_name is empty or consists solely of whitespace, which is explicitly validated in safe_reader.py.",
+            "suggestion": "Add a test case asserting that calling read_scoped_text with an empty string or whitespace raises ValueError."
+          }
+        ],
+        "linter_issues": [],
+        "model_used": "gemini-3.5-flash-lite",
+        "cached": false,
+        "latency_seconds": 12.1028,
+        "agent_trace": [
+          {
+            "node": "triage",
+            "duration_seconds": 2.6555,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Triaged 2 file(s), 0 linter issue(s)"
+          },
+          {
+            "node": "logic_reviewer",
+            "duration_seconds": 2.0981,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 0 draft comment(s)"
+          },
+          {
+            "node": "security_reviewer",
+            "duration_seconds": 5.9939,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 0 draft comment(s)"
+          },
+          {
+            "node": "tests_readability_reviewer",
+            "duration_seconds": 4.6488,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 1 draft comment(s)"
+          },
+          {
+            "node": "verifier",
+            "duration_seconds": 1.7858,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Kept 1/1 (stage_a_dropped=0, llm_dropped=0)"
+          },
+          {
+            "node": "formatter",
+            "duration_seconds": 1.6438,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Verdict=comment, comments=1"
+          }
+        ]
+      }
+    },
+    {
+      "pr_id": "PR-29",
+      "pr_number": 29,
+      "title": "Add validated 1-based pagination helper with tests",
+      "is_clean": true,
+      "suite_category": "clean",
+      "reviewer_mode": "baseline",
+      "total_planted_bugs": 0,
+      "matched_bug_ids": [],
+      "missed_bug_ids": [],
+      "total_comments": 1,
+      "true_positive_comments": 0,
+      "unmatched_comments": 1,
+      "verdict": "comment",
+      "verdict_correct": false,
+      "latency_seconds": 4.5781,
+      "model_used": "gemini-3.5-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-29",
+        "pr_number": 29,
+        "reviewer_mode": "baseline",
+        "verdict": "comment",
+        "summary": "This pull request adds a utility function `slice_page` for 1-based list pagination along with basic unit tests. The implementation is clean, but the tests do not cover invalid `page_size` parameters.",
+        "comments": [
+          {
+            "file": "test_safe_pagination.py",
+            "line": 12,
+            "severity": "low",
+            "category": "tests",
+            "comment": "The test suite checks that `page < 1` raises a ValueError, but lacks a test case ensuring that an invalid `page_size < 1` also correctly raises a ValueError.",
+            "suggestion": "Add a test case for invalid page_size, e.g., `with self.assertRaises(ValueError): slice_page(data, 1, 0)`."
+          }
+        ],
+        "linter_issues": [],
+        "model_used": "gemini-3.5-flash-lite",
+        "cached": false,
+        "latency_seconds": 4.5781,
+        "agent_trace": []
+      }
+    },
+    {
+      "pr_id": "PR-29",
+      "pr_number": 29,
+      "title": "Add validated 1-based pagination helper with tests",
+      "is_clean": true,
+      "suite_category": "clean",
+      "reviewer_mode": "multi_agent",
+      "total_planted_bugs": 0,
+      "matched_bug_ids": [],
+      "missed_bug_ids": [],
+      "total_comments": 1,
+      "true_positive_comments": 0,
+      "unmatched_comments": 1,
+      "verdict": "comment",
+      "verdict_correct": false,
+      "latency_seconds": 24.1364,
+      "model_used": "gemini-3.5-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-29",
+        "pr_number": 29,
+        "reviewer_mode": "multi_agent",
+        "verdict": "comment",
+        "summary": "This pull request successfully implements a safe pagination helper and initial unit tests. However, the test suite currently lacks coverage for invalid page_size values, leaving the edge-case validation untested. The PR is otherwise clean with no linter or security issues.",
+        "comments": [
+          {
+            "file": "test_safe_pagination.py",
+            "line": 12,
+            "severity": "medium",
+            "category": "tests",
+            "comment": "The test suite checks invalid pages but lacks test coverage for invalid page_size values (< 1), meaning the check on line 5 of safe_pagination.py is not fully tested.",
+            "suggestion": "Add a test case asserting that slice_page(data, 1, 0) or negative page_size raises a ValueError."
+          }
+        ],
+        "linter_issues": [],
+        "model_used": "gemini-3.5-flash-lite",
+        "cached": false,
+        "latency_seconds": 24.1364,
+        "agent_trace": [
+          {
+            "node": "triage",
+            "duration_seconds": 8.9762,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Triaged 2 file(s), 0 linter issue(s)"
+          },
+          {
+            "node": "logic_reviewer",
+            "duration_seconds": 2.6651,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 0 draft comment(s)"
+          },
+          {
+            "node": "security_reviewer",
+            "duration_seconds": 9.3676,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 0 draft comment(s)"
+          },
+          {
+            "node": "tests_readability_reviewer",
+            "duration_seconds": 2.1751,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 1 draft comment(s)"
+          },
+          {
+            "node": "verifier",
+            "duration_seconds": 2.7834,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Kept 1/1 (stage_a_dropped=0, llm_dropped=0)"
+          },
+          {
+            "node": "formatter",
+            "duration_seconds": 2.9811,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Verdict=comment, comments=1"
+          }
+        ]
+      }
+    },
+    {
+      "pr_id": "PR-30",
+      "pr_number": 30,
+      "title": "Add scrypt digest derivation and constant-time verifier with tests",
+      "is_clean": true,
+      "suite_category": "clean",
+      "reviewer_mode": "baseline",
+      "total_planted_bugs": 0,
+      "matched_bug_ids": [],
+      "missed_bug_ids": [],
+      "total_comments": 0,
+      "true_positive_comments": 0,
+      "unmatched_comments": 0,
+      "verdict": "approve",
+      "verdict_correct": true,
+      "latency_seconds": 7.4553,
+      "model_used": "gemini-3.5-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-30",
+        "pr_number": 30,
+        "reviewer_mode": "baseline",
+        "verdict": "approve",
+        "summary": "The PR introduces a secure key derivation and verification utility using Python's hashlib.scrypt and hmac.compare_digest for constant-time comparisons. Appropriate checks for empty inputs and accompanying unit tests are included.",
+        "comments": [],
+        "linter_issues": [],
+        "model_used": "gemini-3.5-flash-lite",
+        "cached": false,
+        "latency_seconds": 7.4553,
+        "agent_trace": []
+      }
+    },
+    {
+      "pr_id": "PR-30",
+      "pr_number": 30,
+      "title": "Add scrypt digest derivation and constant-time verifier with tests",
+      "is_clean": true,
+      "suite_category": "clean",
+      "reviewer_mode": "multi_agent",
+      "total_planted_bugs": 0,
+      "matched_bug_ids": [],
+      "missed_bug_ids": [],
+      "total_comments": 0,
+      "true_positive_comments": 0,
+      "unmatched_comments": 0,
+      "verdict": "approve",
+      "verdict_correct": true,
+      "latency_seconds": 23.8521,
+      "model_used": "gemini-3.5-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-30",
+        "pr_number": 30,
+        "reviewer_mode": "multi_agent",
+        "verdict": "approve",
+        "summary": "This pull request successfully introduces a new cryptographic key derivation function (KDF) module utilizing hashlib.scrypt along with a comprehensive test suite. The code has passed all static analysis checks with zero linter or security issues detected.",
+        "comments": [],
+        "linter_issues": [],
+        "model_used": "gemini-3.5-flash-lite",
+        "cached": false,
+        "latency_seconds": 23.8521,
+        "agent_trace": [
+          {
+            "node": "triage",
+            "duration_seconds": 4.9013,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Triaged 2 file(s), 0 linter issue(s)"
+          },
+          {
+            "node": "logic_reviewer",
+            "duration_seconds": 4.9708,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 0 draft comment(s)"
+          },
+          {
+            "node": "security_reviewer",
+            "duration_seconds": 4.2283,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 0 draft comment(s)"
+          },
+          {
+            "node": "tests_readability_reviewer",
+            "duration_seconds": 4.0644,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 0 draft comment(s)"
+          },
+          {
+            "node": "verifier",
+            "duration_seconds": 0.0,
+            "model_used": "",
+            "cached": true,
+            "detail": "Stage A dropped 0; 0 candidates to audit"
+          },
+          {
+            "node": "formatter",
+            "duration_seconds": 13.9462,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Verdict=approve, comments=0"
+          }
+        ]
+      }
+    },
+    {
+      "pr_id": "PR-31",
+      "pr_number": 31,
+      "title": "Add bounded discount calculator with unit tests",
+      "is_clean": true,
+      "suite_category": "clean",
+      "reviewer_mode": "baseline",
+      "total_planted_bugs": 0,
+      "matched_bug_ids": [],
+      "missed_bug_ids": [],
+      "total_comments": 0,
+      "true_positive_comments": 0,
+      "unmatched_comments": 0,
+      "verdict": "approve",
+      "verdict_correct": true,
+      "latency_seconds": 4.0893,
+      "model_used": "gemini-3.5-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-31",
+        "pr_number": 31,
+        "reviewer_mode": "baseline",
+        "verdict": "approve",
+        "summary": "This pull request introduces a safe discount calculation function with proper input validation and corresponding unit tests. The implementation is clean, robust, handles edge cases, and has no linter or security issues.",
+        "comments": [],
+        "linter_issues": [],
+        "model_used": "gemini-3.5-flash-lite",
+        "cached": false,
+        "latency_seconds": 4.0893,
+        "agent_trace": []
+      }
+    },
+    {
+      "pr_id": "PR-31",
+      "pr_number": 31,
+      "title": "Add bounded discount calculator with unit tests",
+      "is_clean": true,
+      "suite_category": "clean",
+      "reviewer_mode": "multi_agent",
+      "total_planted_bugs": 0,
+      "matched_bug_ids": [],
+      "missed_bug_ids": [],
+      "total_comments": 0,
+      "true_positive_comments": 0,
+      "unmatched_comments": 0,
+      "verdict": "approve",
+      "verdict_correct": true,
+      "latency_seconds": 19.1143,
+      "model_used": "gemini-3.5-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-31",
+        "pr_number": 31,
+        "reviewer_mode": "multi_agent",
+        "verdict": "approve",
+        "summary": "This pull request successfully introduces a new helper function for calculating discounted prices alongside comprehensive unit tests. The implementation includes proper input validation, and no issues were found by the static linters or reviewers.",
+        "comments": [],
+        "linter_issues": [],
+        "model_used": "gemini-3.5-flash-lite",
+        "cached": false,
+        "latency_seconds": 19.1143,
+        "agent_trace": [
+          {
+            "node": "triage",
+            "duration_seconds": 3.6625,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Triaged 2 file(s), 0 linter issue(s)"
+          },
+          {
+            "node": "logic_reviewer",
+            "duration_seconds": 3.8513,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 0 draft comment(s)"
+          },
+          {
+            "node": "security_reviewer",
+            "duration_seconds": 5.0224,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 0 draft comment(s)"
+          },
+          {
+            "node": "tests_readability_reviewer",
+            "duration_seconds": 12.9304,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 0 draft comment(s)"
+          },
+          {
+            "node": "verifier",
+            "duration_seconds": 0.0,
+            "model_used": "",
+            "cached": true,
+            "detail": "Stage A dropped 0; 0 candidates to audit"
+          },
+          {
+            "node": "formatter",
+            "duration_seconds": 2.4745,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Verdict=approve, comments=0"
+          }
+        ]
+      }
+    },
+    {
+      "pr_id": "PR-32",
+      "pr_number": 32,
+      "title": "Add strict HTTPS hostname allowlist validator with tests",
+      "is_clean": true,
+      "suite_category": "clean",
+      "reviewer_mode": "baseline",
+      "total_planted_bugs": 0,
+      "matched_bug_ids": [],
+      "missed_bug_ids": [],
+      "total_comments": 0,
+      "true_positive_comments": 0,
+      "unmatched_comments": 0,
+      "verdict": "approve",
+      "verdict_correct": true,
+      "latency_seconds": 5.3517,
+      "model_used": "gemini-3.5-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-32",
+        "pr_number": 32,
+        "reviewer_mode": "baseline",
+        "verdict": "approve",
+        "summary": "The PR introduces a clean and secure utility function `is_allowed_https_url` to validate HTTPS URLs against an exact allowed hosts set, along with a corresponding test file. No security vulnerabilities or bugs were found, and the implementation correctly handles normalization of both the URL and allowed hosts.",
+        "comments": [],
+        "linter_issues": [],
+        "model_used": "gemini-3.5-flash-lite",
+        "cached": false,
+        "latency_seconds": 5.3517,
+        "agent_trace": []
+      }
+    },
+    {
+      "pr_id": "PR-32",
+      "pr_number": 32,
+      "title": "Add strict HTTPS hostname allowlist validator with tests",
+      "is_clean": true,
+      "suite_category": "clean",
+      "reviewer_mode": "multi_agent",
+      "total_planted_bugs": 0,
+      "matched_bug_ids": [],
+      "missed_bug_ids": [],
+      "total_comments": 1,
+      "true_positive_comments": 0,
+      "unmatched_comments": 1,
+      "verdict": "comment",
+      "verdict_correct": false,
+      "latency_seconds": 15.7732,
+      "model_used": "gemini-3.5-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-32",
+        "pr_number": 32,
+        "reviewer_mode": "multi_agent",
+        "verdict": "comment",
+        "summary": "This pull request adds a new utility function for validating HTTPS URLs alongside initial unit tests. However, the review comments highlight that the tests lack coverage for important edge cases such as malformed URLs, empty strings, and case-insensitivity. Since only medium-severity testing gaps were identified and no critical bugs or linter issues exist, a comment verdict is appropriate.",
+        "comments": [
+          {
+            "file": "test_safe_url_guard.py",
+            "line": 7,
+            "severity": "medium",
+            "category": "tests",
+            "comment": "The tests lack coverage for edge cases such as malformed URLs, empty strings, missing hostnames, or case-insensitive matching of allowed hosts.",
+            "suggestion": "Add additional test cases verifying behavior with invalid URLs, uppercase allowed hosts, and empty inputs."
+          }
+        ],
+        "linter_issues": [],
+        "model_used": "gemini-3.5-flash-lite",
+        "cached": false,
+        "latency_seconds": 15.7732,
+        "agent_trace": [
+          {
+            "node": "triage",
+            "duration_seconds": 2.8171,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Triaged 2 file(s), 0 linter issue(s)"
+          },
+          {
+            "node": "logic_reviewer",
+            "duration_seconds": 6.7061,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 0 draft comment(s)"
+          },
+          {
+            "node": "security_reviewer",
+            "duration_seconds": 7.6201,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 0 draft comment(s)"
+          },
+          {
+            "node": "tests_readability_reviewer",
+            "duration_seconds": 2.2688,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 2 draft comment(s)"
+          },
+          {
+            "node": "verifier",
+            "duration_seconds": 3.6362,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Kept 1/2 (stage_a_dropped=0, llm_dropped=1)"
+          },
+          {
+            "node": "formatter",
+            "duration_seconds": 1.6771,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Verdict=comment, comments=1"
+          }
+        ]
+      }
+    },
+    {
+      "pr_id": "PR-33",
+      "pr_number": 33,
+      "title": "Add UTF-8 CSV exporter with context management and tests",
+      "is_clean": true,
+      "suite_category": "clean",
+      "reviewer_mode": "baseline",
+      "total_planted_bugs": 0,
+      "matched_bug_ids": [],
+      "missed_bug_ids": [],
+      "total_comments": 0,
+      "true_positive_comments": 0,
+      "unmatched_comments": 0,
+      "verdict": "approve",
+      "verdict_correct": true,
+      "latency_seconds": 7.3545,
+      "model_used": "gemini-3.5-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-33",
+        "pr_number": 33,
+        "reviewer_mode": "baseline",
+        "verdict": "approve",
+        "summary": "This pull request adds a clean utility function to export rows to a CSV file using Python's standard csv and pathlib modules, along with a corresponding unit test. The code is well-structured, follows proper practices, and contains no security or logic issues.",
+        "comments": [],
+        "linter_issues": [],
+        "model_used": "gemini-3.5-flash-lite",
+        "cached": false,
+        "latency_seconds": 7.3545,
+        "agent_trace": []
+      }
+    },
+    {
+      "pr_id": "PR-33",
+      "pr_number": 33,
+      "title": "Add UTF-8 CSV exporter with context management and tests",
+      "is_clean": true,
+      "suite_category": "clean",
+      "reviewer_mode": "multi_agent",
+      "total_planted_bugs": 0,
+      "matched_bug_ids": [],
+      "missed_bug_ids": [],
+      "total_comments": 0,
+      "true_positive_comments": 0,
+      "unmatched_comments": 0,
+      "verdict": "approve",
+      "verdict_correct": true,
+      "latency_seconds": 14.4031,
+      "model_used": "gemini-3.5-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-33",
+        "pr_number": 33,
+        "reviewer_mode": "multi_agent",
+        "verdict": "approve",
+        "summary": "This pull request introduces a new utility function for exporting rows to a CSV file along with a corresponding unit test. The code is clean, well-tested, and free of static linter or security issues.",
+        "comments": [],
+        "linter_issues": [],
+        "model_used": "gemini-3.5-flash-lite",
+        "cached": false,
+        "latency_seconds": 14.4031,
+        "agent_trace": [
+          {
+            "node": "triage",
+            "duration_seconds": 5.845,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Triaged 2 file(s), 0 linter issue(s)"
+          },
+          {
+            "node": "logic_reviewer",
+            "duration_seconds": 6.9443,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 0 draft comment(s)"
+          },
+          {
+            "node": "security_reviewer",
+            "duration_seconds": 1.9436,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 0 draft comment(s)"
+          },
+          {
+            "node": "tests_readability_reviewer",
+            "duration_seconds": 6.1045,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 0 draft comment(s)"
+          },
+          {
+            "node": "verifier",
+            "duration_seconds": 0.0,
+            "model_used": "",
+            "cached": true,
+            "detail": "Stage A dropped 0; 0 candidates to audit"
+          },
+          {
+            "node": "formatter",
+            "duration_seconds": 1.5846,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Verdict=approve, comments=0"
+          }
+        ]
+      }
+    },
+    {
+      "pr_id": "PR-34",
+      "pr_number": 34,
+      "title": "Add bounded monotonic TTL cache with unit tests",
+      "is_clean": true,
+      "suite_category": "clean",
+      "reviewer_mode": "baseline",
+      "total_planted_bugs": 0,
+      "matched_bug_ids": [],
+      "missed_bug_ids": [],
+      "total_comments": 1,
+      "true_positive_comments": 0,
+      "unmatched_comments": 1,
+      "verdict": "comment",
+      "verdict_correct": false,
+      "latency_seconds": 12.5974,
+      "model_used": "gemini-3.5-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-34",
+        "pr_number": 34,
+        "reviewer_mode": "baseline",
+        "verdict": "comment",
+        "summary": "This pull request introduces a simple LRU cache with TTL expiration and associated unit tests. While the implementation is clean and passes static analysis, the test suite is missing coverage for cache item expiration over time and updating existing keys.",
+        "comments": [
+          {
+            "file": "test_safe_ttl_cache.py",
+            "line": 7,
+            "severity": "medium",
+            "category": "tests",
+            "comment": "The test suite lacks a test case validating that expired items are correctly evicted and return None when time elapses, as well as testing key updates.",
+            "suggestion": "Add test methods to verify TTL expiration behavior (e.g., by mocking time or using a very short TTL) and updating existing cache keys."
+          }
+        ],
+        "linter_issues": [],
+        "model_used": "gemini-3.5-flash-lite",
+        "cached": false,
+        "latency_seconds": 12.5974,
+        "agent_trace": []
+      }
+    },
+    {
+      "pr_id": "PR-34",
+      "pr_number": 34,
+      "title": "Add bounded monotonic TTL cache with unit tests",
+      "is_clean": true,
+      "suite_category": "clean",
+      "reviewer_mode": "multi_agent",
+      "total_planted_bugs": 0,
+      "matched_bug_ids": [],
+      "missed_bug_ids": [],
+      "total_comments": 0,
+      "true_positive_comments": 0,
+      "unmatched_comments": 0,
+      "verdict": "approve",
+      "verdict_correct": true,
+      "latency_seconds": 19.7217,
+      "model_used": "gemini-3.5-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-34",
+        "pr_number": 34,
+        "reviewer_mode": "multi_agent",
+        "verdict": "approve",
+        "summary": "This pull request adds a new in-memory TTLCache implementation featuring LRU eviction and monotonic expiration, accompanied by robust unit tests. The implementation is clean with no issues found during static analysis or review.",
+        "comments": [],
+        "linter_issues": [],
+        "model_used": "gemini-3.5-flash-lite",
+        "cached": false,
+        "latency_seconds": 19.7217,
+        "agent_trace": [
+          {
+            "node": "triage",
+            "duration_seconds": 6.8524,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Triaged 2 file(s), 0 linter issue(s)"
+          },
+          {
+            "node": "logic_reviewer",
+            "duration_seconds": 1.8944,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 0 draft comment(s)"
+          },
+          {
+            "node": "security_reviewer",
+            "duration_seconds": 2.1391,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 0 draft comment(s)"
+          },
+          {
+            "node": "tests_readability_reviewer",
+            "duration_seconds": 3.1058,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 1 draft comment(s)"
+          },
+          {
+            "node": "verifier",
+            "duration_seconds": 3.2432,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Kept 0/1 (stage_a_dropped=0, llm_dropped=1)"
+          },
+          {
+            "node": "formatter",
+            "duration_seconds": 6.4571,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Verdict=approve, comments=0"
+          }
+        ]
+      }
+    },
+    {
+      "pr_id": "PR-35",
+      "pr_number": 35,
+      "title": "Add timeout-guarded HTTP JSON fetch helper with tests",
+      "is_clean": true,
+      "suite_category": "clean",
+      "reviewer_mode": "baseline",
+      "total_planted_bugs": 0,
+      "matched_bug_ids": [],
+      "missed_bug_ids": [],
+      "total_comments": 1,
+      "true_positive_comments": 0,
+      "unmatched_comments": 1,
+      "verdict": "comment",
+      "verdict_correct": false,
+      "latency_seconds": 3.2083,
+      "model_used": "gemini-3.5-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-35",
+        "pr_number": 35,
+        "reviewer_mode": "baseline",
+        "verdict": "comment",
+        "summary": "This PR adds a safe HTTP helper function to fetch and validate JSON responses using httpx, along with basic unit tests. Overall the code is clean and well-structured, but it lacks test coverage for input validation branches like invalid timeouts and non-dictionary JSON payloads.",
+        "comments": [
+          {
+            "file": "test_safe_http_helper.py",
+            "line": 9,
+            "severity": "medium",
+            "category": "tests",
+            "comment": "The unit tests cover the success path and HTTP status errors, but do not test the timeout validation or the check for non-dictionary JSON responses.",
+            "suggestion": "Add test cases covering timeout <= 0 (expecting ValueError) and responses returning non-dict JSON payloads like lists or strings."
+          }
+        ],
+        "linter_issues": [],
+        "model_used": "gemini-3.5-flash-lite",
+        "cached": false,
+        "latency_seconds": 3.2083,
+        "agent_trace": []
+      }
+    },
+    {
+      "pr_id": "PR-35",
+      "pr_number": 35,
+      "title": "Add timeout-guarded HTTP JSON fetch helper with tests",
+      "is_clean": true,
+      "suite_category": "clean",
+      "reviewer_mode": "multi_agent",
+      "total_planted_bugs": 0,
+      "matched_bug_ids": [],
+      "missed_bug_ids": [],
+      "total_comments": 0,
+      "true_positive_comments": 0,
+      "unmatched_comments": 0,
+      "verdict": "approve",
+      "verdict_correct": true,
+      "latency_seconds": 21.9103,
+      "model_used": "gemini-3.5-flash-lite",
+      "cached": false,
+      "error": "",
+      "review_result": {
+        "repo": "benchmark/pr-35",
+        "pr_number": 35,
+        "reviewer_mode": "multi_agent",
+        "verdict": "approve",
+        "summary": "This pull request introduces a safe HTTP helper utility for fetching JSON payloads along with a corresponding unit test. The changes are clean, with no verified review issues or static linter findings detected. Overall, the contribution is ready to be merged.",
+        "comments": [],
+        "linter_issues": [],
+        "model_used": "gemini-3.5-flash-lite",
+        "cached": false,
+        "latency_seconds": 21.9103,
+        "agent_trace": [
+          {
+            "node": "triage",
+            "duration_seconds": 7.0429,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Triaged 2 file(s), 0 linter issue(s)"
+          },
+          {
+            "node": "logic_reviewer",
+            "duration_seconds": 1.7803,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 0 draft comment(s)"
+          },
+          {
+            "node": "security_reviewer",
+            "duration_seconds": 13.4326,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 0 draft comment(s)"
+          },
+          {
+            "node": "tests_readability_reviewer",
+            "duration_seconds": 1.9652,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Produced 0 draft comment(s)"
+          },
+          {
+            "node": "verifier",
+            "duration_seconds": 0.0,
+            "model_used": "",
+            "cached": true,
+            "detail": "Stage A dropped 0; 0 candidates to audit"
+          },
+          {
+            "node": "formatter",
+            "duration_seconds": 1.4084,
+            "model_used": "gemini-3.5-flash-lite",
+            "cached": false,
+            "detail": "Verdict=approve, comments=0"
+          }
+        ]
+      }
+    }
+  ]
+}

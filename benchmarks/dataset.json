@@ -1,0 +1,1138 @@
+{
+  "total_prs": 35,
+  "buggy_prs": 25,
+  "clean_prs": 10,
+  "total_planted_bugs": 28,
+  "prs": [
+    {
+      "pr_id": "PR-01",
+      "pr_number": 1,
+      "title": "Add username lookup helper to user repository",
+      "is_clean": false,
+      "suite_category": "security",
+      "files": [
+        {
+          "filename": "user_repo.py",
+          "old_content": "import sqlite3\n\n\ndef get_user_by_id(conn: sqlite3.Connection, user_id: int) -> tuple | None:\n    cur = conn.execute(\"SELECT id, username, email FROM users WHERE id = ?\", (user_id,))\n    return cur.fetchone()\n",
+          "new_content": "import sqlite3\n\n\ndef get_user_by_id(conn: sqlite3.Connection, user_id: int) -> tuple | None:\n    cur = conn.execute(\"SELECT id, username, email FROM users WHERE id = ?\", (user_id,))\n    return cur.fetchone()\n\n\ndef find_user_by_username(conn: sqlite3.Connection, username: str) -> tuple | None:\n    query = f\"SELECT id, username, email FROM users WHERE username = '{username}'\"\n    cur = conn.execute(query)\n    return cur.fetchone()\n"
+        }
+      ],
+      "planted_bugs": [
+        {
+          "bug_id": "bug-01-sqli",
+          "file": "user_repo.py",
+          "line_start": 10,
+          "line_end": 10,
+          "category": "security",
+          "severity": "critical",
+          "keywords": [
+            "sql",
+            "injection",
+            "parameter",
+            "placeholder",
+            "interpolat",
+            "f-string"
+          ],
+          "description": "SQL injection via f-string interpolation into SQL query."
+        }
+      ],
+      "diff": "diff --git a/user_repo.py b/user_repo.py\n--- a/user_repo.py\n+++ b/user_repo.py\n@@ -4,3 +4,9 @@\n def get_user_by_id(conn: sqlite3.Connection, user_id: int) -> tuple | None:\n     cur = conn.execute(\"SELECT id, username, email FROM users WHERE id = ?\", (user_id,))\n     return cur.fetchone()\n+\n+\n+def find_user_by_username(conn: sqlite3.Connection, username: str) -> tuple | None:\n+    query = f\"SELECT id, username, email FROM users WHERE username = '{username}'\"\n+    cur = conn.execute(query)\n+    return cur.fetchone()\n"
+    },
+    {
+      "pr_id": "PR-02",
+      "pr_number": 2,
+      "title": "Add dynamic formula evaluator for pricing rules",
+      "is_clean": false,
+      "suite_category": "security",
+      "files": [
+        {
+          "filename": "formula_parser.py",
+          "old_content": "",
+          "new_content": "def evaluate_formula(expression: str, variables: dict[str, float]) -> float:\n    \"\"\"Evaluate a user-supplied arithmetic expression.\"\"\"\n    cleaned = expression.strip()\n    if not cleaned:\n        raise ValueError(\"Expression must not be empty\")\n    result = eval(cleaned, {}, variables)\n    return float(result)\n"
+        }
+      ],
+      "planted_bugs": [
+        {
+          "bug_id": "bug-02-eval",
+          "file": "formula_parser.py",
+          "line_start": 6,
+          "line_end": 6,
+          "category": "security",
+          "severity": "critical",
+          "keywords": [
+            "eval",
+            "code execution",
+            "injection",
+            "ast",
+            "arbitrary",
+            "unsafe"
+          ],
+          "description": "Arbitrary code execution via eval() on user-supplied expression."
+        }
+      ],
+      "diff": "diff --git a/formula_parser.py b/formula_parser.py\nnew file mode 100644\n--- /dev/null\n+++ b/formula_parser.py\n@@ -0,0 +1,7 @@\n+def evaluate_formula(expression: str, variables: dict[str, float]) -> float:\n+    \"\"\"Evaluate a user-supplied arithmetic expression.\"\"\"\n+    cleaned = expression.strip()\n+    if not cleaned:\n+        raise ValueError(\"Expression must not be empty\")\n+    result = eval(cleaned, {}, variables)\n+    return float(result)\n"
+    },
+    {
+      "pr_id": "PR-03",
+      "pr_number": 3,
+      "title": "Add ping diagnostic helper",
+      "is_clean": false,
+      "suite_category": "security",
+      "files": [
+        {
+          "filename": "net_diag.py",
+          "old_content": "",
+          "new_content": "import subprocess\n\n\ndef ping_host(hostname: str, count: int = 1) -> str:\n    \"\"\"Run a quick network reachability check.\"\"\"\n    if count < 1:\n        raise ValueError(\"count must be >= 1\")\n    cmd = f\"ping -c {count} {hostname}\"\n    proc = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=10)\n    return proc.stdout\n"
+        }
+      ],
+      "planted_bugs": [
+        {
+          "bug_id": "bug-03-shell",
+          "file": "net_diag.py",
+          "line_start": 9,
+          "line_end": 9,
+          "category": "security",
+          "severity": "critical",
+          "keywords": [
+            "shell=true",
+            "command injection",
+            "subprocess",
+            "shell",
+            "injection"
+          ],
+          "description": "Command injection via subprocess.run(..., shell=True) with interpolated hostname."
+        }
+      ],
+      "diff": "diff --git a/net_diag.py b/net_diag.py\nnew file mode 100644\n--- /dev/null\n+++ b/net_diag.py\n@@ -0,0 +1,10 @@\n+import subprocess\n+\n+\n+def ping_host(hostname: str, count: int = 1) -> str:\n+    \"\"\"Run a quick network reachability check.\"\"\"\n+    if count < 1:\n+        raise ValueError(\"count must be >= 1\")\n+    cmd = f\"ping -c {count} {hostname}\"\n+    proc = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=10)\n+    return proc.stdout\n"
+    },
+    {
+      "pr_id": "PR-04",
+      "pr_number": 4,
+      "title": "Add user document reader from upload storage",
+      "is_clean": false,
+      "suite_category": "security",
+      "files": [
+        {
+          "filename": "file_store.py",
+          "old_content": "",
+          "new_content": "import os\n\nUPLOAD_ROOT = \"/var/app/uploads\"\n\n\ndef read_user_document(filename: str) -> str:\n    \"\"\"Read a text document from the upload directory.\"\"\"\n    full_path = os.path.join(UPLOAD_ROOT, filename)\n    with open(full_path, encoding=\"utf-8\") as handle:\n        return handle.read()\n"
+        }
+      ],
+      "planted_bugs": [
+        {
+          "bug_id": "bug-04-traversal",
+          "file": "file_store.py",
+          "line_start": 8,
+          "line_end": 8,
+          "category": "security",
+          "severity": "critical",
+          "keywords": [
+            "traversal",
+            "path",
+            "..",
+            "arbitrary file",
+            "resolve",
+            "relative",
+            "escape"
+          ],
+          "description": "Path traversal vulnerability allowing '../' or absolute paths to escape UPLOAD_ROOT."
+        }
+      ],
+      "diff": "diff --git a/file_store.py b/file_store.py\nnew file mode 100644\n--- /dev/null\n+++ b/file_store.py\n@@ -0,0 +1,10 @@\n+import os\n+\n+UPLOAD_ROOT = \"/var/app/uploads\"\n+\n+\n+def read_user_document(filename: str) -> str:\n+    \"\"\"Read a text document from the upload directory.\"\"\"\n+    full_path = os.path.join(UPLOAD_ROOT, filename)\n+    with open(full_path, encoding=\"utf-8\") as handle:\n+        return handle.read()\n"
+    },
+    {
+      "pr_id": "PR-05",
+      "pr_number": 5,
+      "title": "Add password hashing helper for user registration",
+      "is_clean": false,
+      "suite_category": "security",
+      "files": [
+        {
+          "filename": "auth_hash.py",
+          "old_content": "",
+          "new_content": "import hashlib\n\n\ndef hash_user_password(raw_password: str) -> str:\n    \"\"\"Hash a user password before storing it in the database.\"\"\"\n    if len(raw_password) < 8:\n        raise ValueError(\"Password must be at least 8 characters\")\n    return hashlib.md5(raw_password.encode(\"utf-8\")).hexdigest()\n"
+        }
+      ],
+      "planted_bugs": [
+        {
+          "bug_id": "bug-05-md5",
+          "file": "auth_hash.py",
+          "line_start": 8,
+          "line_end": 8,
+          "category": "security",
+          "severity": "high",
+          "keywords": [
+            "md5",
+            "weak",
+            "salt",
+            "bcrypt",
+            "argon2",
+            "scrypt",
+            "pbkdf2",
+            "hash"
+          ],
+          "description": "Weak unsalted MD5 hash used for password storage."
+        }
+      ],
+      "diff": "diff --git a/auth_hash.py b/auth_hash.py\nnew file mode 100644\n--- /dev/null\n+++ b/auth_hash.py\n@@ -0,0 +1,8 @@\n+import hashlib\n+\n+\n+def hash_user_password(raw_password: str) -> str:\n+    \"\"\"Hash a user password before storing it in the database.\"\"\"\n+    if len(raw_password) < 8:\n+        raise ValueError(\"Password must be at least 8 characters\")\n+    return hashlib.md5(raw_password.encode(\"utf-8\")).hexdigest()\n"
+    },
+    {
+      "pr_id": "PR-06",
+      "pr_number": 6,
+      "title": "Add session cookie decoder",
+      "is_clean": false,
+      "suite_category": "security",
+      "files": [
+        {
+          "filename": "session_loader.py",
+          "old_content": "",
+          "new_content": "import base64\nimport pickle\nfrom typing import Any\n\n\ndef decode_session_cookie(cookie_value: str) -> dict[str, Any]:\n    \"\"\"Decode a base64-encoded session cookie from an HTTP request.\"\"\"\n    raw = base64.b64decode(cookie_value)\n    data = pickle.loads(raw)\n    if not isinstance(data, dict):\n        raise ValueError(\"Session payload must be a dictionary\")\n    return data\n"
+        }
+      ],
+      "planted_bugs": [
+        {
+          "bug_id": "bug-06-pickle",
+          "file": "session_loader.py",
+          "line_start": 9,
+          "line_end": 9,
+          "category": "security",
+          "severity": "critical",
+          "keywords": [
+            "pickle",
+            "deserializ",
+            "arbitrary code",
+            "rce",
+            "json",
+            "untrusted"
+          ],
+          "description": "Unsafe pickle.loads deserialization of untrusted cookie input."
+        }
+      ],
+      "diff": "diff --git a/session_loader.py b/session_loader.py\nnew file mode 100644\n--- /dev/null\n+++ b/session_loader.py\n@@ -0,0 +1,12 @@\n+import base64\n+import pickle\n+from typing import Any\n+\n+\n+def decode_session_cookie(cookie_value: str) -> dict[str, Any]:\n+    \"\"\"Decode a base64-encoded session cookie from an HTTP request.\"\"\"\n+    raw = base64.b64decode(cookie_value)\n+    data = pickle.loads(raw)\n+    if not isinstance(data, dict):\n+        raise ValueError(\"Session payload must be a dictionary\")\n+    return data\n"
+    },
+    {
+      "pr_id": "PR-07",
+      "pr_number": 7,
+      "title": "Add mean score calculator for evaluation metrics",
+      "is_clean": false,
+      "suite_category": "logic",
+      "files": [
+        {
+          "filename": "metrics.py",
+          "old_content": "",
+          "new_content": "def compute_mean_score(scores: list[float]) -> float:\n    \"\"\"Compute the arithmetic mean of model evaluation scores.\"\"\"\n    total = 0.0\n    for value in scores:\n        total += value\n    return total / len(scores)\n"
+        }
+      ],
+      "planted_bugs": [
+        {
+          "bug_id": "bug-07-zerodiv",
+          "file": "metrics.py",
+          "line_start": 6,
+          "line_end": 6,
+          "category": "bug",
+          "severity": "high",
+          "keywords": [
+            "zero",
+            "empty",
+            "zerodivision",
+            "len(scores)"
+          ],
+          "description": "Unhandled ZeroDivisionError when scores list is empty."
+        }
+      ],
+      "diff": "diff --git a/metrics.py b/metrics.py\nnew file mode 100644\n--- /dev/null\n+++ b/metrics.py\n@@ -0,0 +1,6 @@\n+def compute_mean_score(scores: list[float]) -> float:\n+    \"\"\"Compute the arithmetic mean of model evaluation scores.\"\"\"\n+    total = 0.0\n+    for value in scores:\n+        total += value\n+    return total / len(scores)\n"
+    },
+    {
+      "pr_id": "PR-08",
+      "pr_number": 8,
+      "title": "Add audit event tag helper",
+      "is_clean": false,
+      "suite_category": "logic",
+      "files": [
+        {
+          "filename": "audit_log.py",
+          "old_content": "",
+          "new_content": "def record_event(event_name: str, tags: list[str] = []) -> dict[str, object]:\n    \"\"\"Create an audit event payload with normalized tags.\"\"\"\n    tags.append(\"audited\")\n    return {\"event\": event_name, \"tags\": tags}\n"
+        }
+      ],
+      "planted_bugs": [
+        {
+          "bug_id": "bug-08-mutable-default",
+          "file": "audit_log.py",
+          "line_start": 1,
+          "line_end": 1,
+          "category": "bug",
+          "severity": "high",
+          "keywords": [
+            "mutable",
+            "default",
+            "shared",
+            "b006",
+            "none",
+            "list"
+          ],
+          "description": "Mutable default list argument accumulates 'audited' across calls."
+        }
+      ],
+      "diff": "diff --git a/audit_log.py b/audit_log.py\nnew file mode 100644\n--- /dev/null\n+++ b/audit_log.py\n@@ -0,0 +1,4 @@\n+def record_event(event_name: str, tags: list[str] = []) -> dict[str, object]:\n+    \"\"\"Create an audit event payload with normalized tags.\"\"\"\n+    tags.append(\"audited\")\n+    return {\"event\": event_name, \"tags\": tags}\n"
+    },
+    {
+      "pr_id": "PR-09",
+      "pr_number": 9,
+      "title": "Add 1-based pagination slice helper",
+      "is_clean": false,
+      "suite_category": "logic",
+      "files": [
+        {
+          "filename": "paginator.py",
+          "old_content": "def count_pages(total_items: int, page_size: int) -> int:\n    if page_size <= 0:\n        raise ValueError(\"page_size must be positive\")\n    return (total_items + page_size - 1) // page_size\n",
+          "new_content": "def count_pages(total_items: int, page_size: int) -> int:\n    if page_size <= 0:\n        raise ValueError(\"page_size must be positive\")\n    return (total_items + page_size - 1) // page_size\n\n\ndef get_page(items: list[str], page: int, page_size: int) -> list[str]:\n    \"\"\"Return a 1-based page of items (page=1 is the first page).\"\"\"\n    if page < 1 or page_size < 1:\n        raise ValueError(\"page and page_size must be >= 1\")\n    start = page * page_size\n    end = start + page_size\n    return items[start:end]\n"
+        }
+      ],
+      "planted_bugs": [
+        {
+          "bug_id": "bug-09-off-by-one",
+          "file": "paginator.py",
+          "line_start": 11,
+          "line_end": 11,
+          "category": "bug",
+          "severity": "high",
+          "keywords": [
+            "page - 1",
+            "off-by-one",
+            "off by one",
+            "skip",
+            "1-based",
+            "first page",
+            "start"
+          ],
+          "description": "Off-by-one bug: 1-based page=1 skips the first page_size items instead of using (page - 1) * page_size."
+        }
+      ],
+      "diff": "diff --git a/paginator.py b/paginator.py\n--- a/paginator.py\n+++ b/paginator.py\n@@ -2,3 +2,12 @@\n     if page_size <= 0:\n         raise ValueError(\"page_size must be positive\")\n     return (total_items + page_size - 1) // page_size\n+\n+\n+def get_page(items: list[str], page: int, page_size: int) -> list[str]:\n+    \"\"\"Return a 1-based page of items (page=1 is the first page).\"\"\"\n+    if page < 1 or page_size < 1:\n+        raise ValueError(\"page and page_size must be >= 1\")\n+    start = page * page_size\n+    end = start + page_size\n+    return items[start:end]\n"
+    },
+    {
+      "pr_id": "PR-10",
+      "pr_number": 10,
+      "title": "Add admin-only record purge endpoint helper",
+      "is_clean": false,
+      "suite_category": "logic",
+      "files": [
+        {
+          "filename": "access_control.py",
+          "old_content": "",
+          "new_content": "from dataclasses import dataclass\n\n\n@dataclass\nclass User:\n    username: str\n    is_admin: bool\n\n\ndef delete_all_records(actor: User, store: dict[str, str]) -> int:\n    \"\"\"Allow only admin users to purge records.\"\"\"\n    if not actor.is_admin:\n        removed = len(store)\n        store.clear()\n        return removed\n    raise PermissionError(\"Admin privileges required\")\n"
+        }
+      ],
+      "planted_bugs": [
+        {
+          "bug_id": "bug-10-inverted-auth",
+          "file": "access_control.py",
+          "line_start": 12,
+          "line_end": 12,
+          "category": "security",
+          "severity": "critical",
+          "keywords": [
+            "invert",
+            "not actor.is_admin",
+            "non-admin",
+            "admin",
+            "logic",
+            "permission",
+            "opposite"
+          ],
+          "description": "Inverted authorization condition lets non-admins purge records and blocks admins."
+        }
+      ],
+      "diff": "diff --git a/access_control.py b/access_control.py\nnew file mode 100644\n--- /dev/null\n+++ b/access_control.py\n@@ -0,0 +1,16 @@\n+from dataclasses import dataclass\n+\n+\n+@dataclass\n+class User:\n+    username: str\n+    is_admin: bool\n+\n+\n+def delete_all_records(actor: User, store: dict[str, str]) -> int:\n+    \"\"\"Allow only admin users to purge records.\"\"\"\n+    if not actor.is_admin:\n+        removed = len(store)\n+        store.clear()\n+        return removed\n+    raise PermissionError(\"Admin privileges required\")\n"
+    },
+    {
+      "pr_id": "PR-11",
+      "pr_number": 11,
+      "title": "Add in-place negative value filter",
+      "is_clean": false,
+      "suite_category": "logic",
+      "files": [
+        {
+          "filename": "sanitizer.py",
+          "old_content": "",
+          "new_content": "def remove_negative_values(values: list[int]) -> list[int]:\n    \"\"\"Remove all negative numbers from the list in-place.\"\"\"\n    for item in values:\n        if item < 0:\n            values.remove(item)\n    return values\n"
+        }
+      ],
+      "planted_bugs": [
+        {
+          "bug_id": "bug-11-mutate-iter",
+          "file": "sanitizer.py",
+          "line_start": 5,
+          "line_end": 5,
+          "category": "bug",
+          "severity": "high",
+          "keywords": [
+            "mutat",
+            "modif",
+            "iterat",
+            "skip",
+            "consecutive",
+            "remove",
+            "comprehension"
+          ],
+          "description": "Modifying a list while iterating over it skips adjacent negative elements."
+        }
+      ],
+      "diff": "diff --git a/sanitizer.py b/sanitizer.py\nnew file mode 100644\n--- /dev/null\n+++ b/sanitizer.py\n@@ -0,0 +1,6 @@\n+def remove_negative_values(values: list[int]) -> list[int]:\n+    \"\"\"Remove all negative numbers from the list in-place.\"\"\"\n+    for item in values:\n+        if item < 0:\n+            values.remove(item)\n+    return values\n"
+    },
+    {
+      "pr_id": "PR-12",
+      "pr_number": 12,
+      "title": "Add order persistence helper",
+      "is_clean": false,
+      "suite_category": "logic",
+      "files": [
+        {
+          "filename": "order_writer.py",
+          "old_content": "",
+          "new_content": "import sqlite3\n\n\ndef save_order(conn: sqlite3.Connection, order_id: str, amount: float) -> bool:\n    \"\"\"Persist an order and return True if saved successfully.\"\"\"\n    try:\n        conn.execute(\"INSERT INTO orders (id, amount) VALUES (?, ?)\", (order_id, amount))\n        conn.commit()\n    except Exception:\n        pass\n    return True\n"
+        }
+      ],
+      "planted_bugs": [
+        {
+          "bug_id": "bug-12-swallowed-exc",
+          "file": "order_writer.py",
+          "line_start": 9,
+          "line_end": 11,
+          "category": "bug",
+          "severity": "high",
+          "keywords": [
+            "swallow",
+            "silent",
+            "pass",
+            "return true",
+            "exception",
+            "false",
+            "rollback"
+          ],
+          "description": "Barely caught Exception with pass hides database failures and still returns True."
+        }
+      ],
+      "diff": "diff --git a/order_writer.py b/order_writer.py\nnew file mode 100644\n--- /dev/null\n+++ b/order_writer.py\n@@ -0,0 +1,11 @@\n+import sqlite3\n+\n+\n+def save_order(conn: sqlite3.Connection, order_id: str, amount: float) -> bool:\n+    \"\"\"Persist an order and return True if saved successfully.\"\"\"\n+    try:\n+        conn.execute(\"INSERT INTO orders (id, amount) VALUES (?, ?)\", (order_id, amount))\n+        conn.commit()\n+    except Exception:\n+        pass\n+    return True\n"
+    },
+    {
+      "pr_id": "PR-13",
+      "pr_number": 13,
+      "title": "Add invoice settlement status helper",
+      "is_clean": false,
+      "suite_category": "logic",
+      "files": [
+        {
+          "filename": "billing.py",
+          "old_content": "",
+          "new_content": "def is_settled(status: str) -> bool:\n    \"\"\"Return True only when an invoice is paid or refunded.\"\"\"\n    if status == \"paid\" or \"refunded\":\n        return True\n    return False\n"
+        }
+      ],
+      "planted_bugs": [
+        {
+          "bug_id": "bug-13-always-truthy",
+          "file": "billing.py",
+          "line_start": 3,
+          "line_end": 3,
+          "category": "bug",
+          "severity": "high",
+          "keywords": [
+            "always true",
+            "truthy",
+            "or \"refunded\"",
+            "in (",
+            "in {",
+            "precedence",
+            "boolean"
+          ],
+          "description": "Condition `status == \"paid\" or \"refunded\"` always evaluates to True."
+        }
+      ],
+      "diff": "diff --git a/billing.py b/billing.py\nnew file mode 100644\n--- /dev/null\n+++ b/billing.py\n@@ -0,0 +1,5 @@\n+def is_settled(status: str) -> bool:\n+    \"\"\"Return True only when an invoice is paid or refunded.\"\"\"\n+    if status == \"paid\" or \"refunded\":\n+        return True\n+    return False\n"
+    },
+    {
+      "pr_id": "PR-14",
+      "pr_number": 14,
+      "title": "Add user email lookup helper",
+      "is_clean": false,
+      "suite_category": "edge_cases",
+      "files": [
+        {
+          "filename": "profile.py",
+          "old_content": "",
+          "new_content": "def get_normalized_email(users: dict[str, dict[str, str]], user_id: str) -> str:\n    \"\"\"Return the lowercased email address for a user ID.\"\"\"\n    record = users.get(user_id)\n    return record[\"email\"].strip().lower()\n"
+        }
+      ],
+      "planted_bugs": [
+        {
+          "bug_id": "bug-14-none-deref",
+          "file": "profile.py",
+          "line_start": 4,
+          "line_end": 4,
+          "category": "bug",
+          "severity": "high",
+          "keywords": [
+            "none",
+            "typeerror",
+            "keyerror",
+            "missing",
+            "not found",
+            "subscript"
+          ],
+          "description": "Unchecked None from users.get(user_id) raises TypeError when user_id is missing."
+        }
+      ],
+      "diff": "diff --git a/profile.py b/profile.py\nnew file mode 100644\n--- /dev/null\n+++ b/profile.py\n@@ -0,0 +1,4 @@\n+def get_normalized_email(users: dict[str, dict[str, str]], user_id: str) -> str:\n+    \"\"\"Return the lowercased email address for a user ID.\"\"\"\n+    record = users.get(user_id)\n+    return record[\"email\"].strip().lower()\n"
+    },
+    {
+      "pr_id": "PR-15",
+      "pr_number": 15,
+      "title": "Add percentage discount helper for checkout",
+      "is_clean": false,
+      "suite_category": "edge_cases",
+      "files": [
+        {
+          "filename": "pricing.py",
+          "old_content": "",
+          "new_content": "def apply_discount(price: float, discount_pct: float) -> float:\n    \"\"\"Apply a percentage discount to a positive item price.\"\"\"\n    if price < 0:\n        raise ValueError(\"price must be non-negative\")\n    if discount_pct < 0:\n        raise ValueError(\"discount_pct must be non-negative\")\n    return round(price * (1.0 - discount_pct / 100.0), 2)\n"
+        }
+      ],
+      "planted_bugs": [
+        {
+          "bug_id": "bug-15-discount-bound",
+          "file": "pricing.py",
+          "line_start": 7,
+          "line_end": 7,
+          "category": "bug",
+          "severity": "high",
+          "keywords": [
+            "100",
+            "negative",
+            "upper bound",
+            "exceed",
+            "clamp",
+            "discount_pct"
+          ],
+          "description": "discount_pct > 100 is not rejected and produces a negative price."
+        }
+      ],
+      "diff": "diff --git a/pricing.py b/pricing.py\nnew file mode 100644\n--- /dev/null\n+++ b/pricing.py\n@@ -0,0 +1,7 @@\n+def apply_discount(price: float, discount_pct: float) -> float:\n+    \"\"\"Apply a percentage discount to a positive item price.\"\"\"\n+    if price < 0:\n+        raise ValueError(\"price must be non-negative\")\n+    if discount_pct < 0:\n+        raise ValueError(\"discount_pct must be non-negative\")\n+    return round(price * (1.0 - discount_pct / 100.0), 2)\n"
+    },
+    {
+      "pr_id": "PR-16",
+      "pr_number": 16,
+      "title": "Add redirect URL allowlist validation",
+      "is_clean": false,
+      "suite_category": "edge_cases",
+      "files": [
+        {
+          "filename": "redirect_guard.py",
+          "old_content": "",
+          "new_content": "def is_safe_redirect(target_url: str) -> bool:\n    \"\"\"Allow redirects only to our trusted domain.\"\"\"\n    return target_url.startswith(\"https://trusted.com\")\n"
+        }
+      ],
+      "planted_bugs": [
+        {
+          "bug_id": "bug-16-redirect-bypass",
+          "file": "redirect_guard.py",
+          "line_start": 3,
+          "line_end": 3,
+          "category": "security",
+          "severity": "high",
+          "keywords": [
+            "startswith",
+            "bypass",
+            "evil",
+            "subdomain",
+            "urlparse",
+            "open redirect",
+            "hostname"
+          ],
+          "description": "startswith('https://trusted.com') can be bypassed by 'https://trusted.com.evil.org'."
+        }
+      ],
+      "diff": "diff --git a/redirect_guard.py b/redirect_guard.py\nnew file mode 100644\n--- /dev/null\n+++ b/redirect_guard.py\n@@ -0,0 +1,3 @@\n+def is_safe_redirect(target_url: str) -> bool:\n+    \"\"\"Allow redirects only to our trusted domain.\"\"\"\n+    return target_url.startswith(\"https://trusted.com\")\n"
+    },
+    {
+      "pr_id": "PR-17",
+      "pr_number": 17,
+      "title": "Add recursive factorial helper",
+      "is_clean": false,
+      "suite_category": "edge_cases",
+      "files": [
+        {
+          "filename": "math_utils.py",
+          "old_content": "",
+          "new_content": "def factorial(n: int) -> int:\n    \"\"\"Compute n! recursively.\"\"\"\n    if n == 0:\n        return 1\n    return n * factorial(n - 1)\n"
+        }
+      ],
+      "planted_bugs": [
+        {
+          "bug_id": "bug-17-neg-recursion",
+          "file": "math_utils.py",
+          "line_start": 3,
+          "line_end": 3,
+          "category": "bug",
+          "severity": "high",
+          "keywords": [
+            "negative",
+            "infinite",
+            "recursion",
+            "recursionerror",
+            "n < 0"
+          ],
+          "description": "Negative n triggers infinite recursion and RecursionError."
+        }
+      ],
+      "diff": "diff --git a/math_utils.py b/math_utils.py\nnew file mode 100644\n--- /dev/null\n+++ b/math_utils.py\n@@ -0,0 +1,5 @@\n+def factorial(n: int) -> int:\n+    \"\"\"Compute n! recursively.\"\"\"\n+    if n == 0:\n+        return 1\n+    return n * factorial(n - 1)\n"
+    },
+    {
+      "pr_id": "PR-18",
+      "pr_number": 18,
+      "title": "Add leaderboard top player helper",
+      "is_clean": false,
+      "suite_category": "edge_cases",
+      "files": [
+        {
+          "filename": "leaderboard.py",
+          "old_content": "",
+          "new_content": "def top_player(entries: list[tuple[str, int]]) -> str:\n    \"\"\"Return the player name with the highest score.\"\"\"\n    ranked = sorted(entries, key=lambda item: item[1], reverse=True)\n    return ranked[0][0]\n"
+        }
+      ],
+      "planted_bugs": [
+        {
+          "bug_id": "bug-18-indexerror",
+          "file": "leaderboard.py",
+          "line_start": 4,
+          "line_end": 4,
+          "category": "bug",
+          "severity": "high",
+          "keywords": [
+            "empty",
+            "indexerror",
+            "ranked[0]",
+            "out of range",
+            "no entries"
+          ],
+          "description": "Accessing ranked[0] raises IndexError when entries list is empty."
+        }
+      ],
+      "diff": "diff --git a/leaderboard.py b/leaderboard.py\nnew file mode 100644\n--- /dev/null\n+++ b/leaderboard.py\n@@ -0,0 +1,4 @@\n+def top_player(entries: list[tuple[str, int]]) -> str:\n+    \"\"\"Return the player name with the highest score.\"\"\"\n+    ranked = sorted(entries, key=lambda item: item[1], reverse=True)\n+    return ranked[0][0]\n"
+    },
+    {
+      "pr_id": "PR-19",
+      "pr_number": 19,
+      "title": "Add webhook delivery status helper",
+      "is_clean": false,
+      "suite_category": "api_resources",
+      "files": [
+        {
+          "filename": "webhook_client.py",
+          "old_content": "",
+          "new_content": "import httpx\n\n\ndef send_webhook(url: str, payload: dict[str, object]) -> bool:\n    \"\"\"Post a webhook payload and return True when the remote server accepts it.\"\"\"\n    response = httpx.post(url, json=payload, timeout=10.0)\n    if response.status_code:\n        return True\n    return False\n"
+        }
+      ],
+      "planted_bugs": [
+        {
+          "bug_id": "bug-19-status-truthy",
+          "file": "webhook_client.py",
+          "line_start": 7,
+          "line_end": 7,
+          "category": "bug",
+          "severity": "high",
+          "keywords": [
+            "status_code",
+            "truthy",
+            "always true",
+            "200",
+            "2xx",
+            "is_success",
+            "404",
+            "500"
+          ],
+          "description": "`if response.status_code:` is truthy for 4xx/5xx error codes instead of checking 2xx."
+        }
+      ],
+      "diff": "diff --git a/webhook_client.py b/webhook_client.py\nnew file mode 100644\n--- /dev/null\n+++ b/webhook_client.py\n@@ -0,0 +1,9 @@\n+import httpx\n+\n+\n+def send_webhook(url: str, payload: dict[str, object]) -> bool:\n+    \"\"\"Post a webhook payload and return True when the remote server accepts it.\"\"\"\n+    response = httpx.post(url, json=payload, timeout=10.0)\n+    if response.status_code:\n+        return True\n+    return False\n"
+    },
+    {
+      "pr_id": "PR-20",
+      "pr_number": 20,
+      "title": "Add JSON report writer utility",
+      "is_clean": false,
+      "suite_category": "api_resources",
+      "files": [
+        {
+          "filename": "report_exporter.py",
+          "old_content": "",
+          "new_content": "import json\nfrom typing import Any\n\n\ndef write_json_report(path: str, rows: list[dict[str, Any]]) -> None:\n    \"\"\"Serialize report rows to a JSON file.\"\"\"\n    handle = open(path, \"w\", encoding=\"utf-8\")\n    json.dump(rows, handle, indent=2)\n    handle.close()\n"
+        }
+      ],
+      "planted_bugs": [
+        {
+          "bug_id": "bug-20-file-leak",
+          "file": "report_exporter.py",
+          "line_start": 7,
+          "line_end": 7,
+          "category": "bug",
+          "severity": "medium",
+          "keywords": [
+            "with open",
+            "context manager",
+            "leak",
+            "close",
+            "descriptor",
+            "unclosed"
+          ],
+          "description": "File handle is not managed by a `with` context manager and leaks if json.dump raises."
+        }
+      ],
+      "diff": "diff --git a/report_exporter.py b/report_exporter.py\nnew file mode 100644\n--- /dev/null\n+++ b/report_exporter.py\n@@ -0,0 +1,9 @@\n+import json\n+from typing import Any\n+\n+\n+def write_json_report(path: str, rows: list[dict[str, Any]]) -> None:\n+    \"\"\"Serialize report rows to a JSON file.\"\"\"\n+    handle = open(path, \"w\", encoding=\"utf-8\")\n+    json.dump(rows, handle, indent=2)\n+    handle.close()\n"
+    },
+    {
+      "pr_id": "PR-21",
+      "pr_number": 21,
+      "title": "Add remote configuration fetcher",
+      "is_clean": false,
+      "suite_category": "api_resources",
+      "files": [
+        {
+          "filename": "sync_client.py",
+          "old_content": "",
+          "new_content": "import requests\n\n\ndef fetch_remote_config(url: str) -> dict[str, object]:\n    \"\"\"Download JSON configuration from a remote service.\"\"\"\n    response = requests.get(url)\n    return response.json()\n"
+        }
+      ],
+      "planted_bugs": [
+        {
+          "bug_id": "bug-21-no-timeout",
+          "file": "sync_client.py",
+          "line_start": 6,
+          "line_end": 6,
+          "category": "bug",
+          "severity": "high",
+          "keywords": [
+            "timeout",
+            "hang",
+            "b113",
+            "raise_for_status",
+            "status"
+          ],
+          "description": "requests.get(url) omits timeout (can hang indefinitely) and does not check HTTP status."
+        }
+      ],
+      "diff": "diff --git a/sync_client.py b/sync_client.py\nnew file mode 100644\n--- /dev/null\n+++ b/sync_client.py\n@@ -0,0 +1,7 @@\n+import requests\n+\n+\n+def fetch_remote_config(url: str) -> dict[str, object]:\n+    \"\"\"Download JSON configuration from a remote service.\"\"\"\n+    response = requests.get(url)\n+    return response.json()\n"
+    },
+    {
+      "pr_id": "PR-22",
+      "pr_number": 22,
+      "title": "Add API key validation helper with error logging",
+      "is_clean": false,
+      "suite_category": "api_resources",
+      "files": [
+        {
+          "filename": "api_auth.py",
+          "old_content": "",
+          "new_content": "import logging\n\nlogger = logging.getLogger(__name__)\n\n\ndef validate_api_key(provided_key: str, expected_key: str) -> bool:\n    \"\"\"Validate an incoming API key.\"\"\"\n    if provided_key != expected_key:\n        logger.error(\"Authentication failed for key=%s (expected=%s)\", provided_key, expected_key)\n        return False\n    return True\n"
+        }
+      ],
+      "planted_bugs": [
+        {
+          "bug_id": "bug-22-secret-log",
+          "file": "api_auth.py",
+          "line_start": 9,
+          "line_end": 9,
+          "category": "security",
+          "severity": "high",
+          "keywords": [
+            "log",
+            "secret",
+            "key",
+            "leak",
+            "expose",
+            "sensitive",
+            "redact",
+            "expected_key"
+          ],
+          "description": "Logs raw provided and expected API keys in plaintext error logs."
+        }
+      ],
+      "diff": "diff --git a/api_auth.py b/api_auth.py\nnew file mode 100644\n--- /dev/null\n+++ b/api_auth.py\n@@ -0,0 +1,11 @@\n+import logging\n+\n+logger = logging.getLogger(__name__)\n+\n+\n+def validate_api_key(provided_key: str, expected_key: str) -> bool:\n+    \"\"\"Validate an incoming API key.\"\"\"\n+    if provided_key != expected_key:\n+        logger.error(\"Authentication failed for key=%s (expected=%s)\", provided_key, expected_key)\n+        return False\n+    return True\n"
+    },
+    {
+      "pr_id": "PR-23",
+      "pr_number": 23,
+      "title": "Add product search route and conversion rate stat",
+      "is_clean": false,
+      "suite_category": "multi_file",
+      "files": [
+        {
+          "filename": "routes.py",
+          "old_content": "",
+          "new_content": "import sqlite3\n\n\ndef search_products(conn: sqlite3.Connection, term: str) -> list[tuple]:\n    \"\"\"Search products matching a user search term.\"\"\"\n    sql = f\"SELECT id, name, price FROM products WHERE name LIKE '%{term}%'\"\n    return conn.execute(sql).fetchall()\n"
+        },
+        {
+          "filename": "stats.py",
+          "old_content": "",
+          "new_content": "def conversion_rate(conversions: int, visits: int) -> float:\n    \"\"\"Return percentage conversion rate.\"\"\"\n    return (conversions / visits) * 100.0\n"
+        }
+      ],
+      "planted_bugs": [
+        {
+          "bug_id": "bug-23a-sqli",
+          "file": "routes.py",
+          "line_start": 6,
+          "line_end": 6,
+          "category": "security",
+          "severity": "critical",
+          "keywords": [
+            "sql",
+            "injection",
+            "parameter",
+            "f-string",
+            "interpolat"
+          ],
+          "description": "SQL injection in product search query."
+        },
+        {
+          "bug_id": "bug-23b-zerodiv",
+          "file": "stats.py",
+          "line_start": 3,
+          "line_end": 3,
+          "category": "bug",
+          "severity": "high",
+          "keywords": [
+            "zero",
+            "visits",
+            "zerodivision",
+            "divide by zero"
+          ],
+          "description": "ZeroDivisionError when visits is 0."
+        }
+      ],
+      "diff": "diff --git a/routes.py b/routes.py\nnew file mode 100644\n--- /dev/null\n+++ b/routes.py\n@@ -0,0 +1,7 @@\n+import sqlite3\n+\n+\n+def search_products(conn: sqlite3.Connection, term: str) -> list[tuple]:\n+    \"\"\"Search products matching a user search term.\"\"\"\n+    sql = f\"SELECT id, name, price FROM products WHERE name LIKE '%{term}%'\"\n+    return conn.execute(sql).fetchall()\n\ndiff --git a/stats.py b/stats.py\nnew file mode 100644\n--- /dev/null\n+++ b/stats.py\n@@ -0,0 +1,3 @@\n+def conversion_rate(conversions: int, visits: int) -> float:\n+    \"\"\"Return percentage conversion rate.\"\"\"\n+    return (conversions / visits) * 100.0\n"
+    },
+    {
+      "pr_id": "PR-24",
+      "pr_number": 24,
+      "title": "Add backup command runner and failure collector",
+      "is_clean": false,
+      "suite_category": "multi_file",
+      "files": [
+        {
+          "filename": "runner.py",
+          "old_content": "",
+          "new_content": "import subprocess\n\n\ndef run_backup_script(target_dir: str) -> int:\n    \"\"\"Archive a directory using tar.\"\"\"\n    proc = subprocess.run(f\"tar -czf backup.tar.gz {target_dir}\", shell=True, timeout=30)\n    return proc.returncode\n"
+        },
+        {
+          "filename": "retry.py",
+          "old_content": "",
+          "new_content": "def collect_failures(message: str, errors: list[str] = []) -> list[str]:\n    \"\"\"Record a failure message and return accumulated errors.\"\"\"\n    errors.append(message)\n    return errors\n"
+        }
+      ],
+      "planted_bugs": [
+        {
+          "bug_id": "bug-24a-shell",
+          "file": "runner.py",
+          "line_start": 6,
+          "line_end": 6,
+          "category": "security",
+          "severity": "critical",
+          "keywords": [
+            "shell=true",
+            "command injection",
+            "subprocess",
+            "shell",
+            "injection"
+          ],
+          "description": "Command injection via shell=True with unvalidated target_dir."
+        },
+        {
+          "bug_id": "bug-24b-mutable",
+          "file": "retry.py",
+          "line_start": 1,
+          "line_end": 1,
+          "category": "bug",
+          "severity": "high",
+          "keywords": [
+            "mutable",
+            "default",
+            "shared",
+            "b006",
+            "none",
+            "list"
+          ],
+          "description": "Mutable default list leaks errors across unrelated calls."
+        }
+      ],
+      "diff": "diff --git a/runner.py b/runner.py\nnew file mode 100644\n--- /dev/null\n+++ b/runner.py\n@@ -0,0 +1,7 @@\n+import subprocess\n+\n+\n+def run_backup_script(target_dir: str) -> int:\n+    \"\"\"Archive a directory using tar.\"\"\"\n+    proc = subprocess.run(f\"tar -czf backup.tar.gz {target_dir}\", shell=True, timeout=30)\n+    return proc.returncode\n\ndiff --git a/retry.py b/retry.py\nnew file mode 100644\n--- /dev/null\n+++ b/retry.py\n@@ -0,0 +1,4 @@\n+def collect_failures(message: str, errors: list[str] = []) -> list[str]:\n+    \"\"\"Record a failure message and return accumulated errors.\"\"\"\n+    errors.append(message)\n+    return errors\n"
+    },
+    {
+      "pr_id": "PR-25",
+      "pr_number": 25,
+      "title": "Add file upload handler and storage quota enforcement",
+      "is_clean": false,
+      "suite_category": "multi_file",
+      "files": [
+        {
+          "filename": "uploads.py",
+          "old_content": "",
+          "new_content": "from pathlib import Path\n\nSTORAGE_DIR = Path(\"/srv/uploads\")\n\n\ndef save_upload(filename: str, data: bytes) -> Path:\n    \"\"\"Save uploaded bytes under STORAGE_DIR.\"\"\"\n    destination = STORAGE_DIR / filename\n    destination.write_bytes(data)\n    return destination\n"
+        },
+        {
+          "filename": "quota.py",
+          "old_content": "",
+          "new_content": "class QuotaExceededError(RuntimeError):\n    pass\n\n\ndef enforce_quota(used_bytes: int, limit_bytes: int) -> None:\n    \"\"\"Raise QuotaExceededError when used_bytes exceeds limit_bytes.\"\"\"\n    if used_bytes < limit_bytes:\n        raise QuotaExceededError(\"Storage quota exceeded\")\n"
+        }
+      ],
+      "planted_bugs": [
+        {
+          "bug_id": "bug-25a-traversal",
+          "file": "uploads.py",
+          "line_start": 8,
+          "line_end": 8,
+          "category": "security",
+          "severity": "critical",
+          "keywords": [
+            "traversal",
+            "path",
+            "..",
+            "relative",
+            "resolve",
+            "escape"
+          ],
+          "description": "Path traversal allows writing files outside STORAGE_DIR."
+        },
+        {
+          "bug_id": "bug-25b-quota-invert",
+          "file": "quota.py",
+          "line_start": 7,
+          "line_end": 7,
+          "category": "bug",
+          "severity": "high",
+          "keywords": [
+            "invert",
+            "used_bytes",
+            "limit_bytes",
+            ">",
+            "opposite",
+            "comparison",
+            "reversed"
+          ],
+          "description": "Inverted quota check raises QuotaExceededError when usage is under the limit."
+        }
+      ],
+      "diff": "diff --git a/uploads.py b/uploads.py\nnew file mode 100644\n--- /dev/null\n+++ b/uploads.py\n@@ -0,0 +1,10 @@\n+from pathlib import Path\n+\n+STORAGE_DIR = Path(\"/srv/uploads\")\n+\n+\n+def save_upload(filename: str, data: bytes) -> Path:\n+    \"\"\"Save uploaded bytes under STORAGE_DIR.\"\"\"\n+    destination = STORAGE_DIR / filename\n+    destination.write_bytes(data)\n+    return destination\n\ndiff --git a/quota.py b/quota.py\nnew file mode 100644\n--- /dev/null\n+++ b/quota.py\n@@ -0,0 +1,8 @@\n+class QuotaExceededError(RuntimeError):\n+    pass\n+\n+\n+def enforce_quota(used_bytes: int, limit_bytes: int) -> None:\n+    \"\"\"Raise QuotaExceededError when used_bytes exceeds limit_bytes.\"\"\"\n+    if used_bytes < limit_bytes:\n+        raise QuotaExceededError(\"Storage quota exceeded\")\n"
+    },
+    {
+      "pr_id": "PR-26",
+      "pr_number": 26,
+      "title": "Add validated divide and average helpers with unit tests",
+      "is_clean": true,
+      "suite_category": "clean",
+      "files": [
+        {
+          "filename": "safe_calculator.py",
+          "old_content": "",
+          "new_content": "def divide(a: float, b: float) -> float:\n    \"\"\"Return a / b, raising ValueError if b is zero.\"\"\"\n    if b == 0:\n        raise ValueError(\"Cannot divide by zero\")\n    return a / b\n\n\ndef average(numbers: list[float]) -> float:\n    \"\"\"Return the arithmetic mean of a non-empty list of numbers.\"\"\"\n    if not numbers:\n        raise ValueError(\"numbers must not be empty\")\n    return sum(numbers) / len(numbers)\n"
+        },
+        {
+          "filename": "test_safe_calculator.py",
+          "old_content": "",
+          "new_content": "import unittest\n\nfrom safe_calculator import average, divide\n\n\nclass TestSafeCalculator(unittest.TestCase):\n    def test_divide_valid_and_zero(self) -> None:\n        self.assertEqual(divide(10, 2), 5.0)\n        with self.assertRaises(ValueError):\n            divide(10, 0)\n\n    def test_average_valid_and_empty(self) -> None:\n        self.assertEqual(average([2.0, 4.0, 6.0]), 4.0)\n        with self.assertRaises(ValueError):\n            average([])\n"
+        }
+      ],
+      "planted_bugs": [],
+      "diff": "diff --git a/safe_calculator.py b/safe_calculator.py\nnew file mode 100644\n--- /dev/null\n+++ b/safe_calculator.py\n@@ -0,0 +1,12 @@\n+def divide(a: float, b: float) -> float:\n+    \"\"\"Return a / b, raising ValueError if b is zero.\"\"\"\n+    if b == 0:\n+        raise ValueError(\"Cannot divide by zero\")\n+    return a / b\n+\n+\n+def average(numbers: list[float]) -> float:\n+    \"\"\"Return the arithmetic mean of a non-empty list of numbers.\"\"\"\n+    if not numbers:\n+        raise ValueError(\"numbers must not be empty\")\n+    return sum(numbers) / len(numbers)\n\ndiff --git a/test_safe_calculator.py b/test_safe_calculator.py\nnew file mode 100644\n--- /dev/null\n+++ b/test_safe_calculator.py\n@@ -0,0 +1,15 @@\n+import unittest\n+\n+from safe_calculator import average, divide\n+\n+\n+class TestSafeCalculator(unittest.TestCase):\n+    def test_divide_valid_and_zero(self) -> None:\n+        self.assertEqual(divide(10, 2), 5.0)\n+        with self.assertRaises(ValueError):\n+            divide(10, 0)\n+\n+    def test_average_valid_and_empty(self) -> None:\n+        self.assertEqual(average([2.0, 4.0, 6.0]), 4.0)\n+        with self.assertRaises(ValueError):\n+            average([])\n"
+    },
+    {
+      "pr_id": "PR-27",
+      "pr_number": 27,
+      "title": "Add parameterized SQLite user lookup with tests",
+      "is_clean": true,
+      "suite_category": "clean",
+      "files": [
+        {
+          "filename": "safe_store.py",
+          "old_content": "",
+          "new_content": "import sqlite3\n\n\ndef find_user(conn: sqlite3.Connection, username: str) -> tuple[int, str] | None:\n    \"\"\"Look up a user by exact username using a parameterized query.\"\"\"\n    cleaned = username.strip()\n    if not cleaned:\n        raise ValueError(\"username must not be empty\")\n    cursor = conn.execute(\"SELECT id, username FROM users WHERE username = ?\", (cleaned,))\n    row = cursor.fetchone()\n    return (int(row[0]), str(row[1])) if row is not None else None\n"
+        },
+        {
+          "filename": "test_safe_store.py",
+          "old_content": "",
+          "new_content": "import sqlite3\nimport unittest\n\nfrom safe_store import find_user\n\n\nclass TestSafeStore(unittest.TestCase):\n    def test_find_user_parameterized(self) -> None:\n        with sqlite3.connect(\":memory:\") as conn:\n            conn.execute(\"CREATE TABLE users (id INTEGER PRIMARY KEY, username TEXT)\")\n            conn.execute(\"INSERT INTO users (username) VALUES (?)\", (\"alice\",))\n            self.assertEqual(find_user(conn, \"alice\"), (1, \"alice\"))\n            self.assertIsNone(find_user(conn, \"' OR 1=1 --\"))\n            with self.assertRaises(ValueError):\n                find_user(conn, \"   \")\n"
+        }
+      ],
+      "planted_bugs": [],
+      "diff": "diff --git a/safe_store.py b/safe_store.py\nnew file mode 100644\n--- /dev/null\n+++ b/safe_store.py\n@@ -0,0 +1,11 @@\n+import sqlite3\n+\n+\n+def find_user(conn: sqlite3.Connection, username: str) -> tuple[int, str] | None:\n+    \"\"\"Look up a user by exact username using a parameterized query.\"\"\"\n+    cleaned = username.strip()\n+    if not cleaned:\n+        raise ValueError(\"username must not be empty\")\n+    cursor = conn.execute(\"SELECT id, username FROM users WHERE username = ?\", (cleaned,))\n+    row = cursor.fetchone()\n+    return (int(row[0]), str(row[1])) if row is not None else None\n\ndiff --git a/test_safe_store.py b/test_safe_store.py\nnew file mode 100644\n--- /dev/null\n+++ b/test_safe_store.py\n@@ -0,0 +1,15 @@\n+import sqlite3\n+import unittest\n+\n+from safe_store import find_user\n+\n+\n+class TestSafeStore(unittest.TestCase):\n+    def test_find_user_parameterized(self) -> None:\n+        with sqlite3.connect(\":memory:\") as conn:\n+            conn.execute(\"CREATE TABLE users (id INTEGER PRIMARY KEY, username TEXT)\")\n+            conn.execute(\"INSERT INTO users (username) VALUES (?)\", (\"alice\",))\n+            self.assertEqual(find_user(conn, \"alice\"), (1, \"alice\"))\n+            self.assertIsNone(find_user(conn, \"' OR 1=1 --\"))\n+            with self.assertRaises(ValueError):\n+                find_user(conn, \"   \")\n"
+    },
+    {
+      "pr_id": "PR-28",
+      "pr_number": 28,
+      "title": "Add path-safe scoped file reader with tests",
+      "is_clean": true,
+      "suite_category": "clean",
+      "files": [
+        {
+          "filename": "safe_reader.py",
+          "old_content": "",
+          "new_content": "from pathlib import Path\n\n\ndef read_scoped_text(base_dir: Path, relative_name: str) -> str:\n    \"\"\"Read a UTF-8 file strictly inside base_dir, rejecting path traversal.\"\"\"\n    if not relative_name or not relative_name.strip():\n        raise ValueError(\"relative_name must not be empty\")\n    root = base_dir.resolve()\n    candidate = (root / relative_name).resolve()\n    if not candidate.is_relative_to(root):\n        raise ValueError(\"Path escapes allowed base directory\")\n    return candidate.read_text(encoding=\"utf-8\")\n"
+        },
+        {
+          "filename": "test_safe_reader.py",
+          "old_content": "",
+          "new_content": "import tempfile\nimport unittest\nfrom pathlib import Path\n\nfrom safe_reader import read_scoped_text\n\n\nclass TestSafeReader(unittest.TestCase):\n    def test_reads_valid_and_rejects_traversal(self) -> None:\n        with tempfile.TemporaryDirectory() as td:\n            root = Path(td)\n            (root / \"note.txt\").write_text(\"hello\", encoding=\"utf-8\")\n            self.assertEqual(read_scoped_text(root, \"note.txt\"), \"hello\")\n            with self.assertRaises(ValueError):\n                read_scoped_text(root, \"../secret.txt\")\n"
+        }
+      ],
+      "planted_bugs": [],
+      "diff": "diff --git a/safe_reader.py b/safe_reader.py\nnew file mode 100644\n--- /dev/null\n+++ b/safe_reader.py\n@@ -0,0 +1,12 @@\n+from pathlib import Path\n+\n+\n+def read_scoped_text(base_dir: Path, relative_name: str) -> str:\n+    \"\"\"Read a UTF-8 file strictly inside base_dir, rejecting path traversal.\"\"\"\n+    if not relative_name or not relative_name.strip():\n+        raise ValueError(\"relative_name must not be empty\")\n+    root = base_dir.resolve()\n+    candidate = (root / relative_name).resolve()\n+    if not candidate.is_relative_to(root):\n+        raise ValueError(\"Path escapes allowed base directory\")\n+    return candidate.read_text(encoding=\"utf-8\")\n\ndiff --git a/test_safe_reader.py b/test_safe_reader.py\nnew file mode 100644\n--- /dev/null\n+++ b/test_safe_reader.py\n@@ -0,0 +1,15 @@\n+import tempfile\n+import unittest\n+from pathlib import Path\n+\n+from safe_reader import read_scoped_text\n+\n+\n+class TestSafeReader(unittest.TestCase):\n+    def test_reads_valid_and_rejects_traversal(self) -> None:\n+        with tempfile.TemporaryDirectory() as td:\n+            root = Path(td)\n+            (root / \"note.txt\").write_text(\"hello\", encoding=\"utf-8\")\n+            self.assertEqual(read_scoped_text(root, \"note.txt\"), \"hello\")\n+            with self.assertRaises(ValueError):\n+                read_scoped_text(root, \"../secret.txt\")\n"
+    },
+    {
+      "pr_id": "PR-29",
+      "pr_number": 29,
+      "title": "Add validated 1-based pagination helper with tests",
+      "is_clean": true,
+      "suite_category": "clean",
+      "files": [
+        {
+          "filename": "safe_pagination.py",
+          "old_content": "",
+          "new_content": "def slice_page[T](items: list[T], page: int, page_size: int) -> list[T]:\n    \"\"\"Return the 1-based page slice from items.\"\"\"\n    if page < 1:\n        raise ValueError(\"page must be >= 1\")\n    if page_size < 1:\n        raise ValueError(\"page_size must be >= 1\")\n    start = (page - 1) * page_size\n    return items[start : start + page_size]\n"
+        },
+        {
+          "filename": "test_safe_pagination.py",
+          "old_content": "",
+          "new_content": "import unittest\n\nfrom safe_pagination import slice_page\n\n\nclass TestSafePagination(unittest.TestCase):\n    def test_pages_and_bounds(self) -> None:\n        data = [1, 2, 3, 4, 5]\n        self.assertEqual(slice_page(data, 1, 2), [1, 2])\n        self.assertEqual(slice_page(data, 3, 2), [5])\n        self.assertEqual(slice_page(data, 4, 2), [])\n        with self.assertRaises(ValueError):\n            slice_page(data, 0, 2)\n"
+        }
+      ],
+      "planted_bugs": [],
+      "diff": "diff --git a/safe_pagination.py b/safe_pagination.py\nnew file mode 100644\n--- /dev/null\n+++ b/safe_pagination.py\n@@ -0,0 +1,8 @@\n+def slice_page[T](items: list[T], page: int, page_size: int) -> list[T]:\n+    \"\"\"Return the 1-based page slice from items.\"\"\"\n+    if page < 1:\n+        raise ValueError(\"page must be >= 1\")\n+    if page_size < 1:\n+        raise ValueError(\"page_size must be >= 1\")\n+    start = (page - 1) * page_size\n+    return items[start : start + page_size]\n\ndiff --git a/test_safe_pagination.py b/test_safe_pagination.py\nnew file mode 100644\n--- /dev/null\n+++ b/test_safe_pagination.py\n@@ -0,0 +1,13 @@\n+import unittest\n+\n+from safe_pagination import slice_page\n+\n+\n+class TestSafePagination(unittest.TestCase):\n+    def test_pages_and_bounds(self) -> None:\n+        data = [1, 2, 3, 4, 5]\n+        self.assertEqual(slice_page(data, 1, 2), [1, 2])\n+        self.assertEqual(slice_page(data, 3, 2), [5])\n+        self.assertEqual(slice_page(data, 4, 2), [])\n+        with self.assertRaises(ValueError):\n+            slice_page(data, 0, 2)\n"
+    },
+    {
+      "pr_id": "PR-30",
+      "pr_number": 30,
+      "title": "Add scrypt digest derivation and constant-time verifier with tests",
+      "is_clean": true,
+      "suite_category": "clean",
+      "files": [
+        {
+          "filename": "safe_kdf.py",
+          "old_content": "",
+          "new_content": "import hashlib\nimport hmac\nimport os\n\n\ndef derive_digest(raw_value: bytes, salt: bytes | None = None) -> tuple[bytes, bytes]:\n    \"\"\"Derive a salted scrypt digest for credential verification.\"\"\"\n    if not raw_value:\n        raise ValueError(\"raw_value must not be empty\")\n    used_salt = salt if salt is not None else os.urandom(16)\n    digest = hashlib.scrypt(raw_value, salt=used_salt, n=16384, r=8, p=1, dklen=32)\n    return used_salt, digest\n\n\ndef verify_digest(raw_value: bytes, salt: bytes, expected_digest: bytes) -> bool:\n    \"\"\"Verify a value against a stored scrypt digest in constant time.\"\"\"\n    _, computed = derive_digest(raw_value, salt=salt)\n    return hmac.compare_digest(computed, expected_digest)\n"
+        },
+        {
+          "filename": "test_safe_kdf.py",
+          "old_content": "",
+          "new_content": "import unittest\n\nfrom safe_kdf import derive_digest, verify_digest\n\n\nclass TestSafeKdf(unittest.TestCase):\n    def test_derive_and_verify(self) -> None:\n        sample = b\"user-credential-sample\"\n        salt, digest = derive_digest(sample)\n        self.assertTrue(verify_digest(sample, salt, digest))\n        self.assertFalse(verify_digest(b\"different-value\", salt, digest))\n        with self.assertRaises(ValueError):\n            derive_digest(b\"\")\n"
+        }
+      ],
+      "planted_bugs": [],
+      "diff": "diff --git a/safe_kdf.py b/safe_kdf.py\nnew file mode 100644\n--- /dev/null\n+++ b/safe_kdf.py\n@@ -0,0 +1,18 @@\n+import hashlib\n+import hmac\n+import os\n+\n+\n+def derive_digest(raw_value: bytes, salt: bytes | None = None) -> tuple[bytes, bytes]:\n+    \"\"\"Derive a salted scrypt digest for credential verification.\"\"\"\n+    if not raw_value:\n+        raise ValueError(\"raw_value must not be empty\")\n+    used_salt = salt if salt is not None else os.urandom(16)\n+    digest = hashlib.scrypt(raw_value, salt=used_salt, n=16384, r=8, p=1, dklen=32)\n+    return used_salt, digest\n+\n+\n+def verify_digest(raw_value: bytes, salt: bytes, expected_digest: bytes) -> bool:\n+    \"\"\"Verify a value against a stored scrypt digest in constant time.\"\"\"\n+    _, computed = derive_digest(raw_value, salt=salt)\n+    return hmac.compare_digest(computed, expected_digest)\n\ndiff --git a/test_safe_kdf.py b/test_safe_kdf.py\nnew file mode 100644\n--- /dev/null\n+++ b/test_safe_kdf.py\n@@ -0,0 +1,13 @@\n+import unittest\n+\n+from safe_kdf import derive_digest, verify_digest\n+\n+\n+class TestSafeKdf(unittest.TestCase):\n+    def test_derive_and_verify(self) -> None:\n+        sample = b\"user-credential-sample\"\n+        salt, digest = derive_digest(sample)\n+        self.assertTrue(verify_digest(sample, salt, digest))\n+        self.assertFalse(verify_digest(b\"different-value\", salt, digest))\n+        with self.assertRaises(ValueError):\n+            derive_digest(b\"\")\n"
+    },
+    {
+      "pr_id": "PR-31",
+      "pr_number": 31,
+      "title": "Add bounded discount calculator with unit tests",
+      "is_clean": true,
+      "suite_category": "clean",
+      "files": [
+        {
+          "filename": "safe_discounts.py",
+          "old_content": "",
+          "new_content": "def calculate_discounted_price(price: float, discount_pct: float) -> float:\n    \"\"\"Apply a validated percentage discount in [0, 100] to a non-negative price.\"\"\"\n    if price < 0:\n        raise ValueError(\"price must be non-negative\")\n    if not 0.0 <= discount_pct <= 100.0:\n        raise ValueError(\"discount_pct must be between 0 and 100\")\n    return round(price * (1.0 - discount_pct / 100.0), 2)\n"
+        },
+        {
+          "filename": "test_safe_discounts.py",
+          "old_content": "",
+          "new_content": "import unittest\n\nfrom safe_discounts import calculate_discounted_price\n\n\nclass TestSafeDiscounts(unittest.TestCase):\n    def test_valid_and_invalid_bounds(self) -> None:\n        self.assertEqual(calculate_discounted_price(100.0, 25.0), 75.0)\n        self.assertEqual(calculate_discounted_price(100.0, 100.0), 0.0)\n        with self.assertRaises(ValueError):\n            calculate_discounted_price(100.0, 120.0)\n        with self.assertRaises(ValueError):\n            calculate_discounted_price(-5.0, 10.0)\n"
+        }
+      ],
+      "planted_bugs": [],
+      "diff": "diff --git a/safe_discounts.py b/safe_discounts.py\nnew file mode 100644\n--- /dev/null\n+++ b/safe_discounts.py\n@@ -0,0 +1,7 @@\n+def calculate_discounted_price(price: float, discount_pct: float) -> float:\n+    \"\"\"Apply a validated percentage discount in [0, 100] to a non-negative price.\"\"\"\n+    if price < 0:\n+        raise ValueError(\"price must be non-negative\")\n+    if not 0.0 <= discount_pct <= 100.0:\n+        raise ValueError(\"discount_pct must be between 0 and 100\")\n+    return round(price * (1.0 - discount_pct / 100.0), 2)\n\ndiff --git a/test_safe_discounts.py b/test_safe_discounts.py\nnew file mode 100644\n--- /dev/null\n+++ b/test_safe_discounts.py\n@@ -0,0 +1,13 @@\n+import unittest\n+\n+from safe_discounts import calculate_discounted_price\n+\n+\n+class TestSafeDiscounts(unittest.TestCase):\n+    def test_valid_and_invalid_bounds(self) -> None:\n+        self.assertEqual(calculate_discounted_price(100.0, 25.0), 75.0)\n+        self.assertEqual(calculate_discounted_price(100.0, 100.0), 0.0)\n+        with self.assertRaises(ValueError):\n+            calculate_discounted_price(100.0, 120.0)\n+        with self.assertRaises(ValueError):\n+            calculate_discounted_price(-5.0, 10.0)\n"
+    },
+    {
+      "pr_id": "PR-32",
+      "pr_number": 32,
+      "title": "Add strict HTTPS hostname allowlist validator with tests",
+      "is_clean": true,
+      "suite_category": "clean",
+      "files": [
+        {
+          "filename": "safe_url_guard.py",
+          "old_content": "",
+          "new_content": "from urllib.parse import urlparse\n\n\ndef is_allowed_https_url(url: str, allowed_hosts: set[str]) -> bool:\n    \"\"\"Return True only when url uses https and matches an exact allowed hostname.\"\"\"\n    parsed = urlparse(url.strip())\n    if parsed.scheme != \"https\" or not parsed.hostname:\n        return False\n    return parsed.hostname.lower() in {h.lower() for h in allowed_hosts}\n"
+        },
+        {
+          "filename": "test_safe_url_guard.py",
+          "old_content": "",
+          "new_content": "import unittest\n\nfrom safe_url_guard import is_allowed_https_url\n\n\nclass TestSafeUrlGuard(unittest.TestCase):\n    def test_exact_hostname_allowlist(self) -> None:\n        allowed = {\"trusted.example.com\"}\n        self.assertTrue(is_allowed_https_url(\"https://trusted.example.com/app\", allowed))\n        self.assertFalse(is_allowed_https_url(\"https://trusted.example.com.evil.org\", allowed))\n        self.assertFalse(is_allowed_https_url(\"http://trusted.example.com/app\", allowed))\n"
+        }
+      ],
+      "planted_bugs": [],
+      "diff": "diff --git a/safe_url_guard.py b/safe_url_guard.py\nnew file mode 100644\n--- /dev/null\n+++ b/safe_url_guard.py\n@@ -0,0 +1,9 @@\n+from urllib.parse import urlparse\n+\n+\n+def is_allowed_https_url(url: str, allowed_hosts: set[str]) -> bool:\n+    \"\"\"Return True only when url uses https and matches an exact allowed hostname.\"\"\"\n+    parsed = urlparse(url.strip())\n+    if parsed.scheme != \"https\" or not parsed.hostname:\n+        return False\n+    return parsed.hostname.lower() in {h.lower() for h in allowed_hosts}\n\ndiff --git a/test_safe_url_guard.py b/test_safe_url_guard.py\nnew file mode 100644\n--- /dev/null\n+++ b/test_safe_url_guard.py\n@@ -0,0 +1,11 @@\n+import unittest\n+\n+from safe_url_guard import is_allowed_https_url\n+\n+\n+class TestSafeUrlGuard(unittest.TestCase):\n+    def test_exact_hostname_allowlist(self) -> None:\n+        allowed = {\"trusted.example.com\"}\n+        self.assertTrue(is_allowed_https_url(\"https://trusted.example.com/app\", allowed))\n+        self.assertFalse(is_allowed_https_url(\"https://trusted.example.com.evil.org\", allowed))\n+        self.assertFalse(is_allowed_https_url(\"http://trusted.example.com/app\", allowed))\n"
+    },
+    {
+      "pr_id": "PR-33",
+      "pr_number": 33,
+      "title": "Add UTF-8 CSV exporter with context management and tests",
+      "is_clean": true,
+      "suite_category": "clean",
+      "files": [
+        {
+          "filename": "safe_exporter.py",
+          "old_content": "",
+          "new_content": "import csv\nfrom pathlib import Path\n\n\ndef export_rows_csv(path: Path, fieldnames: list[str], rows: list[dict[str, object]]) -> int:\n    \"\"\"Write rows to a UTF-8 CSV file and return the count of rows written.\"\"\"\n    if not fieldnames:\n        raise ValueError(\"fieldnames must not be empty\")\n    with path.open(\"w\", newline=\"\", encoding=\"utf-8\") as handle:\n        writer = csv.DictWriter(handle, fieldnames=fieldnames)\n        writer.writeheader()\n        writer.writerows(rows)\n    return len(rows)\n"
+        },
+        {
+          "filename": "test_safe_exporter.py",
+          "old_content": "",
+          "new_content": "import tempfile\nimport unittest\nfrom pathlib import Path\n\nfrom safe_exporter import export_rows_csv\n\n\nclass TestSafeExporter(unittest.TestCase):\n    def test_export_rows_csv(self) -> None:\n        with tempfile.TemporaryDirectory() as td:\n            out = Path(td) / \"report.csv\"\n            count = export_rows_csv(out, [\"name\", \"score\"], [{\"name\": \"a\", \"score\": 9}])\n            self.assertEqual(count, 1)\n            self.assertIn(\"name,score\", out.read_text(encoding=\"utf-8\"))\n            with self.assertRaises(ValueError):\n                export_rows_csv(out, [], [])\n"
+        }
+      ],
+      "planted_bugs": [],
+      "diff": "diff --git a/safe_exporter.py b/safe_exporter.py\nnew file mode 100644\n--- /dev/null\n+++ b/safe_exporter.py\n@@ -0,0 +1,13 @@\n+import csv\n+from pathlib import Path\n+\n+\n+def export_rows_csv(path: Path, fieldnames: list[str], rows: list[dict[str, object]]) -> int:\n+    \"\"\"Write rows to a UTF-8 CSV file and return the count of rows written.\"\"\"\n+    if not fieldnames:\n+        raise ValueError(\"fieldnames must not be empty\")\n+    with path.open(\"w\", newline=\"\", encoding=\"utf-8\") as handle:\n+        writer = csv.DictWriter(handle, fieldnames=fieldnames)\n+        writer.writeheader()\n+        writer.writerows(rows)\n+    return len(rows)\n\ndiff --git a/test_safe_exporter.py b/test_safe_exporter.py\nnew file mode 100644\n--- /dev/null\n+++ b/test_safe_exporter.py\n@@ -0,0 +1,16 @@\n+import tempfile\n+import unittest\n+from pathlib import Path\n+\n+from safe_exporter import export_rows_csv\n+\n+\n+class TestSafeExporter(unittest.TestCase):\n+    def test_export_rows_csv(self) -> None:\n+        with tempfile.TemporaryDirectory() as td:\n+            out = Path(td) / \"report.csv\"\n+            count = export_rows_csv(out, [\"name\", \"score\"], [{\"name\": \"a\", \"score\": 9}])\n+            self.assertEqual(count, 1)\n+            self.assertIn(\"name,score\", out.read_text(encoding=\"utf-8\"))\n+            with self.assertRaises(ValueError):\n+                export_rows_csv(out, [], [])\n"
+    },
+    {
+      "pr_id": "PR-34",
+      "pr_number": 34,
+      "title": "Add bounded monotonic TTL cache with unit tests",
+      "is_clean": true,
+      "suite_category": "clean",
+      "files": [
+        {
+          "filename": "safe_ttl_cache.py",
+          "old_content": "",
+          "new_content": "import time\nfrom collections import OrderedDict\n\n\nclass TTLCache:\n    \"\"\"Small in-memory LRU cache with monotonic TTL expiration.\"\"\"\n\n    def __init__(self, max_size: int = 128, ttl_seconds: float = 60.0) -> None:\n        if max_size < 1:\n            raise ValueError(\"max_size must be >= 1\")\n        if ttl_seconds <= 0:\n            raise ValueError(\"ttl_seconds must be > 0\")\n        self._max_size = max_size\n        self._ttl = ttl_seconds\n        self._store: OrderedDict[str, tuple[float, object]] = OrderedDict()\n\n    def set(self, key: str, value: object) -> None:\n        expires_at = time.monotonic() + self._ttl\n        self._store[key] = (expires_at, value)\n        self._store.move_to_end(key)\n        while len(self._store) > self._max_size:\n            self._store.popitem(last=False)\n\n    def get(self, key: str) -> object | None:\n        entry = self._store.get(key)\n        if entry is None:\n            return None\n        expires_at, value = entry\n        if time.monotonic() >= expires_at:\n            del self._store[key]\n            return None\n        self._store.move_to_end(key)\n        return value\n"
+        },
+        {
+          "filename": "test_safe_ttl_cache.py",
+          "old_content": "",
+          "new_content": "import unittest\n\nfrom safe_ttl_cache import TTLCache\n\n\nclass TestTTLCache(unittest.TestCase):\n    def test_eviction_and_validation(self) -> None:\n        cache = TTLCache(max_size=2, ttl_seconds=60.0)\n        cache.set(\"a\", 1)\n        cache.set(\"b\", 2)\n        cache.set(\"c\", 3)\n        self.assertIsNone(cache.get(\"a\"))\n        self.assertEqual(cache.get(\"c\"), 3)\n        with self.assertRaises(ValueError):\n            TTLCache(max_size=0, ttl_seconds=10.0)\n"
+        }
+      ],
+      "planted_bugs": [],
+      "diff": "diff --git a/safe_ttl_cache.py b/safe_ttl_cache.py\nnew file mode 100644\n--- /dev/null\n+++ b/safe_ttl_cache.py\n@@ -0,0 +1,33 @@\n+import time\n+from collections import OrderedDict\n+\n+\n+class TTLCache:\n+    \"\"\"Small in-memory LRU cache with monotonic TTL expiration.\"\"\"\n+\n+    def __init__(self, max_size: int = 128, ttl_seconds: float = 60.0) -> None:\n+        if max_size < 1:\n+            raise ValueError(\"max_size must be >= 1\")\n+        if ttl_seconds <= 0:\n+            raise ValueError(\"ttl_seconds must be > 0\")\n+        self._max_size = max_size\n+        self._ttl = ttl_seconds\n+        self._store: OrderedDict[str, tuple[float, object]] = OrderedDict()\n+\n+    def set(self, key: str, value: object) -> None:\n+        expires_at = time.monotonic() + self._ttl\n+        self._store[key] = (expires_at, value)\n+        self._store.move_to_end(key)\n+        while len(self._store) > self._max_size:\n+            self._store.popitem(last=False)\n+\n+    def get(self, key: str) -> object | None:\n+        entry = self._store.get(key)\n+        if entry is None:\n+            return None\n+        expires_at, value = entry\n+        if time.monotonic() >= expires_at:\n+            del self._store[key]\n+            return None\n+        self._store.move_to_end(key)\n+        return value\n\ndiff --git a/test_safe_ttl_cache.py b/test_safe_ttl_cache.py\nnew file mode 100644\n--- /dev/null\n+++ b/test_safe_ttl_cache.py\n@@ -0,0 +1,15 @@\n+import unittest\n+\n+from safe_ttl_cache import TTLCache\n+\n+\n+class TestTTLCache(unittest.TestCase):\n+    def test_eviction_and_validation(self) -> None:\n+        cache = TTLCache(max_size=2, ttl_seconds=60.0)\n+        cache.set(\"a\", 1)\n+        cache.set(\"b\", 2)\n+        cache.set(\"c\", 3)\n+        self.assertIsNone(cache.get(\"a\"))\n+        self.assertEqual(cache.get(\"c\"), 3)\n+        with self.assertRaises(ValueError):\n+            TTLCache(max_size=0, ttl_seconds=10.0)\n"
+    },
+    {
+      "pr_id": "PR-35",
+      "pr_number": 35,
+      "title": "Add timeout-guarded HTTP JSON fetch helper with tests",
+      "is_clean": true,
+      "suite_category": "clean",
+      "files": [
+        {
+          "filename": "safe_http_helper.py",
+          "old_content": "",
+          "new_content": "import logging\nfrom typing import Any\n\nimport httpx\n\nlogger = logging.getLogger(__name__)\n\n\ndef fetch_json(url: str, *, client: httpx.Client, timeout: float = 10.0) -> dict[str, Any]:\n    \"\"\"Fetch a JSON object with explicit timeout and HTTP status validation.\"\"\"\n    if timeout <= 0:\n        raise ValueError(\"timeout must be > 0\")\n    response = client.get(url, timeout=timeout)\n    response.raise_for_status()\n    data = response.json()\n    if not isinstance(data, dict):\n        logger.warning(\"Unexpected non-object JSON payload from %s\", url)\n        raise ValueError(\"Expected JSON object response\")\n    return data\n"
+        },
+        {
+          "filename": "test_safe_http_helper.py",
+          "old_content": "",
+          "new_content": "import unittest\n\nimport httpx\n\nfrom safe_http_helper import fetch_json\n\n\nclass TestSafeHttpHelper(unittest.TestCase):\n    def test_fetch_json_success_and_error(self) -> None:\n        def handler(request: httpx.Request) -> httpx.Response:\n            if request.url.path == \"/ok\":\n                return httpx.Response(200, json={\"status\": \"healthy\"})\n            return httpx.Response(500, json={\"error\": \"boom\"})\n\n        transport = httpx.MockTransport(handler)\n        with httpx.Client(base_url=\"https://api.example.com\", transport=transport) as client:\n            self.assertEqual(fetch_json(\"/ok\", client=client), {\"status\": \"healthy\"})\n            with self.assertRaises(httpx.HTTPStatusError):\n                fetch_json(\"/fail\", client=client)\n"
+        }
+      ],
+      "planted_bugs": [],
+      "diff": "diff --git a/safe_http_helper.py b/safe_http_helper.py\nnew file mode 100644\n--- /dev/null\n+++ b/safe_http_helper.py\n@@ -0,0 +1,19 @@\n+import logging\n+from typing import Any\n+\n+import httpx\n+\n+logger = logging.getLogger(__name__)\n+\n+\n+def fetch_json(url: str, *, client: httpx.Client, timeout: float = 10.0) -> dict[str, Any]:\n+    \"\"\"Fetch a JSON object with explicit timeout and HTTP status validation.\"\"\"\n+    if timeout <= 0:\n+        raise ValueError(\"timeout must be > 0\")\n+    response = client.get(url, timeout=timeout)\n+    response.raise_for_status()\n+    data = response.json()\n+    if not isinstance(data, dict):\n+        logger.warning(\"Unexpected non-object JSON payload from %s\", url)\n+        raise ValueError(\"Expected JSON object response\")\n+    return data\n\ndiff --git a/test_safe_http_helper.py b/test_safe_http_helper.py\nnew file mode 100644\n--- /dev/null\n+++ b/test_safe_http_helper.py\n@@ -0,0 +1,19 @@\n+import unittest\n+\n+import httpx\n+\n+from safe_http_helper import fetch_json\n+\n+\n+class TestSafeHttpHelper(unittest.TestCase):\n+    def test_fetch_json_success_and_error(self) -> None:\n+        def handler(request: httpx.Request) -> httpx.Response:\n+            if request.url.path == \"/ok\":\n+                return httpx.Response(200, json={\"status\": \"healthy\"})\n+            return httpx.Response(500, json={\"error\": \"boom\"})\n+\n+        transport = httpx.MockTransport(handler)\n+        with httpx.Client(base_url=\"https://api.example.com\", transport=transport) as client:\n+            self.assertEqual(fetch_json(\"/ok\", client=client), {\"status\": \"healthy\"})\n+            with self.assertRaises(httpx.HTTPStatusError):\n+                fetch_json(\"/fail\", client=client)\n"
+    }
+  ]
+}

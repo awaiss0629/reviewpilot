@@ -40,6 +40,7 @@ from reviewpilot.models import (
     Verdict,
     VerifierOutput,
 )
+from reviewpilot.tracing import record_review_trace
 
 _PLACEHOLDER_REPO = "your-username/reviewpilot-sandbox"
 _MAX_CONTEXT_FILES = 8
@@ -162,6 +163,8 @@ def _make_specialist_node(
     use_cache: bool,
     llm_client: Any,
     cache_path: Path | None,
+    primary_model: str | None = None,
+    fallback_model: str | None = None,
 ):
     """Create a parallel specialist reviewer node parameterized by domain."""
 
@@ -217,6 +220,8 @@ def _make_specialist_node(
             SpecialistOutput,
             system_prompt=system_prompt,
             use_cache=use_cache,
+            primary_model=primary_model,
+            fallback_model=fallback_model,
             client=llm_client,
             cache_path=cache_path,
         )
@@ -315,6 +320,8 @@ def build_review_graph(
     use_cache: bool = True,
     llm_client: Any = None,
     cache_path: Path | None = None,
+    primary_model: str | None = None,
+    fallback_model: str | None = None,
 ):
     """Compile the 6-node LangGraph multi-agent PR review workflow."""
 
@@ -392,6 +399,8 @@ def build_review_graph(
             TriageOutput,
             system_prompt=_TRIAGE_SYSTEM_PROMPT,
             use_cache=use_cache,
+            primary_model=primary_model,
+            fallback_model=fallback_model,
             client=llm_client,
             cache_path=cache_path,
         )
@@ -462,6 +471,8 @@ def build_review_graph(
             VerifierOutput,
             system_prompt=_VERIFIER_SYSTEM_PROMPT,
             use_cache=use_cache,
+            primary_model=primary_model,
+            fallback_model=fallback_model,
             client=llm_client,
             cache_path=cache_path,
         )
@@ -556,6 +567,8 @@ def build_review_graph(
             FormatterOutput,
             system_prompt=_FORMATTER_SYSTEM_PROMPT,
             use_cache=use_cache,
+            primary_model=primary_model,
+            fallback_model=fallback_model,
             client=llm_client,
             cache_path=cache_path,
         )
@@ -584,6 +597,8 @@ def build_review_graph(
         use_cache=use_cache,
         llm_client=llm_client,
         cache_path=cache_path,
+        primary_model=primary_model,
+        fallback_model=fallback_model,
     )
     logic_node = _make_specialist_node(
         agent_name="logic",
@@ -593,6 +608,8 @@ def build_review_graph(
         use_cache=use_cache,
         llm_client=llm_client,
         cache_path=cache_path,
+        primary_model=primary_model,
+        fallback_model=fallback_model,
     )
     tests_node = _make_specialist_node(
         agent_name="tests_readability",
@@ -602,6 +619,8 @@ def build_review_graph(
         use_cache=use_cache,
         llm_client=llm_client,
         cache_path=cache_path,
+        primary_model=primary_model,
+        fallback_model=fallback_model,
     )
 
     builder = StateGraph(ReviewGraphState)
@@ -642,6 +661,8 @@ async def review_pr_multi_agent(
     mcp_target: Any = None,
     llm_client: Any = None,
     cache_path: Path | None = None,
+    primary_model: str | None = None,
+    fallback_model: str | None = None,
 ) -> ReviewResult:
     """Run the 6-node LangGraph multi-agent reviewer over one shared MCP session."""
     started = time.perf_counter()
@@ -654,6 +675,8 @@ async def review_pr_multi_agent(
                 use_cache=use_cache,
                 llm_client=llm_client,
                 cache_path=cache_path,
+                primary_model=primary_model,
+                fallback_model=fallback_model,
             )
             final_state = await graph.ainvoke(
                 {"repo": repo, "pr_number": pr_number},
@@ -757,6 +780,11 @@ def cli_main(argv: list[str] | None = None) -> int:
     except (MissingGeminiKeyError, ValueError, RuntimeError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 1
+
+    try:
+        record_review_trace(result, source="cli")
+    except Exception:
+        pass
 
     if args.pretty:
         print(format_multi_agent_report(result))

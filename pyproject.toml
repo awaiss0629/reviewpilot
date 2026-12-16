@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "reviewpilot"
 version = "0.1.0"
 description = "AI code reviewer for GitHub pull requests powered by MCP and LangGraph"
-readme = "PROJECT_BRIEF.md"
+readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "mcp>=2.0.0,<3.0.0",
@@ -17,6 +17,7 @@ dependencies = [
     "ruff>=0.8.0",
     "bandit>=1.7.0",
     "langgraph>=0.2.0",
+    "streamlit>=1.40.0",
 ]
 
 [project.scripts]
@@ -24,6 +25,7 @@ reviewpilot-mcp = "reviewpilot.mcp_server:main"
 reviewpilot-baseline = "reviewpilot.baseline_reviewer:cli_main"
 reviewpilot-review = "reviewpilot.agent_team:cli_main"
 reviewpilot-action = "reviewpilot.github_poster:cli_main"
+reviewpilot-eval = "reviewpilot.evaluator:cli_main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
